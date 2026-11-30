@@ -19,6 +19,7 @@
 | G13 | Financeiro | Sandbox, conciliação, chargeback e repasse | P0 | [NÃO VERIFICADO] | Confrontar identificadores, moeda, valor, tarifas e saldo com provedor de teste. | Financeiro |
 | G14 | Lançamento | Pentest independente, reteste e aceite residual | P0 | [NÃO VERIFICADO] | Laudo e reteste independentes, assinatura e data da decisão. | Dono |
 | G15 | Expansão | PWA e Pix automático | P1 | [NÃO VERIFICADO] | Decidir após o piloto; verificar contrato e beneficiário antes de qualquer automação financeira. | Produto |
+| BD01 | Banco | Domínios e total do pedido | P0 | [EXECUTADO] em base descartável | V33 e ensaio de concorrência e restauração em PostgreSQL 16 e 17. Homologação consultada em leitura, na V31. [Contagem e limites](Fase4_banco.md) | Engenharia |
 
 [EXECUTADO] `git cherry codex/verificacao-conjunta codex/p1-webhook` → `- f74a16b`; com `codex/p1-limites` → `- 750d924`. O sinal negativo identifica alteração com patch equivalente na integração de teste.
 
