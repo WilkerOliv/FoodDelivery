@@ -84,4 +84,6 @@ jobs:
           java-version: '21'
           cache: maven
       - name: Test isolated PostgreSQL, simulator isolation and dump restore
-        run: python3 scripts/test_postgres.py
+        run: |
+          python3 scripts/test_postgres.py --major 16
+          python3 scripts/test_postgres.py --major 17

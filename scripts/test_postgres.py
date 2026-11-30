@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Disposable PostgreSQL concurrency/restore drill. Never reads Backend/.env."""
+import argparse
 import os
-import sys
 import pathlib
 import secrets
 import subprocess
@@ -14,7 +14,11 @@ def run(*args, **kwargs):
     return subprocess.run(args, check=True, text=True, **kwargs)
 
 def main():
-    private_schema = '--private-schema' in sys.argv
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--private-schema', action='store_true')
+    parser.add_argument('--major', choices=('16', '17'), default='17')
+    args = parser.parse_args()
+    private_schema = args.private_schema
     name = 'fooddelivery-qa-' + secrets.token_hex(6)
     password = secrets.token_urlsafe(32)
     env = {k: v for k, v in os.environ.items()
@@ -43,7 +47,7 @@ def main():
                 '--mount', f"type=bind,source={ROOT}/deploy/postgres/{'supabase-private-schema.sql' if private_schema else '10-app-role.sql'},target=/docker-entrypoint-initdb.d/10-app-role.sql,readonly",
                 '--env', 'POSTGRES_DB=' + ('fooddelivery' if private_schema else 'postgres'), '--env', 'POSTGRES_USER=fooddelivery_admin',
                 '--env', 'POSTGRES_PASSWORD=' + secrets.token_urlsafe(32),
-                '--env', 'APP_DATABASE_PASSWORD=' + password, '--env', 'DATABASE_PASSWORD=' + password, 'postgres:17-alpine', stdout=subprocess.DEVNULL)
+                '--env', 'APP_DATABASE_PASSWORD=' + password, '--env', 'DATABASE_PASSWORD=' + password, f'postgres:{args.major}-alpine', stdout=subprocess.DEVNULL)
             deadline = time.monotonic() + 60
             while time.monotonic() < deadline:
                 # TCP probe cannot accidentally observe the temporary init socket server.
