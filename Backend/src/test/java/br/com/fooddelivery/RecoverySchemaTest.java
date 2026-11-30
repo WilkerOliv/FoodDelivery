@@ -35,6 +35,29 @@ class RecoverySchemaTest {
     @Autowired ReservationRepository reservations;
     @Autowired ReservationSlotRepository slots;
 
+    @Autowired org.springframework.security.authentication.AuthenticationManager authentication;
+
+    @Test void successfulLoginUpgradesLegacyHashWithoutChangingCredentialState() {
+        String password = "synthetic-test-password";
+        var legacy = new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder(10);
+        var account = new Account("rehash@example.invalid", "Teste", legacy.encode(password));
+        account.requirePasswordChange(account.getPasswordHash());
+        accounts.save(account);
+        var originalHash = account.getPasswordHash();
+        var invalid = new org.springframework.security.authentication.UsernamePasswordAuthenticationToken(account.getEmail(), "wrong");
+        assertThrows(org.springframework.security.authentication.BadCredentialsException.class, () -> authentication.authenticate(invalid));
+        assertEquals(originalHash, accounts.findById(account.getId()).orElseThrow().getPasswordHash());
+        var valid = new org.springframework.security.authentication.UsernamePasswordAuthenticationToken(account.getEmail(), password);
+        authentication.authenticate(valid);
+        var upgraded = accounts.findById(account.getId()).orElseThrow();
+        assertTrue(upgraded.getPasswordHash().startsWith("$2a$12$"));
+        assertTrue(upgraded.isPasswordChangeRequired());
+        assertEquals(account.getCredentialVersion(), upgraded.getCredentialVersion());
+        assertTrue(legacy.matches(password, upgraded.getPasswordHash()));
+        assertEquals(0, accounts.upgradePasswordHash(account.getEmail(), originalHash, originalHash));
+        assertEquals(upgraded.getPasswordHash(), accounts.findById(account.getId()).orElseThrow().getPasswordHash());
+    }
+
     @Test void flywayAndHibernateAcceptTheRecoverySchema() {
         Integer column = jdbc.queryForObject("select count(*) from information_schema.columns where table_name='ACCOUNTS' and column_name='PHONE_VERIFIED'", Integer.class);
         Integer table = jdbc.queryForObject("select count(*) from information_schema.tables where table_name='RECOVERY_CODES'", Integer.class);

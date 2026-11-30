@@ -15,6 +15,11 @@ public interface AccountRepository extends JpaRepository<Account, UUID> {
     org.springframework.data.domain.Page<Account> findOperators(org.springframework.data.domain.Pageable pageable);
     @Query("select count(a) from Account a where a.grantedRoleCodes like '%MERCHANT%' or a.grantedRoleCodes like '%COURIER%'")
     long countOperators();
+    @org.springframework.transaction.annotation.Transactional
+    @org.springframework.data.jpa.repository.Modifying
+    @Query("update Account a set a.passwordHash = :encoded where a.email = :email and a.passwordHash = :previous and a.active = true")
+    int upgradePasswordHash(@Param("email") String email, @Param("previous") String previous, @Param("encoded") String encoded);
+
     Optional<Account> findByEmailIgnoreCase(String email);
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select a from Account a where lower(a.email) = lower(:email)")
