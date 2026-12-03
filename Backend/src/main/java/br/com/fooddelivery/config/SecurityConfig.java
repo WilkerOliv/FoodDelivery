@@ -44,7 +44,7 @@ public class SecurityConfig {
     AuthenticatedAccessManager authenticatedAccessManager() { return new AuthenticatedAccessManager(); }
 
     @Bean
-    PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
+    PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(12); }
 
     @Bean
     UserDetailsService userDetailsService(AccountRepository accounts) {
@@ -58,9 +58,15 @@ public class SecurityConfig {
     }
 
     @Bean
-    DaoAuthenticationProvider authenticationProvider(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder) {
+    DaoAuthenticationProvider authenticationProvider(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder, AccountRepository accounts) {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
         provider.setPasswordEncoder(passwordEncoder);
+        provider.setUserDetailsPasswordService((user, encoded) -> {
+            if (accounts.upgradePasswordHash(user.getUsername(), user.getPassword(), encoded) != 1) {
+                throw new org.springframework.security.authentication.BadCredentialsException("Credencial alterada. Entre novamente.");
+            }
+            return User.withUserDetails(user).password(encoded).build();
+        });
         return provider;
     }
 
