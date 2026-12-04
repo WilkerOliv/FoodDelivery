@@ -51,6 +51,12 @@ Essas proteções devem continuar testadas a cada mudança. Presença de código
 - Homologar adapters externos no sandbox/contas de teste do fornecedor com credenciais próprias e destinos controlados; depois avaliar a prontidão operacional antes de cobrança pública.
 - Tratar alterações entre H2 e PostgreSQL, origem/cookies, serviços externos e hospedagem como riscos de implantação a verificar, não como detalhes automaticamente garantidos pelos testes locais.
 
+## Comprador no Checkout Pro
+
+- [LIDO NO CÓDIGO] Em homologação com `MP_SANDBOX=true`, o FoodDelivery envia os itens e a referência do pagamento. O comprador se identifica no checkout do provedor. O servidor exige que a resposta inclua `sandbox_init_point` para abrir o pagamento. Ver `Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoCheckoutService.java:62` e linha 81.
+- [EXECUTADO] `mvn -q -f Backend/pom.xml -Dtest=MercadoPagoCheckoutPreferenceTest,MercadoPagoWebhookTest,PaymentReconciliationTest test` passou com 11 testes, zero falhas, erros ou ignorados. Três casos inspecionam a requisição de preferência e a escolha da URL com o provedor simulado.
+- [NÃO VERIFICADO] Para validar a aprovação externa, abra o checkout em uma janela anônima com o comprador de teste brasileiro e use o cartão de teste com titular `APRO`. Confira a operação no Mercado Pago e o pagamento `PAID` do mesmo pedido no FoodDelivery antes de repetir uma tentativa. [Roteiro do provedor](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-preferences/integration-test/test-purchases)
+
 ## Conclusão
 
 A demonstração fornece evidência útil das regras internas e das interações exercitadas. Ela não garante equivalência integral com produção nem ausência de falhas. O lançamento com dinheiro e usuários reais permanece condicionado às validações externas e operacionais acima. Dados fictícios tornam o teste seguro; não devem tornar sua conclusão mais abrangente que a evidência.
