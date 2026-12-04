@@ -59,7 +59,9 @@ public class MercadoPagoCheckoutService {
         body.put("external_reference",payment.getId().toString());
         body.put("marketplace_fee",BigDecimal.valueOf(payment.getAmountCents()).multiply(BigDecimal.valueOf(store.getMarketplaceFeeBps()))
                 .divide(BigDecimal.valueOf(10000),2,RoundingMode.HALF_UP).movePointLeft(2));
-        body.put("payer",Map.of("email",customer.getEmail(),"name",customer.getName()));
+        if (!properties.sandbox()) {
+            body.put("payer", Map.of("email", customer.getEmail(), "name", customer.getName()));
+        }
         String returnPage=reservation!=null?"reservations":"orders";
         body.put("back_urls",Map.of("success",returnUrl("success",payment,returnPage),"pending",returnUrl("pending",payment,returnPage),"failure",returnUrl("failure",payment,returnPage)));
         body.put("auto_return","approved");
@@ -76,7 +78,7 @@ public class MercadoPagoCheckoutService {
                     .body(new ParameterizedTypeReference<>(){});
             if(response==null)throw new IllegalStateException();
             String preferenceId=Objects.toString(response.get("id"),"");
-            String checkoutUrl=Objects.toString(properties.sandbox()?response.getOrDefault("sandbox_init_point",response.get("init_point")):response.get("init_point"),"");
+            String checkoutUrl=Objects.toString(response.get(properties.sandbox() ? "sandbox_init_point" : "init_point"), "");
             if(preferenceId.isBlank()||checkoutUrl.isBlank())throw new IllegalStateException();
             payment.checkoutCreated(preferenceId,checkoutUrl);payments.save(payment);
             return new CheckoutView(paymentId,checkoutUrl,payment.getStatus());
