@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: 736c68e01e516f6ae459adca16ba87648e74256c
+commit: 07a0801181cdf12739382990bdaacbf27edfa21b
 fontes: ["scripts/generate_reference.py", "scripts", "Frontend/scripts", "Backend/scripts", ".github/workflows", "Backend/src/main/resources/db", "Frontend/src", "Backend/src/main/java/br/com/fooddelivery/", "deploy", "render.yaml"]
 ---
 
@@ -394,6 +394,7 @@ fontes: ["scripts/generate_reference.py", "scripts", "Frontend/scripts", "Backen
 | `scripts/dev.py` | [LIDO dev.py:1](../scripts/dev.py#L1) |
 | `scripts/docs/EstadosDocTest.java` | [LIDO EstadosDocTest.java:1](../scripts/docs/EstadosDocTest.java#L1) |
 | `scripts/docs/OpenApiDocTest.java` | [LIDO OpenApiDocTest.java:1](../scripts/docs/OpenApiDocTest.java#L1) |
+| `scripts/docs/auditoria_estrutural.py` | [LIDO auditoria_estrutural.py:1](../scripts/docs/auditoria_estrutural.py#L1) |
 | `scripts/docs/claude.py` | [LIDO claude.py:1](../scripts/docs/claude.py#L1) |
 | `scripts/docs/diagramas.py` | [LIDO diagramas.py:1](../scripts/docs/diagramas.py#L1) |
 | `scripts/docs/formato.py` | [LIDO formato.py:1](../scripts/docs/formato.py#L1) |

@@ -1,5 +1,6 @@
 """Inventário reproduzível de uma revisão. Não lê credenciais nem consulta serviços."""
 import argparse
+from collections import Counter, defaultdict
 import csv
 from functools import cache
 import hashlib
@@ -9,13 +10,14 @@ from pathlib import PurePosixPath
 import re
 import subprocess
 import sys
+from docs.auditoria_estrutural import Extracao
 
 BASE = '381a14b562cc7c15d9e0e17acaa7a82ba077487b'
 REPORTS = {
     'Validacao_2026-11-04', 'Validacao_homologacao_publicada_2026-11-05',
     'Validacao_manual_complementar_2026-11-06', 'Ativacao_persistencia_2026-11-16',
     'Publicacao_persistente_2026-11-17', 'Modularizacao_e_validacao_2026-11-14',
-    'Plano_de_conclusao',
+    'Plano_de_conclusao', 'Engenharia_e_avaliacao', 'Fase4_banco',
 }
 
 
@@ -75,6 +77,7 @@ def audit(revision, out):
     sha = git('rev-parse', '--verify', revision + '^{commit}').strip()
     files = set(git('ls-tree', '-rz', '--name-only', sha).split('\0')) - {''}
     paths = files | {str(parent) for f in files for parent in PurePosixPath(f).parents}
+    analise = Extracao(files, lambda path: conteudo(sha,path))
     writer = csv.writer(out, delimiter='\t', lineterminator='\n')
     writer.writerow(('documento', 'seção', 'linha', 'afirmação ou referência', 'verificação', 'resultado', 'decisão'))
     for name in sorted(paths):
@@ -88,7 +91,11 @@ def audit(revision, out):
         section = ''
         source = None
         fence = False
-        for number, raw in enumerate(git('show', sha + ':' + name).splitlines(), 1):
+        lines = conteudo(sha,name).splitlines()
+        fatos = defaultdict(list)
+        for n,metodo,confere in analise.verificar(path, lines):
+            fatos[n].append((metodo,confere))
+        for number, raw in enumerate(lines, 1):
             line = raw.strip()
             if line.startswith('```'):
                 fence = not fence
@@ -100,28 +107,62 @@ def audit(revision, out):
                     candidate=line[3:].strip()
                     source=candidate if candidate in files else None
                 section = line.lstrip('# ').strip()
-                continue
+                if number not in fatos:
+                    continue
             # O identificador permite recuperar o texto exato sem duplicar dados pessoais ou exemplos privados.
             reference = f'{sha[:7]}:{name}:{number}'
-            writer.writerow((name, section, number, reference, 'texto original; exige revisão de sentido', 'NÃO VERIFICÁVEL', decision))
-            for item, ok in evidencias(sha,path,files,paths,source,line,fence):
-                writer.writerow((name,section,number,reference,item,'CONFERE' if ok else 'DIVERGE',decision))
-            if fence:
+            items = fatos[number]
+            items.extend(evidencias(sha,path,files,paths,source,line,fence))
+            if not fence:
+                for target in re.findall(r'\]\(([^)]+)\)', line):
+                    if '://' in target or target.startswith(('mailto:', '#')):
+                        continue
+                    file = target.split('#')[0]
+                    found = not file.startswith('/') and normpath(str(path.parent / file)) in paths
+                    items.append(('alvo local no Git', found))
+            # Um link ou comando correto não demonstra a afirmação em prosa que o acompanha.
+            ref_antiga = path.stem in ('Referencia_Backend','Referencia_Frontend')
+            # Rótulos de grupos não são afirmações. Os trechos que os seguem são
+            # confrontados com a função correspondente e não com o arquivo inteiro.
+            if ref_antiga and re.fullmatch(r'\*\*[^*]+:\*\*',line):
                 continue
-            for target in re.findall(r'\]\(([^)]+)\)', line):
-                if '://' in target or target.startswith(('mailto:', '#')):
-                    continue
-                file = target.split('#')[0]
-                found = not file.startswith('/') and normpath(str(path.parent / file)) in paths
-                writer.writerow((name, section, number, reference, 'alvo local no Git', 'CONFERE' if found else 'DIVERGE', decision))
+            if ref_antiga and line.startswith(('**Decisão de engenharia:', 'Executa a etapa ',
+                                              'Consulta ou deriva ', 'Consulta persistência ',
+                                              'Constrói a instância ', 'Implementação fornecida ',
+                                              'Os componentes do record ')):
+                items.append(('modelo de texto do gerador antigo, sem prova do comportamento',None))
+            elif not items or (not ref_antiga and path.stem != 'Inventario_Interfaces_e_Dados'
+                               and not fence and not line.startswith('#')):
+                items.append(('texto original, exige revisão de sentido',None))
+            for item, ok in items:
+                status = 'NÃO VERIFICÁVEL' if ok is None else ('CONFERE' if ok else 'DIVERGE')
+                writer.writerow((name,section,number,reference,item,status,decision))
+
+
+def resumo(rows):
+    counts = defaultdict(Counter)
+    for row in rows:
+        name = row['documento']
+        if name.endswith(('.md','.mmd')):
+            counts[name][row['resultado']] += 1
+    yield '| Documento na base | Confere | Diverge | Sem prova automática | Destino |'
+    yield '|---|---:|---:|---:|---|'
+    for name,c in sorted(counts.items()):
+        yield f"| `{BASE[:7]}:{name}` | {c['CONFERE']} | {c['DIVERGE']} | {c['NÃO VERIFICÁVEL']} | {disposition(name)} |"
+    total = sum(counts.values(), Counter())
+    yield f"| **Total** | {total['CONFERE']} | {total['DIVERGE']} | {total['NÃO VERIFICÁVEL']} | |"
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--revisao', default=BASE)
+    parser.add_argument('--resumo',type=argparse.FileType('r', encoding='utf-8'),metavar='TSV',
+                        help='imprime a tabela de resultados por documento a partir da matriz')
     parser.add_argument('--conferir-atual',type=str,metavar='DIRETORIO',help='executa também as comparações com API, banco e índices da árvore atual')
     args = parser.parse_args()
-    if args.conferir_atual:
+    if args.resumo:
+        print('\n'.join(resumo(csv.DictReader(args.resumo,delimiter='\t'))))
+    elif args.conferir_atual:
         import verificar_docs as atual
         from pathlib import Path
         atual.gerados()
