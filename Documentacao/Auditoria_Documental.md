@@ -1,8 +1,8 @@
 ---
 status: atual
-verificado_em: '2026-12-13'
-commit: 5ffde8c6a0f5ff59464c9f2547c54cb087294e28
-fontes: ["scripts/auditar_docs.py", "scripts/verificar_docs.py"]
+verificado_em: '2026-12-14'
+commit: 07a0801181cdf12739382990bdaacbf27edfa21b
+fontes: ["scripts/auditar_docs.py", "scripts/docs/auditoria_estrutural.py", "scripts/docs/referencia_detalhada.py", "scripts/verificar_docs.py", "scripts/test_verificar_docs.py"]
 ---
 
 # Auditoria documental
@@ -11,7 +11,64 @@ fontes: ["scripts/auditar_docs.py", "scripts/verificar_docs.py"]
 
 ## Matriz por seção e linha
 
-[EXECUTADO] Rode `python3 scripts/auditar_docs.py > auditoria.tsv`. Cada registro identifica documento, seção, linha original, referência, método, resultado e destino. A referência da revisão permite recuperar o texto exato sem republicar dados. Na base, 2.845 verificações de alvo local divergiram e 233 verificações estruturais conferiram. As 21.231 linhas restantes identificam texto para revisão semântica. Uma linha pode conter mais de uma afirmação.
+[EXECUTADO] A tabela resume os documentos de `381a14b`. Cada linha da planilha detalhada informa documento, seção, número de linha, referência recuperável, método, resultado e destino. As contagens medem verificações sobre a base antiga. Uma função deslocada pode gerar várias divergências. As somas desta tabela excluem os registros de presença de pastas e anexos.
+
+[LIDO auditar_docs.py:76] Para localizar uma afirmação, abra `auditoria.tsv` do [artefato da mesma revisão](Testes_e_operacao.md#como-reproduzir-o-job-de-documentação). Filtre por documento, seção e resultado. O identificador aponta para a linha original, sem copiar eventuais dados da estação. Por exemplo, consulte a linha 733 com o segundo comando abaixo. Para reproduzir a planilha, use a raiz do projeto, o histórico Git completo e um ambiente Python isolado com as [dependências fixadas](../scripts/reference-requirements.txt).
+
+```sh
+python3 scripts/auditar_docs.py > auditoria.tsv
+git show 381a14b:Documentacao/Inventario_Interfaces_e_Dados.md | sed -n '733p'
+python3 scripts/auditar_docs.py --resumo auditoria.tsv
+```
+
+[EXECUTADO] A antiga entrada de `receive` indicava a linha 31, que é um campo. O mapeamento começa na [linha 36](../Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoWebhookController.java#L36). Outro exemplo é o seletor `data-accepted`, apontado na linha 819 da versão auditada e encontrado na [linha 806](../Frontend/src/main.js#L806). Ambas as decisões são atualizar as referências por extração.
+
+[LIDO auditoria_estrutural.py:74] A análise usa a árvore sintática dos arquivos do próprio commit. Confere assinatura, nome, linha e chamadas da função. Para condições, retornos e efeitos, procura o trecho no corpo indicado, que inclui funções internas. Quando a função já não está naquela linha, também divergem os trechos atribuídos à posição antiga. Uma coincidência textual não demonstra execução nem o motivo de uma decisão.
+
+[NÃO VERIFICADO] A coluna “Sem prova automática” inclui texto livre, afirmações padronizadas do gerador antigo e a tabela mantida pelo Flyway fora das migrações de negócio. Para esta última, consulte a [extração do banco](Catalogo_PostgreSQL.md#publicflyway_schema_history). Os textos padronizados não servem como prova de comportamento. O detalhamento atual conserva assinaturas, retornos, condições e chamadas. Para interpretar o propósito consulte os [módulos](Modulos.md) e os [ADRs](adr/). A conferência individual de toda a prosa histórica continua sem atestado.
+
+| Documento na base | Confere | Diverge | Sem prova automática | Destino |
+|---|---:|---:|---:|---|
+| `381a14b:.github/pull_request_template.md` | 1 | 0 | 4 | ATUALIZAR |
+| `381a14b:Backend/README.md` | 21 | 0 | 64 | ATUALIZAR |
+| `381a14b:Documentacao/Acoes_do_Dono.md` | 2 | 0 | 9 | ATUALIZAR |
+| `381a14b:Documentacao/Arquitetura_e_operacao.md` | 12 | 0 | 49 | ATUALIZAR |
+| `381a14b:Documentacao/Ativacao_persistencia_2026-11-16.md` | 5 | 0 | 25 | ARQUIVAR |
+| `381a14b:Documentacao/Auditoria_Documental.md` | 1 | 0 | 13 | ATUALIZAR |
+| `381a14b:Documentacao/Capas_das_lojas.md` | 7 | 0 | 46 | ATUALIZAR |
+| `381a14b:Documentacao/Carregamento_e_recuperacao.md` | 5 | 0 | 27 | ATUALIZAR |
+| `381a14b:Documentacao/Chat_e_listas_administrativas.md` | 3 | 0 | 28 | ATUALIZAR |
+| `381a14b:Documentacao/Definicoes_administrativas.md` | 2 | 0 | 33 | ATUALIZAR |
+| `381a14b:Documentacao/Engenharia_e_avaliacao.md` | 7 | 0 | 106 | ARQUIVAR |
+| `381a14b:Documentacao/Fase4_banco.md` | 1 | 0 | 61 | ARQUIVAR |
+| `381a14b:Documentacao/Fidelidade_da_homologacao.md` | 2 | 0 | 34 | ATUALIZAR |
+| `381a14b:Documentacao/Funcionamento_e_reservas.md` | 2 | 0 | 57 | ATUALIZAR |
+| `381a14b:Documentacao/Guia_de_atividades.md` | 4 | 0 | 67 | ATUALIZAR |
+| `381a14b:Documentacao/Homologacao_sem_dados_reais.md` | 13 | 0 | 39 | ATUALIZAR |
+| `381a14b:Documentacao/Inventario_Interfaces_e_Dados.md` | 1046 | 539 | 10 | ATUALIZAR |
+| `381a14b:Documentacao/LEIA_PRIMEIRO_REVISAO.md` | 18 | 0 | 25 | FUNDIR |
+| `381a14b:Documentacao/Mapa_e_atendimento_das_lojas.md` | 8 | 0 | 57 | ATUALIZAR |
+| `381a14b:Documentacao/Modelo_de_Dados.md` | 23 | 1 | 103 | ATUALIZAR |
+| `381a14b:Documentacao/Modularizacao_e_validacao_2026-11-14.md` | 6 | 0 | 30 | ARQUIVAR |
+| `381a14b:Documentacao/Persistencia_gratuita.md` | 10 | 0 | 49 | ATUALIZAR |
+| `381a14b:Documentacao/Plano_de_conclusao.md` | 8 | 0 | 29 | ARQUIVAR |
+| `381a14b:Documentacao/Prontidao_Producao.md` | 6 | 0 | 21 | ATUALIZAR |
+| `381a14b:Documentacao/Publicacao_e_verificacoes_de_seguranca.md` | 4 | 0 | 34 | ATUALIZAR |
+| `381a14b:Documentacao/Publicacao_gratuita_de_homologacao.md` | 6 | 0 | 63 | ATUALIZAR |
+| `381a14b:Documentacao/Publicacao_persistente_2026-11-17.md` | 1 | 0 | 31 | ARQUIVAR |
+| `381a14b:Documentacao/Recuperacao_e_banco_de_producao.md` | 8 | 0 | 52 | ATUALIZAR |
+| `381a14b:Documentacao/Referencia_Backend.md` | 11123 | 1668 | 2731 | ATUALIZAR |
+| `381a14b:Documentacao/Referencia_Frontend.md` | 10285 | 3060 | 2173 | ATUALIZAR |
+| `381a14b:Documentacao/Validacao_2026-11-04.md` | 14 | 0 | 95 | ARQUIVAR |
+| `381a14b:Documentacao/Validacao_homologacao_publicada_2026-11-05.md` | 5 | 0 | 58 | ARQUIVAR |
+| `381a14b:Documentacao/Validacao_manual_complementar_2026-11-06.md` | 5 | 0 | 35 | ARQUIVAR |
+| `381a14b:Documentacao/_projeto_claude/Visao_e_Especificacao_do_Produto.md` | 79 | 0 | 42 | ATUALIZAR |
+| `381a14b:Documentacao/adr/0001-piloto.md` | 1 | 0 | 14 | ATUALIZAR |
+| `381a14b:Documentacao/adr/0002-java21-boot4.md` | 1 | 0 | 5 | ATUALIZAR |
+| `381a14b:Frontend/README.md` | 2 | 0 | 17 | ATUALIZAR |
+| `381a14b:README.md` | 19 | 0 | 17 | ATUALIZAR |
+| `381a14b:SECURITY.md` | 1 | 0 | 2 | ATUALIZAR |
+| **Total** | 22767 | 5268 | 6355 | |
 
 ## Reconciliação
 
@@ -26,6 +83,8 @@ fontes: ["scripts/auditar_docs.py", "scripts/verificar_docs.py"]
 | Validacao_manual_complementar_2026-11-06.md | Erro de aceite de entrega e repetição posterior | ARQUIVAR |
 | Ativacao_persistencia_2026-11-16.md | Verificação de objeto privado e conexão PostgreSQL | ARQUIVAR |
 | Modularizacao_e_validacao_2026-11-14.md | Isolamento por conta e pacote web | ARQUIVAR |
+| Engenharia_e_avaliacao.md | Parecer ligado à revisão anterior, com limites de ensaio e achados | ARQUIVAR |
+| Fase4_banco.md | Medições do banco vinculadas à data da coleta | ARQUIVAR |
 | Modelo_de_Dados.md | Resumo inicial termina em V23. A árvore contém V33 | ATUALIZAR |
 | Inventario_Interfaces_e_Dados.md | Links dependentes da estação de geração | ATUALIZAR |
 | LEIA_PRIMEIRO_REVISAO.md | Índice da revisão anterior | FUNDIR |
@@ -78,7 +137,7 @@ fontes: ["scripts/auditar_docs.py", "scripts/verificar_docs.py"]
 
 [NÃO VERIFICADO] Resultados externos registrados no passado e afirmações livres sem evidência independente continuam identificados como tal. O relatório de contagens estruturais e o gabarito da autoria não medem compreensão de um leitor independente.
 
-[EXECUTADO] Na base auditada, catorze hashes de arquivos, treze referências textuais a chamadas e uma linha do JavaScript divergiam da árvore. Para cada ocorrência dessas famílias, a decisão é ATUALIZAR pela extração da revisão em uso. Os destinos dependentes da máquina foram substituídos por links relativos. O TSV identifica cada ocorrência separadamente. As pastas e os arquivos privados criados na execução são conferidos pelas declarações que os geram.
+[EXECUTADO] Na base auditada, catorze hashes de arquivos, treze referências textuais a chamadas e uma linha do JavaScript divergiam da árvore. Para cada ocorrência dessas famílias, a decisão é ATUALIZAR pela extração da revisão em uso. A mesma decisão se aplica a totais agregados, assinaturas, seletores, trechos de função, enumerações e apontamentos de versão que divergiram na conferência por função. Os destinos dependentes da máquina foram substituídos por links relativos. O TSV identifica cada ocorrência separadamente. As pastas e os arquivos privados criados na execução são conferidos pelas declarações que os geram.
 
 ## Anexos preservados
 

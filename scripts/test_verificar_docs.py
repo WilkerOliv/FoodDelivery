@@ -1,13 +1,15 @@
 """Exercita o detector de defasagem num repositório descartável e valida rejeições."""
-import json
-import os
+import csv
+import io
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
 import verificar_docs as v
+import auditar_docs as audit
 from docs import modelo
+from docs.auditoria_estrutural import Extracao
 
 
 class Verificacao(unittest.TestCase):
@@ -27,6 +29,25 @@ class Verificacao(unittest.TestCase):
             coluna['name'] = 'outra'
             with self.assertRaisesRegex(ValueError, 'dicionário de colunas'):
                 modelo.render(schema)
+
+    def test_citacao_na_funcao_errada(self):
+        name = 'Frontend/src/exemplo.js'
+        code = 'function a(){ return 1; }\nfunction b(){ return 2; }'
+        probe = Extracao({name}, lambda _: code)
+        lines = ['## '+name, '### a — linha 1', '```javascript', 'function a()', '```',
+                 '**Saída declarada:**', '- `return 1;`', '- `return 2;`']
+        checks = {n:ok for n,_,ok in probe.referencias('Frontend',lines)}
+        self.assertEqual({2:True,4:True,7:True,8:False}, checks)
+
+    def test_matriz_historica_reproduzivel(self):
+        output = io.StringIO()
+        audit.audit(audit.BASE,output)
+        output.seek(0)
+        table = '\n'.join(audit.resumo(csv.DictReader(output,delimiter='\t')))
+        doc = (v.DOC/'Auditoria_Documental.md').read_text()
+        self.assertTrue(table in doc, 'Regenere a matriz da base com scripts/auditar_docs.py --resumo')
+        for name in audit.REPORTS:
+            self.assertTrue((v.DOC/'arquivo'/(name+'.md')).is_file(), name)
 
     def test_fonte_alterada_depois_da_revisao(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(v,'ROOT',Path(temp)):
