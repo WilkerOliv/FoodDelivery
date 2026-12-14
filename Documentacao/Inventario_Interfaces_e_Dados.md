@@ -1,908 +1,638 @@
-# Inventário de interface, HTTP e migrações
+# Inventário de interfaces e operação
 
-Inventário estático da árvore de código documentada; uma linha aqui não significa que a ação foi executada em todas as combinações. Consulte a matriz de validação.
+[EXECUTADO] Lista derivada das declarações versionadas. O contrato OpenAPI detalhado é exportado no job de documentação.
 
-## Atributos de interação do frontend
+## Rotas por controlador
 
-Os atributos `data-*` conectam botões, formulários e estados aos handlers documentados na referência. Alguns são seletores de apresentação, não ações. Valores dinâmicos são escapados no template e revalidados no servidor.
-
-| Atributo | Primeira ocorrência |
+| Identificador | Fonte |
 |---|---|
-| `data-about-modal` | [authViews.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/authViews.js:33) |
-| `data-about-us` | [authViews.js:8](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/authViews.js:8) |
-| `data-accept-delivery` | [deliveryBindings.js:3](/home/wilker/Projetos/FoodDelivery/Frontend/src/deliveryBindings.js:3) |
-| `data-accepted` | [main.js:819](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:819) |
-| `data-account-active` | [main.js:570](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:570) |
-| `data-account-role` | [main.js:572](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:572) |
-| `data-account-section` | [main.js:537](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:537) |
-| `data-action` | [shoppingViews.js:49](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:49) |
-| `data-active` | [adminViews.js:41](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/adminViews.js:41) |
-| `data-add-address` | [shoppingViews.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:33) |
-| `data-add-item` | [shoppingViews.js:13](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:13) |
-| `data-add-shift` | [storeHours.js:20](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeHours.js:20) |
-| `data-address-form` | [shoppingViews.js:35](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:35) |
-| `data-admin-account-edit` | [adminActions.js:23](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/adminActions.js:23) |
-| `data-admin-area` | [adminViews.js:6](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/adminViews.js:6) |
-| `data-admin-definition-section` | [main.js:538](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:538) |
-| `data-admin-edit-account` | [main.js:571](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:571) |
-| `data-admin-edit-store` | [main.js:533](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:533) |
-| `data-admin-hours` | [adminStoreEditor.js:37](/home/wilker/Projetos/FoodDelivery/Frontend/src/adminStoreEditor.js:37) |
-| `data-admin-mfa` | [main.js:506](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:506) |
-| `data-admin-page` | [adminPagination.js:21](/home/wilker/Projetos/FoodDelivery/Frontend/src/adminPagination.js:21) |
-| `data-admin-profile-save` | [main.js:526](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:526) |
-| `data-admin-team-section` | [main.js:598](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:598) |
-| `data-admin-ticket` | [supportActions.js:18](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/supportActions.js:18) |
-| `data-approve-store` | [adminActions.js:48](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/adminActions.js:48) |
-| `data-approved` | [courierFinance.js:9](/home/wilker/Projetos/FoodDelivery/Frontend/src/courierFinance.js:9) |
-| `data-auth-mode` | [authViews.js:23](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/authViews.js:23) |
-| `data-available-slots` | [shoppingViews.js:66](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:66) |
-| `data-back` | [courierFinance.js:10](/home/wilker/Projetos/FoodDelivery/Frontend/src/courierFinance.js:10) |
-| `data-booking-date` | [bookingAvailability.js:6](/home/wilker/Projetos/FoodDelivery/Frontend/src/bookingAvailability.js:6) |
-| `data-booking-policy` | [main.js:504](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:504) |
-| `data-cancel-address` | [shoppingViews.js:35](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:35) |
-| `data-cancel-logout` | [main.js:986](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:986) |
-| `data-cancel-order` | [main.js:947](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:947) |
-| `data-cancel-payout` | [courierFinance.js:9](/home/wilker/Projetos/FoodDelivery/Frontend/src/courierFinance.js:9) |
-| `data-cancel-reservation` | [main.js:948](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:948) |
-| `data-cart-mode` | [shoppingViews.js:32](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:32) |
-| `data-catalog-item-update` | [main.js:866](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:866) |
-| `data-category` | [main.js:520](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:520) |
-| `data-category-select` | [main.js:519](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:519) |
-| `data-cep` | [adminActions.js:23](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/adminActions.js:23) |
-| `data-cep-feedback` | [main.js:443](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:443) |
-| `data-chat-draft` | [main.js:607](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:607) |
-| `data-chat-form` | [main.js:606](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:606) |
-| `data-chat-id` | [main.js:731](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:731) |
-| `data-chat-panel` | [main.js:724](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:724) |
-| `data-chat-type` | [main.js:731](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:731) |
-| `data-checkout` | [shoppingViews.js:40](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:40) |
-| `data-checkout-note` | [shoppingViews.js:37](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:37) |
-| `data-checkout-pay` | [main.js:590](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:590) |
-| `data-city` | [main.js:454](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:454) |
-| `data-city-count` | [main.js:443](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:443) |
-| `data-city-list` | [main.js:443](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:443) |
-| `data-city-request` | [main.js:546](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:546) |
-| `data-clear-notifications` | [main.js:932](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:932) |
-| `data-close` | [storeHours.js:14](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeHours.js:14) |
-| `data-close-about` | [authViews.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/authViews.js:33) |
-| `data-close-admin-edit` | [accessibility.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/accessibility.js:33) |
-| `data-close-cart` | [accessibility.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/accessibility.js:33) |
-| `data-close-catalog-edit` | [accessibility.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/accessibility.js:33) |
-| `data-close-chat` | [main.js:608](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:608) |
-| `data-close-item` | [main.js:866](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:866) |
-| `data-close-location` | [main.js:443](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:443) |
-| `data-close-modal` | [accessibility.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/accessibility.js:33) |
-| `data-close-support` | [accessibility.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/accessibility.js:33) |
-| `data-close-today` | [storeHours.js:38](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeHours.js:38) |
-| `data-code` | [courierFinance.js:15](/home/wilker/Projetos/FoodDelivery/Frontend/src/courierFinance.js:15) |
-| `data-confirm-logout` | [main.js:986](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:986) |
-| `data-connect-mercadopago` | [main.js:944](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:944) |
-| `data-courier-finance` | [main.js:507](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:507) |
-| `data-cover-review` | [main.js:578](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:578) |
-| `data-create-item` | [catalogBindings.js:3](/home/wilker/Projetos/FoodDelivery/Frontend/src/catalogBindings.js:3) |
-| `data-create-operator` | [main.js:567](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:567) |
-| `data-create-store` | [main.js:548](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:548) |
-| `data-decide` | [courierFinance.js:9](/home/wilker/Projetos/FoodDelivery/Frontend/src/courierFinance.js:9) |
-| `data-decision` | [main.js:887](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:887) |
-| `data-default-address` | [main.js:953](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:953) |
-| `data-delete-address` | [main.js:954](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:954) |
-| `data-delivery-card` | [main.js:795](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:795) |
-| `data-delivery-status` | [main.js:585](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:585) |
-| `data-dismiss` | [storeHours.js:30](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeHours.js:30) |
-| `data-dismiss-temp-password` | [main.js:574](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:574) |
-| `data-enabled` | [adminViews.js:50](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/adminViews.js:50) |
-| `data-enrollment` | [adminSecurity.js:13](/home/wilker/Projetos/FoodDelivery/Frontend/src/adminSecurity.js:13) |
-| `data-exception-editor` | [storeHours.js:38](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeHours.js:38) |
-| `data-forgot-password` | [authViews.js:31](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/authViews.js:31) |
-| `data-help` | [main.js:380](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:380) |
-| `data-id` | [shoppingViews.js:31](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:31) |
-| `data-item-` | [main.js:845](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:845) |
-| `data-item-activate` | [main.js:553](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:553) |
-| `data-item-deactivate` | [main.js:552](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:552) |
-| `data-item-edit` | [catalogBindings.js:4](/home/wilker/Projetos/FoodDelivery/Frontend/src/catalogBindings.js:4) |
-| `data-item-kind` | [main.js:557](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:557) |
-| `data-location-cep` | [main.js:443](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:443) |
-| `data-location-clear` | [main.js:443](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:443) |
-| `data-location-confirm` | [main.js:443](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:443) |
-| `data-location-gps` | [main.js:443](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:443) |
-| `data-location-map` | [main.js:443](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:443) |
-| `data-location-picker` | [main.js:386](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:386) |
-| `data-location-result` | [main.js:466](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:466) |
-| `data-location-results` | [main.js:443](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:443) |
-| `data-location-search` | [main.js:443](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:443) |
-| `data-location-selection` | [main.js:443](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:443) |
-| `data-location-selection-label` | [main.js:443](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:443) |
-| `data-logout` | [main.js:388](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:388) |
-| `data-lookup-cep` | [shoppingViews.js:35](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:35) |
-| `data-map-canvas` | [storeMaps.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeMaps.js:33) |
-| `data-map-clear` | [storeMaps.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeMaps.js:33) |
-| `data-map-content` | [storeMaps.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeMaps.js:33) |
-| `data-map-feedback` | [storeMaps.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeMaps.js:33) |
-| `data-map-results` | [storeMaps.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeMaps.js:33) |
-| `data-map-search` | [storeMaps.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeMaps.js:33) |
-| `data-map-toggle` | [storeMaps.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeMaps.js:33) |
-| `data-mask` | [adminActions.js:23](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/adminActions.js:23) |
-| `data-merchant-store-select` | [main.js:550](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:550) |
-| `data-mobile-more` | [main.js:383](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:383) |
-| `data-money` | [courierFinance.js:8](/home/wilker/Projetos/FoodDelivery/Frontend/src/courierFinance.js:8) |
-| `data-name` | [adminViews.js:42](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/adminViews.js:42) |
-| `data-next` | [courierFinance.js:16](/home/wilker/Projetos/FoodDelivery/Frontend/src/courierFinance.js:16) |
-| `data-no-show-warning` | [main.js:836](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:836) |
-| `data-notification-target` | [main.js:933](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:933) |
-| `data-offer-delivery` | [main.js:580](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:580) |
-| `data-open` | [storeHours.js:14](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeHours.js:14) |
-| `data-open-chat-id` | [courierViews.js:8](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/courierViews.js:8) |
-| `data-open-chat-type` | [main.js:605](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:605) |
-| `data-operating-hours` | [main.js:551](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:551) |
-| `data-operating-hours-editor` | [storeHours.js:38](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeHours.js:38) |
-| `data-operator-active` | [main.js:569](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:569) |
-| `data-operator-application` | [main.js:568](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:568) |
-| `data-operator-request` | [main.js:545](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:545) |
-| `data-order-cancellation-decision` | [main.js:951](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:951) |
-| `data-order-card` | [main.js:795](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:795) |
-| `data-order-status` | [main.js:579](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:579) |
-| `data-page` | [adminPagination.js:21](/home/wilker/Projetos/FoodDelivery/Frontend/src/adminPagination.js:21) |
-| `data-paid` | [courierFinance.js:9](/home/wilker/Projetos/FoodDelivery/Frontend/src/courierFinance.js:9) |
-| `data-password-change` | [main.js:534](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:534) |
-| `data-pay-after-service` | [main.js:558](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:558) |
-| `data-phone-verify-confirm` | [main.js:536](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:536) |
-| `data-phone-verify-request` | [main.js:535](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:535) |
-| `data-platform-review` | [main.js:547](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:547) |
-| `data-policy` | [courierFinance.js:15](/home/wilker/Projetos/FoodDelivery/Frontend/src/courierFinance.js:15) |
-| `data-prev` | [courierFinance.js:16](/home/wilker/Projetos/FoodDelivery/Frontend/src/courierFinance.js:16) |
-| `data-private-fields` | [adminSecurity.js:6](/home/wilker/Projetos/FoodDelivery/Frontend/src/adminSecurity.js:6) |
-| `data-private-integrations` | [main.js:505](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:505) |
-| `data-professional-active` | [main.js:556](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:556) |
-| `data-professional-create` | [main.js:554](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:554) |
-| `data-professional-hours` | [main.js:555](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:555) |
-| `data-professional-schedule` | [bookingAvailability.js:17](/home/wilker/Projetos/FoodDelivery/Frontend/src/bookingAvailability.js:17) |
-| `data-profile-save` | [main.js:525](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:525) |
-| `data-profile-store-map` | [shoppingViews.js:8](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:8) |
-| `data-qty` | [shoppingViews.js:31](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:31) |
-| `data-recovery-back` | [authViews.js:21](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/authViews.js:21) |
-| `data-recovery-channel` | [authViews.js:38](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/authViews.js:38) |
-| `data-refresh` | [courierFinance.js:16](/home/wilker/Projetos/FoodDelivery/Frontend/src/courierFinance.js:16) |
-| `data-refresh-audit` | [main.js:576](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:576) |
-| `data-refresh-integrations` | [main.js:575](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:575) |
-| `data-remove-key` | [adminSecurity.js:7](/home/wilker/Projetos/FoodDelivery/Frontend/src/adminSecurity.js:7) |
-| `data-remove-shift` | [storeHours.js:14](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeHours.js:14) |
-| `data-reopen-store` | [main.js:587](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:587) |
-| `data-request` | [courierFinance.js:15](/home/wilker/Projetos/FoodDelivery/Frontend/src/courierFinance.js:15) |
-| `data-request-order-cancellation` | [main.js:949](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:949) |
-| `data-request-reservation-cancellation` | [main.js:950](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:950) |
-| `data-reservation-cancellation-decision` | [main.js:819](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:819) |
-| `data-reservation-card` | [main.js:795](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:795) |
-| `data-reservation-status` | [main.js:581](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:581) |
-| `data-reserve` | [shoppingViews.js:13](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/shoppingViews.js:13) |
-| `data-reset-password` | [main.js:573](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:573) |
-| `data-resubmit-store` | [main.js:549](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:549) |
-| `data-resume-order` | [main.js:945](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:945) |
-| `data-resume-reservation` | [main.js:946](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:946) |
-| `data-retry-page` | [main.js:431](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:431) |
-| `data-risk-ack-field` | [main.js:836](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:836) |
-| `data-role` | [adminViews.js:42](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/adminViews.js:42) |
-| `data-save-exception` | [storeHours.js:38](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeHours.js:38) |
-| `data-scroll-stores` | [main.js:589](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:589) |
-| `data-section` | [main.js:592](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:592) |
-| `data-service-city-create` | [main.js:527](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:527) |
-| `data-service-city-toggle` | [main.js:530](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:530) |
-| `data-service-city-update` | [main.js:529](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:529) |
-| `data-service-duration-field` | [main.js:835](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:835) |
-| `data-service-payment-field` | [main.js:835](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:835) |
-| `data-share-location` | [main.js:586](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:586) |
-| `data-shift` | [storeHours.js:18](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeHours.js:18) |
-| `data-shifts` | [storeHours.js:20](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeHours.js:20) |
-| `data-status` | [adminViews.js:43](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/adminViews.js:43) |
-| `data-stock-field` | [main.js:835](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:835) |
-| `data-store` | [main.js:522](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:522) |
-| `data-store-active` | [main.js:583](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:583) |
-| `data-store-category-create` | [main.js:528](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:528) |
-| `data-store-category-delete` | [main.js:531](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:531) |
-| `data-store-commission` | [main.js:943](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:943) |
-| `data-store-cover` | [main.js:577](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:577) |
-| `data-store-directory-map` | [main.js:509](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:509) |
-| `data-store-filter` | [main.js:565](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:565) |
-| `data-store-map-picker` | [adminStoreEditor.js:42](/home/wilker/Projetos/FoodDelivery/Frontend/src/adminStoreEditor.js:42) |
-| `data-support-list` | [main.js:543](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:543) |
-| `data-switch-role` | [main.js:544](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:544) |
-| `data-table` | [merchantViews.js:49](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/merchantViews.js:49) |
-| `data-target-id` | [accountViews.js:33](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/accountViews.js:33) |
-| `data-ticket-admin` | [adminViews.js:43](/home/wilker/Projetos/FoodDelivery/Frontend/src/views/adminViews.js:43) |
-| `data-ticket-back` | [supportActions.js:13](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/supportActions.js:13) |
-| `data-ticket-compose` | [supportActions.js:13](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/supportActions.js:13) |
-| `data-ticket-create` | [supportActions.js:12](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/supportActions.js:12) |
-| `data-ticket-id` | [supportActions.js:18](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/supportActions.js:18) |
-| `data-ticket-open` | [main.js:539](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:539) |
-| `data-ticket-status` | [main.js:540](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:540) |
-| `data-tracking-map` | [main.js:601](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:601) |
-| `data-uf` | [main.js:454](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:454) |
-| `data-update-store` | [main.js:566](/home/wilker/Projetos/FoodDelivery/Frontend/src/main.js:566) |
-| `data-user-ticket` | [supportActions.js:12](/home/wilker/Projetos/FoodDelivery/Frontend/src/features/supportActions.js:12) |
-| `data-whole-day` | [storeHours.js:20](/home/wilker/Projetos/FoodDelivery/Frontend/src/storeHours.js:20) |
-
-## Contratos HTTP declarados
-
-A rota efetiva combina o prefixo da classe e o sufixo do método. `SecurityConfig` decide acesso público/autenticado; `@PreAuthorize` e as verificações de titularidade no corpo restringem a operação. Uma anotação ausente não significa acesso público.
-
-### AdminCategoryController
-
-- [storeCategories](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminCategoryController.java:27)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminCategoryController`
-  - Método: `@GetMapping("/store-categories") @org.springframework.transaction.annotation.Transactional(readOnly = true) public List<AdminStoreCategoryView> storeCategories()`
-- [createStoreCategory](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminCategoryController.java:37)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminCategoryController`
-  - Método: `@PostMapping("/store-categories") @ResponseStatus(HttpStatus.CREATED) @org.springframework.transaction.annotation.Transactional public AdminStoreCategoryView createStoreCategory(@Valid @RequestBody StoreCategoryRequest request)`
-- [deleteStoreCategory](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminCategoryController.java:52)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminCategoryController`
-  - Método: `@DeleteMapping("/store-categories/{id}") @org.springframework.transaction.annotation.Transactional @ResponseStatus(HttpStatus.NO_CONTENT) public void deleteStoreCategory(@PathVariable UUID id)`
-
-### AdminController
-
-- [updateAccountProfile](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:50)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@PutMapping("/accounts/{id}/profile") @org.springframework.transaction.annotation.Transactional public AdminAccountView updateAccountProfile(@PathVariable UUID id, @Valid @RequestBody AdminProfileUpdate request)`
-- [updateStoreProfile](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:82)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@PutMapping("/stores/{id}/profile") @org.springframework.transaction.annotation.Transactional public AdminStoreView updateStoreProfile(@PathVariable UUID id,@Valid @RequestBody br.com.fooddelivery.catalog.CatalogController.StoreRequest request)`
-- [createOperator](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:97)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@PostMapping("/operators") @ResponseStatus(HttpStatus.CREATED) @org.springframework.transaction.annotation.Transactional public Account createOperator(@Valid @RequestBody OperatorRequest request)`
-- [operators](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:119)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@GetMapping("/operators") public List<OperatorView> operators()`
-- [allAccounts](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:124)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@GetMapping("/accounts") public List<AdminAccountView> allAccounts()`
-- [operatorPage](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:129)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@GetMapping("/operators/page") @org.springframework.transaction.annotation.Transactional(readOnly = true) public AdminPage<OperatorView> operatorPage(@RequestParam(defaultValue="0") int page, @RequestParam(defaultValue="25") int size)`
-- [accountPage](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:135)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@GetMapping("/accounts/page") @org.springframework.transaction.annotation.Transactional(readOnly = true) public AdminPage<AdminAccountView> accountPage(@RequestParam(defaultValue="0") int page, @RequestParam(defaultValue="25") int size)`
-- [storePage](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:141)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@GetMapping("/stores/page") @org.springframework.transaction.annotation.Transactional(readOnly = true) public AdminPage<AdminStoreView> storePage(@RequestParam(defaultValue="0") int page, @RequestParam(defaultValue="25") int size, @RequestParam(defaultValue="ALL") String status)`
-- [setAccountActive](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:156)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@PatchMapping("/accounts/{id}/active") @org.springframework.transaction.annotation.Transactional public AdminAccountView setAccountActive(@PathVariable UUID id, @RequestBody AccountActivity request)`
-- [setRoleActive](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:172)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@PatchMapping("/accounts/{id}/roles/{role}") @org.springframework.transaction.annotation.Transactional public AdminAccountView setRoleActive(@PathVariable UUID id, @PathVariable AccountRole role, @RequestBody AccountActivity request)`
-- [resetPassword](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:188)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@PostMapping("/accounts/{id}/password-reset") @org.springframework.transaction.annotation.Transactional public Map<String, Object> resetPassword(@PathVariable UUID id)`
-- [pendingApplications](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:200)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@GetMapping("/operator-applications") public List<OperatorView> pendingApplications()`
-- [approveApplication](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:205)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@PatchMapping("/operator-applications/{id}/approve") @org.springframework.transaction.annotation.Transactional public OperatorView approveApplication(@PathVariable UUID id)`
-- [rejectApplication](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:216)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@PatchMapping("/operator-applications/{id}/reject") @org.springframework.transaction.annotation.Transactional public OperatorView rejectApplication(@PathVariable UUID id)`
-- [deactivate](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:227)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@PatchMapping("/operators/{id}/deactivate") @org.springframework.transaction.annotation.Transactional public Map<String, String> deactivate(@PathVariable UUID id)`
-- [activate](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:245)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@PatchMapping("/operators/{id}/activate") @org.springframework.transaction.annotation.Transactional public Map<String, String> activate(@PathVariable UUID id)`
-- [stores](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:258)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@GetMapping("/stores") @org.springframework.transaction.annotation.Transactional(readOnly = true) public List<AdminStoreView> stores()`
-- [approveStore](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:269)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@PatchMapping("/stores/{id}/approval") @org.springframework.transaction.annotation.Transactional public Store approveStore(@PathVariable UUID id, @RequestBody Approval request)`
-- [setStoreActive](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:282)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@PatchMapping("/stores/{id}/active") @org.springframework.transaction.annotation.Transactional public Store setStoreActive(@PathVariable UUID id, @RequestBody StoreActivity request)`
-- [setCommission](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:293)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@PatchMapping("/stores/{id}/commission") @org.springframework.transaction.annotation.Transactional public Map<String, Object> setCommission(@PathVariable UUID id, @Valid @RequestBody Commission request)`
-- [auditEvents](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:303)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminController`
-  - Método: `@GetMapping("/audit-events") @org.springframework.transaction.annotation.Transactional(readOnly = true) public org.springframework.data.domain.Page<AdminAuditView> auditEvents( @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "50") int size)`
-
-### AdminCoverageController
-
-- [serviceCities](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminCoverageController.java:24)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminCoverageController`
-  - Método: `@GetMapping("/service-cities") public List<ServiceCityView> serviceCities()`
-- [createServiceCity](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminCoverageController.java:29)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminCoverageController`
-  - Método: `@PostMapping("/service-cities") @ResponseStatus(HttpStatus.CREATED) @org.springframework.transaction.annotation.Transactional public ServiceCityView createServiceCity(@Valid @RequestBody ServiceCityRequest request)`
-- [updateServiceCity](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminCoverageController.java:42)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminCoverageController`
-  - Método: `@PutMapping("/service-cities/{id}") @org.springframework.transaction.annotation.Transactional public ServiceCityView updateServiceCity(@PathVariable UUID id, @Valid @RequestBody ServiceCityRequest request)`
-
-### AdminIntegrationStatusController
-
-- [integrations](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminIntegrationStatusController.java:26)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin") @PreAuthorize("hasRole('ADMIN')") public class AdminIntegrationStatusController`
-  - Método: `@GetMapping("/integrations") public List<IntegrationView> integrations()`
-
-### AdminListSummaryController
-
-- [summary](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminListSummaryController.java:22)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin/list-summary") @PreAuthorize("hasRole('ADMIN')") public class AdminListSummaryController`
-  - Método: `@GetMapping @Transactional(readOnly=true) public Map<String, Long> summary()`
-
-### AdminMfaController
-
-- [status](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminMfaController.java:16)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin/mfa") @PreAuthorize("hasRole('ADMIN')") public class AdminMfaController`
-  - Método: `@GetMapping public Object status(Authentication a)`
-- [begin](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminMfaController.java:17)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin/mfa") @PreAuthorize("hasRole('ADMIN')") public class AdminMfaController`
-  - Método: `@PostMapping("/begin") public Object begin(Authentication a,@Valid @RequestBody Request r)`
-- [enable](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminMfaController.java:18)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin/mfa") @PreAuthorize("hasRole('ADMIN')") public class AdminMfaController`
-  - Método: `@PostMapping("/enable") public Object enable(Authentication a,@Valid @RequestBody Request r)`
-- [disable](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/AdminMfaController.java:19)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin/mfa") @PreAuthorize("hasRole('ADMIN')") public class AdminMfaController`
-  - Método: `@PostMapping("/disable") public Object disable(Authentication a,@Valid @RequestBody Request r)`
-
-### IntegrationSettingsController
-
-- [status](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/IntegrationSettingsController.java:13)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin/integration-settings") @PreAuthorize("hasRole('ADMIN')") public class IntegrationSettingsController`
-  - Método: `@GetMapping public Object status()`
-- [update](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/IntegrationSettingsController.java:14)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin/integration-settings") @PreAuthorize("hasRole('ADMIN')") public class IntegrationSettingsController`
-  - Método: `@PutMapping public Object update(Authentication auth,@Valid @RequestBody Request request)`
-
-### ReconciliationController
-
-- [list](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/ReconciliationController.java:15)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin/payment-reconciliations") @PreAuthorize("hasRole('ADMIN')") public class ReconciliationController`
-  - Método: `@GetMapping public Object list(@RequestParam(defaultValue="0")int page)`
-- [reconcile](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/ReconciliationController.java:16)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin/payment-reconciliations") @PreAuthorize("hasRole('ADMIN')") public class ReconciliationController`
-  - Método: `@PostMapping("/{paymentId}") public Object reconcile(@PathVariable UUID paymentId,@Valid @RequestBody Request request,Authentication auth)`
-
-### RefundAdminController
-
-- [list](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/admin/RefundAdminController.java:25)
-  - Classe: `@RestController @RequestMapping("/api/v1/admin/refunds") @PreAuthorize("hasRole('ADMIN')") public class RefundAdminController`
-  - Método: `@GetMapping @Transactional(readOnly = true) public List<RefundCase> list()`
-
-### HealthController
-
-- [status](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/api/HealthController.java:11)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class HealthController`
-  - Método: `@GetMapping("/status") public Map<String, String> status()`
-
-### BookingAvailabilityController
-
-- [publicPolicy](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java:24)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class BookingAvailabilityController`
-  - Método: `@GetMapping("/stores/{id}/booking-policy") @Transactional(readOnly=true) public Policy publicPolicy(@PathVariable UUID id)`
-- [merchantPolicy](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java:25)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class BookingAvailabilityController`
-  - Método: `@GetMapping("/merchant/stores/{id}/booking-policy") @PreAuthorize("hasRole('MERCHANT')") @Transactional public Policy merchantPolicy(@PathVariable UUID id,Authentication a)`
-- [merchantPolicySave](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java:26)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class BookingAvailabilityController`
-  - Método: `@PutMapping("/merchant/stores/{id}/booking-policy") @PreAuthorize("hasRole('MERCHANT')") @Transactional public Policy merchantPolicySave(@PathVariable UUID id,Authentication a,@Valid @RequestBody Policy r)`
-- [adminPolicy](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java:27)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class BookingAvailabilityController`
-  - Método: `@GetMapping("/admin/stores/{id}/booking-policy") @PreAuthorize("hasRole('ADMIN')") @Transactional public Policy adminPolicy(@PathVariable UUID id,Authentication a)`
-- [adminPolicySave](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java:28)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class BookingAvailabilityController`
-  - Método: `@PutMapping("/admin/stores/{id}/booking-policy") @PreAuthorize("hasRole('ADMIN')") @Transactional public Policy adminPolicySave(@PathVariable UUID id,Authentication a,@Valid @RequestBody Policy r)`
-- [merchantHours](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java:30)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class BookingAvailabilityController`
-  - Método: `@GetMapping("/merchant/stores/{id}/professionals/{pid}/availability") @PreAuthorize("hasRole('MERCHANT')") @Transactional public Object merchantHours(@PathVariable UUID id,@PathVariable UUID pid,Authentication a)`
-- [merchantPreview](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java:31)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class BookingAvailabilityController`
-  - Método: `@PostMapping("/merchant/stores/{id}/professionals/{pid}/availability/preview") @PreAuthorize("hasRole('MERCHANT')") public Object merchantPreview(@PathVariable UUID id,@PathVariable UUID pid,Authentication a,@RequestBody StoreHoursChangeService.ChangeRequest r)`
-- [merchantSave](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java:32)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class BookingAvailabilityController`
-  - Método: `@PutMapping("/merchant/stores/{id}/professionals/{pid}/availability") @PreAuthorize("hasRole('MERCHANT')") public Object merchantSave(@PathVariable UUID id,@PathVariable UUID pid,Authentication a,@RequestBody StoreHoursChangeService.ChangeRequest r)`
-- [adminProfessionals](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java:33)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class BookingAvailabilityController`
-  - Método: `@GetMapping("/admin/stores/{id}/professionals") @PreAuthorize("hasRole('ADMIN')") @Transactional public Object adminProfessionals(@PathVariable UUID id,Authentication a)`
-- [adminHours](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java:34)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class BookingAvailabilityController`
-  - Método: `@GetMapping("/admin/stores/{id}/professionals/{pid}/availability") @PreAuthorize("hasRole('ADMIN')") @Transactional public Object adminHours(@PathVariable UUID id,@PathVariable UUID pid,Authentication a)`
-- [adminPreview](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java:35)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class BookingAvailabilityController`
-  - Método: `@PostMapping("/admin/stores/{id}/professionals/{pid}/availability/preview") @PreAuthorize("hasRole('ADMIN')") public Object adminPreview(@PathVariable UUID id,@PathVariable UUID pid,Authentication a,@RequestBody StoreHoursChangeService.ChangeRequest r)`
-- [adminSave](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java:36)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class BookingAvailabilityController`
-  - Método: `@PutMapping("/admin/stores/{id}/professionals/{pid}/availability") @PreAuthorize("hasRole('ADMIN')") public Object adminSave(@PathVariable UUID id,@PathVariable UUID pid,Authentication a,@RequestBody StoreHoursChangeService.ChangeRequest r)`
-- [available](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java:38)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class BookingAvailabilityController`
-  - Método: `@GetMapping("/stores/{id}/availability") @Transactional(readOnly=true) public Object available(@PathVariable UUID id,@RequestParam UUID serviceItemId,@RequestParam LocalDate date,@RequestParam(required=false)UUID professionalId)`
-
-### CatalogController
-
-- [categories](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:32)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@GetMapping("/store-categories") @Transactional(readOnly=true) public List<StoreCategories.Category> categories()`
-- [locations](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:38)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@GetMapping("/store-locations") @Transactional(readOnly=true) public List<LocationView> locations()`
-- [stores](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:47)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@GetMapping("/stores") @Transactional(readOnly=true) public List<StoreView> stores(@RequestParam(required=false) String city,@RequestParam(required=false) String state)`
-- [items](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:54)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@GetMapping("/stores/{id}/items") @Transactional(readOnly=true) public List<CatalogItemView> items(@PathVariable UUID id)`
-- [createStore](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:59)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@PostMapping("/merchant/stores") @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasRole('MERCHANT')") @Transactional public StoreView createStore(@Valid @RequestBody StoreRequest req, Authentication auth)`
-- [myStores](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:67)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@GetMapping("/merchant/stores/mine") @PreAuthorize("hasRole('MERCHANT')") @Transactional(readOnly=true) public List<StoreView> myStores(Authentication auth)`
-- [resubmitStore](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:70)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@PostMapping("/merchant/stores/{id}/resubmit") @PreAuthorize("hasRole('MERCHANT')") @ResponseStatus(HttpStatus.CREATED) @Transactional public StoreView resubmitStore(@PathVariable UUID id,Authentication auth)`
-- [updateStore](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:72)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@PutMapping("/merchant/stores/{id}") @PreAuthorize("hasRole('MERCHANT')") @Transactional public StoreView updateStore(@PathVariable UUID id, @Valid @RequestBody StoreRequest req, Authentication auth)`
-- [merchantHours](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:80)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@GetMapping("/merchant/stores/{id}/hours") @PreAuthorize("hasRole('MERCHANT')") @Transactional(readOnly=true) public StoreOperatingHours.Configuration merchantHours(@PathVariable UUID id, Authentication auth)`
-- [previewHours](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:82)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@PostMapping("/merchant/stores/{id}/hours/preview") @PreAuthorize("hasRole('MERCHANT')") public StoreHoursChangeService.Preview previewHours(@PathVariable UUID id,@RequestBody StoreHoursChangeService.ChangeRequest request,Authentication auth)`
-- [updateMerchantHours](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:84)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@PutMapping("/merchant/stores/{id}/hours") @PreAuthorize("hasRole('MERCHANT')") public StoreHoursChangeService.Saved updateMerchantHours(@PathVariable UUID id,@RequestBody StoreHoursChangeService.ChangeRequest request,Authentication auth)`
-- [administratorHours](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:86)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@GetMapping("/admin/stores/{id}/hours") @PreAuthorize("hasRole('ADMIN')") @Transactional(readOnly=true) public StoreOperatingHours.Configuration administratorHours(@PathVariable UUID id)`
-- [administratorPreviewHours](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:88)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@PostMapping("/admin/stores/{id}/hours/preview") @PreAuthorize("hasRole('ADMIN')") public StoreHoursChangeService.Preview administratorPreviewHours(@PathVariable UUID id,@RequestBody StoreHoursChangeService.ChangeRequest request,Authentication auth)`
-- [administratorSaveHours](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:90)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@PutMapping("/admin/stores/{id}/hours") @PreAuthorize("hasRole('ADMIN')") public StoreHoursChangeService.Saved administratorSaveHours(@PathVariable UUID id,@RequestBody StoreHoursChangeService.ChangeRequest request,Authentication auth)`
-- [publicHours](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:92)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@GetMapping("/stores/{id}/hours") @Transactional(readOnly=true) public StoreOperatingHours.Configuration publicHours(@PathVariable UUID id)`
-- [createItem](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:102)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@PostMapping("/merchant/stores/{id}/items") @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasRole('MERCHANT')") public CatalogItemView createItem(@PathVariable UUID id, @Valid @RequestBody ItemRequest req, Authentication auth)`
-- [myStoreItems](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:108)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@GetMapping("/merchant/stores/{id}/items") @PreAuthorize("hasRole('MERCHANT')") @Transactional(readOnly=true) public List<CatalogItemView> myStoreItems(@PathVariable UUID id, Authentication auth)`
-- [storeProfessionals](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:114)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@GetMapping("/stores/{id}/professionals") @Transactional(readOnly=true) public List<ProfessionalView> storeProfessionals(@PathVariable UUID id)`
-- [myProfessionals](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:119)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@GetMapping("/merchant/stores/{id}/professionals") @PreAuthorize("hasRole('MERCHANT')") @Transactional(readOnly=true) public List<ProfessionalView> myProfessionals(@PathVariable UUID id, Authentication auth)`
-- [createProfessional](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:123)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@PostMapping("/merchant/stores/{id}/professionals") @PreAuthorize("hasRole('MERCHANT')") @ResponseStatus(HttpStatus.CREATED) @Transactional public ProfessionalView createProfessional(@PathVariable UUID id,@Valid @RequestBody ProfessionalRequest request,Authentication auth)`
-- [updateProfessional](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:127)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@PutMapping("/merchant/professionals/{id}") @PreAuthorize("hasRole('MERCHANT')") @Transactional public ProfessionalView updateProfessional(@PathVariable UUID id,@Valid @RequestBody ProfessionalRequest request,Authentication auth)`
-- [setProfessionalActive](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:133)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@PatchMapping("/merchant/professionals/{id}/active") @PreAuthorize("hasRole('MERCHANT')") @Transactional public ProfessionalView setProfessionalActive(@PathVariable UUID id,@RequestBody ProfessionalActiveRequest request,Authentication auth)`
-- [updateItem](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:139)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@PutMapping("/merchant/items/{id}") @PreAuthorize("hasRole('MERCHANT')") @Transactional public CatalogItemView updateItem(@PathVariable UUID id, @Valid @RequestBody ItemRequest req, Authentication auth)`
-- [deactivateItem](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java:144)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CatalogController`
-  - Método: `@DeleteMapping("/merchant/items/{id}") @PreAuthorize("hasRole('MERCHANT')") @ResponseStatus(HttpStatus.NO_CONTENT) @Transactional public void deactivateItem(@PathVariable UUID id,Authentication auth)`
-
-### StoreAssetController
-
-- [submit](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java:38)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class StoreAssetController`
-  - Método: `@PostMapping("/merchant/stores/{id}/cover") @PreAuthorize("hasRole('MERCHANT')") @ResponseStatus(HttpStatus.CREATED) @Transactional public CoverView submit(@PathVariable UUID id,@Valid @RequestBody CoverRequest request,Authentication auth)`
-- [mine](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java:55)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class StoreAssetController`
-  - Método: `@GetMapping("/merchant/stores/{id}/cover-submission") @PreAuthorize("hasRole('MERCHANT')") @Transactional(readOnly=true) public CoverState mine(@PathVariable UUID id,Authentication auth)`
-- [ownPublishedImage](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java:61)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class StoreAssetController`
-  - Método: `@GetMapping("/merchant/stores/{id}/published-cover") @PreAuthorize("hasRole('MERCHANT')") @Transactional(readOnly=true) public ResponseEntity<byte[]> ownPublishedImage(@PathVariable UUID id,Authentication auth)`
-- [pending](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java:68)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class StoreAssetController`
-  - Método: `@GetMapping("/admin/store-covers") @PreAuthorize("hasRole('ADMIN')") @Transactional(readOnly=true) public List<CoverView> pending()`
-- [review](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java:71)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class StoreAssetController`
-  - Método: `@PatchMapping("/admin/store-covers/{id}/review") @PreAuthorize("hasRole('ADMIN')") @Transactional public CoverView review(@PathVariable UUID id,@Valid @RequestBody ReviewRequest request,Authentication auth)`
-- [privateImage](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java:87)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class StoreAssetController`
-  - Método: `@GetMapping("/store-cover-submissions/{id}/image") @Transactional(readOnly=true) public ResponseEntity<byte[]> privateImage(@PathVariable UUID id,Authentication auth)`
-- [readCover](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java:94)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class StoreAssetController`
-  - Método: `@GetMapping("/store-assets/{fileName}") @Transactional(readOnly=true) public ResponseEntity<byte[]> readCover(@PathVariable String fileName)`
-
-### OperationMessageController
-
-- [orderMessages](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/communication/OperationMessageController.java:50)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class OperationMessageController`
-  - Método: `@GetMapping("/orders/{id}/messages") @PreAuthorize("hasAnyRole('CUSTOMER','MERCHANT')") @Transactional(readOnly = true) public ThreadView orderMessages(@PathVariable UUID id, Authentication auth)`
-- [sendOrderMessage](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/communication/OperationMessageController.java:64)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class OperationMessageController`
-  - Método: `@PostMapping("/orders/{id}/messages") @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasAnyRole('CUSTOMER','MERCHANT')") @Transactional public ThreadView sendOrderMessage(@PathVariable UUID id, @Valid @RequestBody SendMessage request, Authentication auth)`
-- [reservationMessages](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/communication/OperationMessageController.java:80)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class OperationMessageController`
-  - Método: `@GetMapping("/reservations/{id}/messages") @PreAuthorize("hasAnyRole('CUSTOMER','MERCHANT')") @Transactional(readOnly = true) public ThreadView reservationMessages(@PathVariable UUID id, Authentication auth)`
-- [sendReservationMessage](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/communication/OperationMessageController.java:94)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class OperationMessageController`
-  - Método: `@PostMapping("/reservations/{id}/messages") @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasAnyRole('CUSTOMER','MERCHANT')") @Transactional public ThreadView sendReservationMessage(@PathVariable UUID id, @Valid @RequestBody SendMessage request, Authentication auth)`
-- [deliveryMessages](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/communication/OperationMessageController.java:110)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class OperationMessageController`
-  - Método: `@GetMapping("/deliveries/{id}/messages") @PreAuthorize("hasAnyRole('CUSTOMER','COURIER')") @Transactional(readOnly = true) public ThreadView deliveryMessages(@PathVariable UUID id, Authentication auth)`
-- [sendDeliveryMessage](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/communication/OperationMessageController.java:121)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class OperationMessageController`
-  - Método: `@PostMapping("/deliveries/{id}/messages") @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasAnyRole('CUSTOMER','COURIER')") @Transactional public ThreadView sendDeliveryMessage(@PathVariable UUID id, @Valid @RequestBody SendMessage request, Authentication auth)`
-
-### DemoController
-
-- [status](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/config/DemoController.java:24)
-  - Classe: `@RestController @Profile("homologacao") @RequestMapping("/api/v1/demo") public class DemoController`
-  - Método: `@GetMapping("/status") public Object status()`
-- [messages](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/config/DemoController.java:25)
-  - Classe: `@RestController @Profile("homologacao") @RequestMapping("/api/v1/demo") public class DemoController`
-  - Método: `@GetMapping("/messages") @PreAuthorize("hasRole('ADMIN')") public Object messages()`
-- [payment](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/config/DemoController.java:28)
-  - Classe: `@RestController @Profile("homologacao") @RequestMapping("/api/v1/demo") public class DemoController`
-  - Método: `@PostMapping("/payments/{id}/{outcome}") @PreAuthorize("hasRole('CUSTOMER')") @Transactional public Object payment(@PathVariable UUID id, @PathVariable String outcome, Authentication auth)`
-
-### DeliveryController
-
-- [offer](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java:17)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class DeliveryController`
-  - Método: `@PostMapping("/merchant/orders/{orderId}/delivery") @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasRole('MERCHANT')") @org.springframework.transaction.annotation.Transactional public DeliveryTask offer(@PathVariable UUID orderId,Authentication a)`
-- [offers](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java:20)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class DeliveryController`
-  - Método: `@GetMapping("/courier/offers") @PreAuthorize("hasRole('COURIER')") @org.springframework.transaction.annotation.Transactional(readOnly=true) public List<OfferView> offers()`
-- [mine](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java:21)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class DeliveryController`
-  - Método: `@GetMapping("/courier/deliveries") @PreAuthorize("hasRole('COURIER')") @org.springframework.transaction.annotation.Transactional(readOnly=true) public List<AssignedView> mine(Authentication a)`
-- [accept](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java:22)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class DeliveryController`
-  - Método: `@PostMapping("/courier/offers/{id}/accept") @PreAuthorize("hasRole('COURIER')") @org.springframework.transaction.annotation.Transactional public DeliveryTask accept(@PathVariable UUID id,Authentication a)`
-- [progress](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java:24)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class DeliveryController`
-  - Método: `@PatchMapping("/courier/deliveries/{id}") @PreAuthorize("hasRole('COURIER')") @org.springframework.transaction.annotation.Transactional public AssignedView progress(@PathVariable UUID id,@Valid @RequestBody Update u,Authentication a)`
-- [location](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java:26)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class DeliveryController`
-  - Método: `@PatchMapping("/courier/deliveries/{id}/location") @PreAuthorize("hasRole('COURIER')") @org.springframework.transaction.annotation.Transactional public void location(@PathVariable UUID id,@Valid @RequestBody LocationUpdate u,Authentication a)`
-
-### CourierFinanceController
-
-- [mine](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java:16)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CourierFinanceController`
-  - Método: `@GetMapping("/courier/finance") @PreAuthorize("hasRole('COURIER')") public Object mine(Authentication a,@RequestParam(defaultValue="0") int page)`
-- [code](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java:17)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CourierFinanceController`
-  - Método: `@PostMapping("/courier/payout-code") @PreAuthorize("hasRole('COURIER')") public Object code(Authentication a,@Valid @RequestBody Password r)`
-- [request](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java:18)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CourierFinanceController`
-  - Método: `@PostMapping("/courier/payouts") @PreAuthorize("hasRole('COURIER')") public Object request(Authentication a,@Valid @RequestBody Request r)`
-- [cancel](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java:19)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CourierFinanceController`
-  - Método: `@PostMapping("/courier/payouts/{id}/cancel") @PreAuthorize("hasRole('COURIER')") public Object cancel(Authentication a,@PathVariable UUID id)`
-- [admin](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java:20)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CourierFinanceController`
-  - Método: `@GetMapping("/admin/courier-finance") @PreAuthorize("hasRole('ADMIN')") public Object admin(@RequestParam(defaultValue="0") int page)`
-- [policy](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java:21)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CourierFinanceController`
-  - Método: `@PostMapping("/admin/courier-finance/policy") @PreAuthorize("hasRole('ADMIN')") public Object policy(Authentication a,@Valid @RequestBody Policy r)`
-- [decision](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java:22)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CourierFinanceController`
-  - Método: `@PostMapping("/admin/courier-finance/payouts/{id}/decision") @PreAuthorize("hasRole('ADMIN')") public Object decision(Authentication a,@PathVariable UUID id,@Valid @RequestBody Decision r)`
-- [paid](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java:23)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class CourierFinanceController`
-  - Método: `@PostMapping("/admin/courier-finance/payouts/{id}/paid") @PreAuthorize("hasRole('ADMIN')") public Object paid(Authentication a,@PathVariable UUID id,@Valid @RequestBody Paid r)`
-
-### AuthController
-
-- [register](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/AuthController.java:34)
-  - Classe: `@RestController @RequestMapping("/api/v1/auth") public class AuthController`
-  - Método: `@PostMapping("/register") @ResponseStatus(HttpStatus.CREATED) public Map<String, Object> register(@Valid @RequestBody RegisterRequest request)`
-- [applyForOperator](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/AuthController.java:41)
-  - Classe: `@RestController @RequestMapping("/api/v1/auth") public class AuthController`
-  - Método: `@PostMapping("/operator-applications") @org.springframework.web.bind.annotation.ResponseStatus(HttpStatus.GONE) public Map<String, Object> applyForOperator(@Valid @RequestBody OperatorApplicationRequest request)`
-- [login](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/AuthController.java:47)
-  - Classe: `@RestController @RequestMapping("/api/v1/auth") public class AuthController`
-  - Método: `@PostMapping("/login") public ResponseEntity<Map<String, Object>> login(@Valid @RequestBody LoginRequest request)`
-- [logout](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/AuthController.java:52)
-  - Classe: `@RestController @RequestMapping("/api/v1/auth") public class AuthController`
-  - Método: `@PostMapping("/logout") public ResponseEntity<Void> logout()`
-- [requestPasswordRecovery](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/AuthController.java:57)
-  - Classe: `@RestController @RequestMapping("/api/v1/auth") public class AuthController`
-  - Método: `@PostMapping("/password-recovery") @ResponseStatus(HttpStatus.ACCEPTED) public Map<String, String> requestPasswordRecovery(@Valid @RequestBody RecoveryRequest request)`
-- [resetPassword](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/AuthController.java:64)
-  - Classe: `@RestController @RequestMapping("/api/v1/auth") public class AuthController`
-  - Método: `@PostMapping("/password-recovery/reset") public Map<String, String> resetPassword(@Valid @RequestBody RecoveryResetRequest request)`
-
-### CustomerAddressController
-
-- [list](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/CustomerAddressController.java:26)
-  - Classe: `@RestController @RequestMapping("/api/v1/account/addresses") @PreAuthorize("hasRole('CUSTOMER')") public class CustomerAddressController`
-  - Método: `@GetMapping @Transactional(readOnly = true) public List<AddressView> list(Authentication auth)`
-- [create](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/CustomerAddressController.java:32)
-  - Classe: `@RestController @RequestMapping("/api/v1/account/addresses") @PreAuthorize("hasRole('CUSTOMER')") public class CustomerAddressController`
-  - Método: `@PostMapping @ResponseStatus(HttpStatus.CREATED) @Transactional public AddressView create(@Valid @RequestBody AddressRequest request, Authentication auth)`
-- [update](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/CustomerAddressController.java:45)
-  - Classe: `@RestController @RequestMapping("/api/v1/account/addresses") @PreAuthorize("hasRole('CUSTOMER')") public class CustomerAddressController`
-  - Método: `@PutMapping("/{id}") @Transactional public AddressView update(@PathVariable UUID id, @Valid @RequestBody AddressRequest request, Authentication auth)`
-- [makeDefault](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/CustomerAddressController.java:57)
-  - Classe: `@RestController @RequestMapping("/api/v1/account/addresses") @PreAuthorize("hasRole('CUSTOMER')") public class CustomerAddressController`
-  - Método: `@PatchMapping("/{id}/default") @Transactional public AddressView makeDefault(@PathVariable UUID id, Authentication auth)`
-- [delete](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/CustomerAddressController.java:66)
-  - Classe: `@RestController @RequestMapping("/api/v1/account/addresses") @PreAuthorize("hasRole('CUSTOMER')") public class CustomerAddressController`
-  - Método: `@DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) @Transactional public void delete(@PathVariable UUID id, Authentication auth)`
-
-### ProfileController
-
-- [me](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/ProfileController.java:18)
-  - Classe: `@RestController @RequestMapping("/api/v1/account") @org.springframework.transaction.annotation.Transactional public class ProfileController`
-  - Método: `@GetMapping("/me") public Account me(Authentication auth)`
-- [update](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/ProfileController.java:19)
-  - Classe: `@RestController @RequestMapping("/api/v1/account") @org.springframework.transaction.annotation.Transactional public class ProfileController`
-  - Método: `@PutMapping("/profile") public Account update(@Valid @RequestBody ProfileUpdate p,Authentication auth)`
-- [applyForOperator](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/ProfileController.java:20)
-  - Classe: `@RestController @RequestMapping("/api/v1/account") @org.springframework.transaction.annotation.Transactional public class ProfileController`
-  - Método: `@PostMapping("/operator-applications") @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.GONE) public Account applyForOperator(@Valid @RequestBody OperatorApplication p,Authentication auth)`
-- [changePassword](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/ProfileController.java:21)
-  - Classe: `@RestController @RequestMapping("/api/v1/account") @org.springframework.transaction.annotation.Transactional public class ProfileController`
-  - Método: `@PostMapping("/password") public org.springframework.http.ResponseEntity<java.util.Map<String,Object>> changePassword(@Valid @RequestBody PasswordChange p,Authentication auth)`
-- [requestPhoneVerification](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/ProfileController.java:22)
-  - Classe: `@RestController @RequestMapping("/api/v1/account") @org.springframework.transaction.annotation.Transactional public class ProfileController`
-  - Método: `@PostMapping("/phone-verification") @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.ACCEPTED) public java.util.Map<String,String> requestPhoneVerification(Authentication auth)`
-- [confirmPhone](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/identity/ProfileController.java:23)
-  - Classe: `@RestController @RequestMapping("/api/v1/account") @org.springframework.transaction.annotation.Transactional public class ProfileController`
-  - Método: `@PostMapping("/phone-verification/confirm") public java.util.Map<String,String> confirmPhone(@Valid @RequestBody PhoneVerification p,Authentication auth)`
-
-### DemoGeocodingController
-
-- [search](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/location/DemoGeocodingController.java:15)
-  - Classe: `@RestController @Profile("homologacao") @RequestMapping("/api/v1/geography") public class DemoGeocodingController`
-  - Método: `@GetMapping("/search") public Object search(@RequestParam String query)`
-- [reverse](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/location/DemoGeocodingController.java:21)
-  - Classe: `@RestController @Profile("homologacao") @RequestMapping("/api/v1/geography") public class DemoGeocodingController`
-  - Método: `@GetMapping("/reverse") public Object reverse(@RequestParam double latitude,@RequestParam double longitude)`
-
-### GeocodingController
-
-- [search](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/location/GeocodingController.java:40)
-  - Classe: `@RestController @org.springframework.context.annotation.Profile("!homologacao") @RequestMapping("/api/v1/geography") public class GeocodingController`
-  - Método: `@GetMapping("/search") public JsonNode search(@RequestParam("query") String query)`
-- [reverse](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/location/GeocodingController.java:57)
-  - Classe: `@RestController @org.springframework.context.annotation.Profile("!homologacao") @RequestMapping("/api/v1/geography") public class GeocodingController`
-  - Método: `@GetMapping("/reverse") public JsonNode reverse(@RequestParam double latitude, @RequestParam double longitude)`
-
-### NotificationController
-
-- [list](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/notifications/NotificationController.java:17)
-  - Classe: `@RestController @RequestMapping("/api/v1/account/notifications") public class NotificationController`
-  - Método: `@GetMapping public List<AccountNotification> list(Authentication auth)`
-- [read](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/notifications/NotificationController.java:20)
-  - Classe: `@RestController @RequestMapping("/api/v1/account/notifications") public class NotificationController`
-  - Método: `@PatchMapping("/{id}/read") public AccountNotification read(@PathVariable UUID id, Authentication auth)`
-- [clear](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/notifications/NotificationController.java:25)
-  - Classe: `@RestController @RequestMapping("/api/v1/account/notifications") public class NotificationController`
-  - Método: `@DeleteMapping @ResponseStatus(HttpStatus.NO_CONTENT) public void clear(Authentication auth)`
-
-### OrderController
-
-- [create](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java:45)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class OrderController`
-  - Método: `@PostMapping("/orders") @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasRole('CUSTOMER')") @Transactional public CheckoutResponse create(@Valid @RequestBody CreateOrder request, Authentication auth)`
-- [mine](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java:57)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class OrderController`
-  - Método: `@GetMapping("/orders/mine") @PreAuthorize("hasRole('CUSTOMER')") @Transactional(readOnly = true) public List<OrderView> mine(Authentication auth)`
-- [merchantOrders](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java:67)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class OrderController`
-  - Método: `@GetMapping("/merchant/orders") @PreAuthorize("hasRole('MERCHANT')") @Transactional(readOnly = true) public List<OrderView> merchantOrders(Authentication auth)`
-- [cancelUnpaid](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java:76)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class OrderController`
-  - Método: `@PostMapping("/orders/{id}/cancel") @PreAuthorize("hasRole('CUSTOMER')") @Transactional public OrderView cancelUnpaid(@PathVariable UUID id, Authentication auth)`
-- [requestCancellation](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java:84)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class OrderController`
-  - Método: `@PostMapping("/orders/{id}/cancellation-request") @PreAuthorize("hasRole('CUSTOMER')") @Transactional public OrderView requestCancellation(@PathVariable UUID id,@Valid @RequestBody CancellationRequest request,Authentication auth)`
-- [decideCancellation](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java:92)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class OrderController`
-  - Método: `@PatchMapping("/merchant/orders/{id}/cancellation-request") @PreAuthorize("hasRole('MERCHANT')") @Transactional public OrderView decideCancellation(@PathVariable UUID id,@Valid @RequestBody CancellationDecision request,Authentication auth)`
-- [status](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java:100)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class OrderController`
-  - Método: `@PatchMapping("/merchant/orders/{id}/status") @PreAuthorize("hasRole('MERCHANT')") @Transactional public OrderView status(@PathVariable UUID id, @Valid @RequestBody StatusChange request, Authentication auth)`
-
-### DevelopmentPaymentController
-
-- [get](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/payments/DevelopmentPaymentController.java:14)
-  - Classe: `@RestController @RequestMapping("/api/v1/dev/payments") @Profile("dev-h2") public class DevelopmentPaymentController`
-  - Método: `@GetMapping("/{id}") @PreAuthorize("hasRole('CUSTOMER')") public Payment get(@PathVariable UUID id,Authentication auth)`
-- [approve](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/payments/DevelopmentPaymentController.java:15)
-  - Classe: `@RestController @RequestMapping("/api/v1/dev/payments") @Profile("dev-h2") public class DevelopmentPaymentController`
-  - Método: `@PostMapping("/{id}/approve") @PreAuthorize("hasRole('CUSTOMER')") public Payment approve(@PathVariable UUID id,Authentication auth)`
-
-### MercadoPagoAccountController
-
-- [connect](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoAccountController.java:18)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class MercadoPagoAccountController`
-  - Método: `@PostMapping("/merchant/stores/{storeId}/mercadopago/connect") @PreAuthorize("hasRole('MERCHANT')") public Map<String,String> connect(@PathVariable UUID storeId,Authentication auth)`
-- [status](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoAccountController.java:24)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class MercadoPagoAccountController`
-  - Método: `@GetMapping("/merchant/stores/{storeId}/mercadopago/status") @PreAuthorize("hasRole('MERCHANT')") public MarketplaceAccountService.ConnectionStatus status(@PathVariable UUID storeId,Authentication auth)`
-- [callback](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoAccountController.java:28)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class MercadoPagoAccountController`
-  - Método: `@GetMapping("/payments/mercadopago/callback") public RedirectView callback(@RequestParam(required=false) String code,@RequestParam(required=false) String state, @RequestParam(required=false) String error)`
-
-### MercadoPagoWebhookController
-
-- [receive](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoWebhookController.java:31)
-  - Classe: `@RestController @RequestMapping("/api/v1/webhooks/mercadopago") public class MercadoPagoWebhookController`
-  - Método: `@PostMapping @ResponseStatus(HttpStatus.OK) public Map<String,String> receive(@RequestParam(name="data.id",required=false) String dataId, @RequestParam(required=false) String type,@RequestParam(name="payment_id") UUID internalPaymentId, @RequestHeader(name="x-signature",required=false) String signature, @RequestHeader(name="x-request-id",required=false) String requestId)`
-
-### PaymentController
-
-- [createCheckout](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/payments/PaymentController.java:17)
-  - Classe: `@RestController @RequestMapping("/api/v1/payments") @PreAuthorize("hasRole('CUSTOMER')") public class PaymentController`
-  - Método: `@PostMapping("/{id}/checkout") public MercadoPagoCheckoutService.CheckoutView createCheckout(@PathVariable UUID id,Authentication auth)`
-- [get](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/payments/PaymentController.java:22)
-  - Classe: `@RestController @RequestMapping("/api/v1/payments") @PreAuthorize("hasRole('CUSTOMER')") public class PaymentController`
-  - Método: `@GetMapping("/{id}") @org.springframework.transaction.annotation.Transactional(readOnly=true) public PaymentView get(@PathVariable UUID id,Authentication auth)`
-- [sync](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/payments/PaymentController.java:31)
-  - Classe: `@RestController @RequestMapping("/api/v1/payments") @PreAuthorize("hasRole('CUSTOMER')") public class PaymentController`
-  - Método: `@PostMapping("/{id}/sync") public PaymentView sync(@PathVariable UUID id,@RequestBody SyncRequest request,Authentication auth)`
-
-### PlatformRequestController
-
-- [mine](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/platform/PlatformRequestController.java:24)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class PlatformRequestController`
-  - Método: `@GetMapping("/account/platform-requests") @Transactional(readOnly=true) public List<RequestView> mine(Authentication auth)`
-- [requestRole](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/platform/PlatformRequestController.java:26)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class PlatformRequestController`
-  - Método: `@PostMapping("/account/platform-requests/roles") @ResponseStatus(HttpStatus.CREATED) @Transactional public RequestView requestRole(@Valid @RequestBody RoleRequest body,Authentication auth)`
-- [requestCity](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/platform/PlatformRequestController.java:36)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class PlatformRequestController`
-  - Método: `@PostMapping("/account/platform-requests/cities") @ResponseStatus(HttpStatus.CREATED) @Transactional public RequestView requestCity(@Valid @RequestBody CityRequest body,Authentication auth)`
-- [all](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/platform/PlatformRequestController.java:45)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class PlatformRequestController`
-  - Método: `@GetMapping("/admin/platform-requests") @PreAuthorize("hasRole('ADMIN')") @Transactional(readOnly=true) public List<RequestView> all()`
-- [review](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/platform/PlatformRequestController.java:48)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class PlatformRequestController`
-  - Método: `@PatchMapping("/admin/platform-requests/{id}/review") @PreAuthorize("hasRole('ADMIN')") @Transactional public RequestView review(@PathVariable UUID id,@Valid @RequestBody Review body,Authentication auth)`
-
-### DevelopmentReservationPaymentController
-
-- [approve](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/reservations/DevelopmentReservationPaymentController.java:17)
-  - Classe: `@RestController @RequestMapping("/api/v1/dev/reservations") @Profile("dev-h2") public class DevelopmentReservationPaymentController`
-  - Método: `@PostMapping("/{id}/approve-payment") @PreAuthorize("hasRole('CUSTOMER')") public Object approve(@PathVariable UUID id,Authentication auth)`
-
-### ReservationController
-
-- [create](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java:62)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class ReservationController`
-  - Método: `@PostMapping("/reservations") @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasRole('CUSTOMER')") @Transactional public CreateResponse create(@Valid @RequestBody Request request, Authentication auth)`
-- [mine](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java:111)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class ReservationController`
-  - Método: `@GetMapping("/reservations/mine") @PreAuthorize("hasRole('CUSTOMER')") @Transactional(readOnly = true) public List<ReservationView> mine(Authentication auth)`
-- [merchant](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java:121)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class ReservationController`
-  - Método: `@GetMapping("/merchant/reservations") @PreAuthorize("hasRole('MERCHANT')") @Transactional(readOnly = true) public List<ReservationView> merchant(Authentication auth)`
-- [cancelUnpaid](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java:131)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class ReservationController`
-  - Método: `@PostMapping("/reservations/{id}/cancel") @PreAuthorize("hasRole('CUSTOMER')") @Transactional public ReservationView cancelUnpaid(@PathVariable UUID id, Authentication auth)`
-- [requestCancellation](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java:155)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class ReservationController`
-  - Método: `@PostMapping("/reservations/{id}/cancellation-request") @PreAuthorize("hasRole('CUSTOMER')") @Transactional public ReservationView requestCancellation(@PathVariable UUID id,@Valid @RequestBody CancellationNote request,Authentication auth)`
-- [decideCancellation](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java:176)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class ReservationController`
-  - Método: `@PatchMapping("/merchant/reservations/{id}/cancellation-request") @PreAuthorize("hasRole('MERCHANT')") @Transactional public ReservationView decideCancellation(@PathVariable UUID id,@Valid @RequestBody CancellationDecision request,Authentication auth)`
-- [update](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java:191)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class ReservationController`
-  - Método: `@PatchMapping("/merchant/reservations/{id}") @PreAuthorize("hasRole('MERCHANT')") @Transactional public ReservationView update(@PathVariable UUID id, @Valid @RequestBody Change change, Authentication auth)`
-
-### SupportTicketController
-
-- [mine](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java:31)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class SupportTicketController`
-  - Método: `@GetMapping("/support/tickets/mine") @PreAuthorize("hasAnyRole('CUSTOMER','MERCHANT','COURIER','ADMIN')") @Transactional(readOnly=true) public List<TicketView> mine(Authentication auth)`
-- [create](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java:39)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class SupportTicketController`
-  - Método: `@PostMapping("/support/tickets") @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasAnyRole('CUSTOMER','MERCHANT','COURIER')") @Transactional public TicketDetail create(@Valid @RequestBody CreateRequest request, Authentication auth)`
-- [mineDetail](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java:54)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class SupportTicketController`
-  - Método: `@GetMapping("/support/tickets/{id}") @PreAuthorize("hasAnyRole('CUSTOMER','MERCHANT','COURIER')") @Transactional(readOnly=true) public TicketDetail mineDetail(@PathVariable UUID id, Authentication auth)`
-- [reply](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java:59)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class SupportTicketController`
-  - Método: `@PostMapping("/support/tickets/{id}/messages") @PreAuthorize("hasAnyRole('CUSTOMER','MERCHANT','COURIER')") @Transactional public TicketDetail reply(@PathVariable UUID id,@Valid @RequestBody MessageRequest request,Authentication auth)`
-- [all](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java:70)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class SupportTicketController`
-  - Método: `@GetMapping("/admin/support-tickets") @PreAuthorize("hasRole('ADMIN')") @Transactional(readOnly=true) public List<TicketView> all()`
-- [page](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java:75)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class SupportTicketController`
-  - Método: `@GetMapping("/admin/support-tickets/page") @PreAuthorize("hasRole('ADMIN')") @Transactional(readOnly=true) public br.com.fooddelivery.admin.AdminPage<TicketView> page(@RequestParam(defaultValue="0") int page, @RequestParam(defaultValue="25") int size)`
-- [adminDetail](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java:86)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class SupportTicketController`
-  - Método: `@GetMapping("/admin/support-tickets/{id}") @PreAuthorize("hasRole('ADMIN')") @Transactional(readOnly=true) public TicketDetail adminDetail(@PathVariable UUID id)`
-- [adminReply](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java:91)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class SupportTicketController`
-  - Método: `@PostMapping("/admin/support-tickets/{id}/messages") @PreAuthorize("hasRole('ADMIN')") @Transactional public TicketDetail adminReply(@PathVariable UUID id,@Valid @RequestBody MessageRequest request,Authentication auth)`
-- [updateStatus](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java:102)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class SupportTicketController`
-  - Método: `@PatchMapping("/admin/support-tickets/{id}/status") @PreAuthorize("hasRole('ADMIN')") @Transactional public TicketView updateStatus(@PathVariable UUID id,@Valid @RequestBody StatusRequest request)`
-
-### DemoWhatsAppController
-
-- [accept](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/whatsapp/DemoWhatsAppController.java:11)
-  - Classe: `@RestController @Profile("homologacao") @RequestMapping("/api/v1/demo/whatsapp") @PreAuthorize("hasRole('ADMIN')") public class DemoWhatsAppController`
-  - Método: `@PostMapping public Object accept(@Valid @RequestBody Request r)`
-
-### WhatsAppController
-
-- [status](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/whatsapp/WhatsAppController.java:21)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class WhatsAppController`
-  - Método: `@GetMapping("/account/whatsapp-link") public Object status(Authentication a)`
-- [bind](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/whatsapp/WhatsAppController.java:22)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class WhatsAppController`
-  - Método: `@PostMapping("/account/whatsapp-link") public Object bind(Authentication a,@Valid @RequestBody Password request)`
-- [unbind](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/whatsapp/WhatsAppController.java:23)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class WhatsAppController`
-  - Método: `@DeleteMapping("/account/whatsapp-link") public Object unbind(Authentication a,@Valid @RequestBody Password request)`
-- [verify](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/whatsapp/WhatsAppController.java:25)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class WhatsAppController`
-  - Método: `@GetMapping(value="/webhooks/whatsapp",produces="text/plain") public String verify(@RequestParam(name="hub.mode")String mode,@RequestParam(name="hub.verify_token")String token,@RequestParam(name="hub.challenge")String challenge)`
-- [receive](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/whatsapp/WhatsAppController.java:27)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class WhatsAppController`
-  - Método: `@PostMapping("/webhooks/whatsapp") public Object receive(@RequestBody byte[] body,@RequestHeader(name="X-Hub-Signature-256",required=false)String signature)`
-- [admin](/home/wilker/Projetos/FoodDelivery/Backend/src/main/java/br/com/fooddelivery/whatsapp/WhatsAppController.java:28)
-  - Classe: `@RestController @RequestMapping("/api/v1") public class WhatsAppController`
-  - Método: `@GetMapping("/admin/whatsapp-status") @PreAuthorize("hasRole('ADMIN')") public Object admin()`
-
-## Migrações e razão da separação
-
-Flyway executa a sequência V1–V31. V9 tem variantes H2/PostgreSQL para diferenças de mecanismo. O perfil escolhe uma variante, nunca as duas. Os demais scripts são comuns. Hibernate valida o resultado; não é proprietário do esquema.
-
-| Versão / arquivo | DDL e finalidade identificável |
+| `DELETE /api/v1/account/addresses/{id}` | [LIDO CustomerAddressController.java:66](../Backend/src/main/java/br/com/fooddelivery/identity/CustomerAddressController.java#L66) |
+| `DELETE /api/v1/account/notifications` | [LIDO NotificationController.java:25](../Backend/src/main/java/br/com/fooddelivery/notifications/NotificationController.java#L25) |
+| `DELETE /api/v1/account/whatsapp-link` | [LIDO WhatsAppController.java:23](../Backend/src/main/java/br/com/fooddelivery/whatsapp/WhatsAppController.java#L23) |
+| `DELETE /api/v1/admin/store-categories/{id}` | [LIDO AdminCategoryController.java:52](../Backend/src/main/java/br/com/fooddelivery/admin/AdminCategoryController.java#L52) |
+| `DELETE /api/v1/merchant/items/{id}` | [LIDO CatalogController.java:144](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L144) |
+| `GET /api/v1/account/addresses` | [LIDO CustomerAddressController.java:26](../Backend/src/main/java/br/com/fooddelivery/identity/CustomerAddressController.java#L26) |
+| `GET /api/v1/account/me` | [LIDO ProfileController.java:18](../Backend/src/main/java/br/com/fooddelivery/identity/ProfileController.java#L18) |
+| `GET /api/v1/account/notifications` | [LIDO NotificationController.java:17](../Backend/src/main/java/br/com/fooddelivery/notifications/NotificationController.java#L17) |
+| `GET /api/v1/account/platform-requests` | [LIDO PlatformRequestController.java:24](../Backend/src/main/java/br/com/fooddelivery/platform/PlatformRequestController.java#L24) |
+| `GET /api/v1/account/whatsapp-link` | [LIDO WhatsAppController.java:21](../Backend/src/main/java/br/com/fooddelivery/whatsapp/WhatsAppController.java#L21) |
+| `GET /api/v1/admin/accounts` | [LIDO AdminController.java:124](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L124) |
+| `GET /api/v1/admin/accounts/page` | [LIDO AdminController.java:135](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L135) |
+| `GET /api/v1/admin/audit-events` | [LIDO AdminController.java:303](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L303) |
+| `GET /api/v1/admin/courier-finance` | [LIDO CourierFinanceController.java:20](../Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java#L20) |
+| `GET /api/v1/admin/integration-settings` | [LIDO IntegrationSettingsController.java:13](../Backend/src/main/java/br/com/fooddelivery/admin/IntegrationSettingsController.java#L13) |
+| `GET /api/v1/admin/integrations` | [LIDO AdminIntegrationStatusController.java:26](../Backend/src/main/java/br/com/fooddelivery/admin/AdminIntegrationStatusController.java#L26) |
+| `GET /api/v1/admin/list-summary` | [LIDO AdminListSummaryController.java:22](../Backend/src/main/java/br/com/fooddelivery/admin/AdminListSummaryController.java#L22) |
+| `GET /api/v1/admin/mfa` | [LIDO AdminMfaController.java:16](../Backend/src/main/java/br/com/fooddelivery/admin/AdminMfaController.java#L16) |
+| `GET /api/v1/admin/operator-applications` | [LIDO AdminController.java:200](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L200) |
+| `GET /api/v1/admin/operators` | [LIDO AdminController.java:119](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L119) |
+| `GET /api/v1/admin/operators/page` | [LIDO AdminController.java:129](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L129) |
+| `GET /api/v1/admin/payment-reconciliations` | [LIDO ReconciliationController.java:15](../Backend/src/main/java/br/com/fooddelivery/admin/ReconciliationController.java#L15) |
+| `GET /api/v1/admin/platform-requests` | [LIDO PlatformRequestController.java:45](../Backend/src/main/java/br/com/fooddelivery/platform/PlatformRequestController.java#L45) |
+| `GET /api/v1/admin/proxy-diagnostic` | [LIDO ProxyDiagnostic.java:36](../Backend/src/main/java/br/com/fooddelivery/config/ProxyDiagnostic.java#L36) |
+| `GET /api/v1/admin/refunds` | [LIDO RefundAdminController.java:25](../Backend/src/main/java/br/com/fooddelivery/admin/RefundAdminController.java#L25) |
+| `GET /api/v1/admin/service-cities` | [LIDO AdminCoverageController.java:24](../Backend/src/main/java/br/com/fooddelivery/admin/AdminCoverageController.java#L24) |
+| `GET /api/v1/admin/store-categories` | [LIDO AdminCategoryController.java:27](../Backend/src/main/java/br/com/fooddelivery/admin/AdminCategoryController.java#L27) |
+| `GET /api/v1/admin/store-covers` | [LIDO StoreAssetController.java:68](../Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java#L68) |
+| `GET /api/v1/admin/stores` | [LIDO AdminController.java:258](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L258) |
+| `GET /api/v1/admin/stores/page` | [LIDO AdminController.java:141](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L141) |
+| `GET /api/v1/admin/stores/{id}/booking-policy` | [LIDO BookingAvailabilityController.java:27](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L27) |
+| `GET /api/v1/admin/stores/{id}/hours` | [LIDO CatalogController.java:86](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L86) |
+| `GET /api/v1/admin/stores/{id}/professionals` | [LIDO BookingAvailabilityController.java:33](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L33) |
+| `GET /api/v1/admin/stores/{id}/professionals/{pid}/availability` | [LIDO BookingAvailabilityController.java:34](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L34) |
+| `GET /api/v1/admin/support-tickets` | [LIDO SupportTicketController.java:70](../Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java#L70) |
+| `GET /api/v1/admin/support-tickets/page` | [LIDO SupportTicketController.java:75](../Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java#L75) |
+| `GET /api/v1/admin/support-tickets/{id}` | [LIDO SupportTicketController.java:86](../Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java#L86) |
+| `GET /api/v1/admin/whatsapp-status` | [LIDO WhatsAppController.java:28](../Backend/src/main/java/br/com/fooddelivery/whatsapp/WhatsAppController.java#L28) |
+| `GET /api/v1/courier/deliveries` | [LIDO DeliveryController.java:21](../Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java#L21) |
+| `GET /api/v1/courier/finance` | [LIDO CourierFinanceController.java:16](../Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java#L16) |
+| `GET /api/v1/courier/offers` | [LIDO DeliveryController.java:20](../Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java#L20) |
+| `GET /api/v1/deliveries/{id}/messages` | [LIDO OperationMessageController.java:110](../Backend/src/main/java/br/com/fooddelivery/communication/OperationMessageController.java#L110) |
+| `GET /api/v1/demo/messages` | [LIDO DemoController.java:25](../Backend/src/main/java/br/com/fooddelivery/config/DemoController.java#L25) |
+| `GET /api/v1/demo/status` | [LIDO DemoController.java:24](../Backend/src/main/java/br/com/fooddelivery/config/DemoController.java#L24) |
+| `GET /api/v1/dev/payments/{id}` | [LIDO DevelopmentPaymentController.java:14](../Backend/src/main/java/br/com/fooddelivery/payments/DevelopmentPaymentController.java#L14) |
+| `GET /api/v1/geography/reverse` | [LIDO DemoGeocodingController.java:21](../Backend/src/main/java/br/com/fooddelivery/location/DemoGeocodingController.java#L21) |
+| `GET /api/v1/geography/reverse` | [LIDO GeocodingController.java:57](../Backend/src/main/java/br/com/fooddelivery/location/GeocodingController.java#L57) |
+| `GET /api/v1/geography/search` | [LIDO DemoGeocodingController.java:15](../Backend/src/main/java/br/com/fooddelivery/location/DemoGeocodingController.java#L15) |
+| `GET /api/v1/geography/search` | [LIDO GeocodingController.java:40](../Backend/src/main/java/br/com/fooddelivery/location/GeocodingController.java#L40) |
+| `GET /api/v1/merchant/orders` | [LIDO OrderController.java:67](../Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java#L67) |
+| `GET /api/v1/merchant/reservations` | [LIDO ReservationController.java:121](../Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java#L121) |
+| `GET /api/v1/merchant/stores/mine` | [LIDO CatalogController.java:67](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L67) |
+| `GET /api/v1/merchant/stores/{id}/booking-policy` | [LIDO BookingAvailabilityController.java:25](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L25) |
+| `GET /api/v1/merchant/stores/{id}/cover-submission` | [LIDO StoreAssetController.java:55](../Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java#L55) |
+| `GET /api/v1/merchant/stores/{id}/hours` | [LIDO CatalogController.java:80](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L80) |
+| `GET /api/v1/merchant/stores/{id}/items` | [LIDO CatalogController.java:108](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L108) |
+| `GET /api/v1/merchant/stores/{id}/professionals` | [LIDO CatalogController.java:119](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L119) |
+| `GET /api/v1/merchant/stores/{id}/professionals/{pid}/availability` | [LIDO BookingAvailabilityController.java:30](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L30) |
+| `GET /api/v1/merchant/stores/{id}/published-cover` | [LIDO StoreAssetController.java:61](../Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java#L61) |
+| `GET /api/v1/merchant/stores/{storeId}/mercadopago/status` | [LIDO MercadoPagoAccountController.java:24](../Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoAccountController.java#L24) |
+| `GET /api/v1/orders/mine` | [LIDO OrderController.java:57](../Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java#L57) |
+| `GET /api/v1/orders/{id}/messages` | [LIDO OperationMessageController.java:50](../Backend/src/main/java/br/com/fooddelivery/communication/OperationMessageController.java#L50) |
+| `GET /api/v1/payments/mercadopago/callback` | [LIDO MercadoPagoAccountController.java:28](../Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoAccountController.java#L28) |
+| `GET /api/v1/payments/{id}` | [LIDO PaymentController.java:22](../Backend/src/main/java/br/com/fooddelivery/payments/PaymentController.java#L22) |
+| `GET /api/v1/reservations/mine` | [LIDO ReservationController.java:111](../Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java#L111) |
+| `GET /api/v1/reservations/{id}/messages` | [LIDO OperationMessageController.java:80](../Backend/src/main/java/br/com/fooddelivery/communication/OperationMessageController.java#L80) |
+| `GET /api/v1/status` | [LIDO HealthController.java:11](../Backend/src/main/java/br/com/fooddelivery/api/HealthController.java#L11) |
+| `GET /api/v1/store-assets/{fileName}` | [LIDO StoreAssetController.java:94](../Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java#L94) |
+| `GET /api/v1/store-categories` | [LIDO CatalogController.java:32](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L32) |
+| `GET /api/v1/store-cover-submissions/{id}/image` | [LIDO StoreAssetController.java:87](../Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java#L87) |
+| `GET /api/v1/store-locations` | [LIDO CatalogController.java:38](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L38) |
+| `GET /api/v1/stores` | [LIDO CatalogController.java:47](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L47) |
+| `GET /api/v1/stores/{id}/availability` | [LIDO BookingAvailabilityController.java:38](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L38) |
+| `GET /api/v1/stores/{id}/booking-policy` | [LIDO BookingAvailabilityController.java:24](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L24) |
+| `GET /api/v1/stores/{id}/hours` | [LIDO CatalogController.java:92](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L92) |
+| `GET /api/v1/stores/{id}/items` | [LIDO CatalogController.java:54](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L54) |
+| `GET /api/v1/stores/{id}/professionals` | [LIDO CatalogController.java:114](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L114) |
+| `GET /api/v1/support/tickets/mine` | [LIDO SupportTicketController.java:31](../Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java#L31) |
+| `GET /api/v1/support/tickets/{id}` | [LIDO SupportTicketController.java:54](../Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java#L54) |
+| `GET /api/v1/webhooks/whatsapp` | [LIDO WhatsAppController.java:25](../Backend/src/main/java/br/com/fooddelivery/whatsapp/WhatsAppController.java#L25) |
+| `PATCH /api/v1/account/addresses/{id}/default` | [LIDO CustomerAddressController.java:57](../Backend/src/main/java/br/com/fooddelivery/identity/CustomerAddressController.java#L57) |
+| `PATCH /api/v1/account/notifications/{id}/read` | [LIDO NotificationController.java:20](../Backend/src/main/java/br/com/fooddelivery/notifications/NotificationController.java#L20) |
+| `PATCH /api/v1/admin/accounts/{id}/active` | [LIDO AdminController.java:156](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L156) |
+| `PATCH /api/v1/admin/accounts/{id}/roles/{role}` | [LIDO AdminController.java:172](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L172) |
+| `PATCH /api/v1/admin/operator-applications/{id}/approve` | [LIDO AdminController.java:205](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L205) |
+| `PATCH /api/v1/admin/operator-applications/{id}/reject` | [LIDO AdminController.java:216](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L216) |
+| `PATCH /api/v1/admin/operators/{id}/activate` | [LIDO AdminController.java:245](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L245) |
+| `PATCH /api/v1/admin/operators/{id}/deactivate` | [LIDO AdminController.java:227](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L227) |
+| `PATCH /api/v1/admin/platform-requests/{id}/review` | [LIDO PlatformRequestController.java:48](../Backend/src/main/java/br/com/fooddelivery/platform/PlatformRequestController.java#L48) |
+| `PATCH /api/v1/admin/store-covers/{id}/review` | [LIDO StoreAssetController.java:71](../Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java#L71) |
+| `PATCH /api/v1/admin/stores/{id}/active` | [LIDO AdminController.java:282](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L282) |
+| `PATCH /api/v1/admin/stores/{id}/approval` | [LIDO AdminController.java:269](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L269) |
+| `PATCH /api/v1/admin/stores/{id}/commission` | [LIDO AdminController.java:293](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L293) |
+| `PATCH /api/v1/admin/support-tickets/{id}/status` | [LIDO SupportTicketController.java:102](../Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java#L102) |
+| `PATCH /api/v1/courier/deliveries/{id}` | [LIDO DeliveryController.java:24](../Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java#L24) |
+| `PATCH /api/v1/courier/deliveries/{id}/location` | [LIDO DeliveryController.java:26](../Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java#L26) |
+| `PATCH /api/v1/merchant/orders/{id}/cancellation-request` | [LIDO OrderController.java:92](../Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java#L92) |
+| `PATCH /api/v1/merchant/orders/{id}/status` | [LIDO OrderController.java:100](../Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java#L100) |
+| `PATCH /api/v1/merchant/professionals/{id}/active` | [LIDO CatalogController.java:133](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L133) |
+| `PATCH /api/v1/merchant/reservations/{id}` | [LIDO ReservationController.java:191](../Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java#L191) |
+| `PATCH /api/v1/merchant/reservations/{id}/cancellation-request` | [LIDO ReservationController.java:176](../Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java#L176) |
+| `POST /api/v1/account/addresses` | [LIDO CustomerAddressController.java:32](../Backend/src/main/java/br/com/fooddelivery/identity/CustomerAddressController.java#L32) |
+| `POST /api/v1/account/operator-applications` | [LIDO ProfileController.java:20](../Backend/src/main/java/br/com/fooddelivery/identity/ProfileController.java#L20) |
+| `POST /api/v1/account/password` | [LIDO ProfileController.java:21](../Backend/src/main/java/br/com/fooddelivery/identity/ProfileController.java#L21) |
+| `POST /api/v1/account/phone-verification` | [LIDO ProfileController.java:22](../Backend/src/main/java/br/com/fooddelivery/identity/ProfileController.java#L22) |
+| `POST /api/v1/account/phone-verification/confirm` | [LIDO ProfileController.java:23](../Backend/src/main/java/br/com/fooddelivery/identity/ProfileController.java#L23) |
+| `POST /api/v1/account/platform-requests/cities` | [LIDO PlatformRequestController.java:36](../Backend/src/main/java/br/com/fooddelivery/platform/PlatformRequestController.java#L36) |
+| `POST /api/v1/account/platform-requests/roles` | [LIDO PlatformRequestController.java:26](../Backend/src/main/java/br/com/fooddelivery/platform/PlatformRequestController.java#L26) |
+| `POST /api/v1/account/whatsapp-link` | [LIDO WhatsAppController.java:22](../Backend/src/main/java/br/com/fooddelivery/whatsapp/WhatsAppController.java#L22) |
+| `POST /api/v1/admin/accounts/{id}/password-reset` | [LIDO AdminController.java:188](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L188) |
+| `POST /api/v1/admin/courier-finance/payouts/{id}/decision` | [LIDO CourierFinanceController.java:22](../Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java#L22) |
+| `POST /api/v1/admin/courier-finance/payouts/{id}/paid` | [LIDO CourierFinanceController.java:23](../Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java#L23) |
+| `POST /api/v1/admin/courier-finance/policy` | [LIDO CourierFinanceController.java:21](../Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java#L21) |
+| `POST /api/v1/admin/mfa/begin` | [LIDO AdminMfaController.java:17](../Backend/src/main/java/br/com/fooddelivery/admin/AdminMfaController.java#L17) |
+| `POST /api/v1/admin/mfa/disable` | [LIDO AdminMfaController.java:19](../Backend/src/main/java/br/com/fooddelivery/admin/AdminMfaController.java#L19) |
+| `POST /api/v1/admin/mfa/enable` | [LIDO AdminMfaController.java:18](../Backend/src/main/java/br/com/fooddelivery/admin/AdminMfaController.java#L18) |
+| `POST /api/v1/admin/operators` | [LIDO AdminController.java:97](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L97) |
+| `POST /api/v1/admin/payment-reconciliations/{paymentId}` | [LIDO ReconciliationController.java:16](../Backend/src/main/java/br/com/fooddelivery/admin/ReconciliationController.java#L16) |
+| `POST /api/v1/admin/service-cities` | [LIDO AdminCoverageController.java:29](../Backend/src/main/java/br/com/fooddelivery/admin/AdminCoverageController.java#L29) |
+| `POST /api/v1/admin/store-categories` | [LIDO AdminCategoryController.java:37](../Backend/src/main/java/br/com/fooddelivery/admin/AdminCategoryController.java#L37) |
+| `POST /api/v1/admin/stores/{id}/hours/preview` | [LIDO CatalogController.java:88](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L88) |
+| `POST /api/v1/admin/stores/{id}/professionals/{pid}/availability/preview` | [LIDO BookingAvailabilityController.java:35](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L35) |
+| `POST /api/v1/admin/support-tickets/{id}/messages` | [LIDO SupportTicketController.java:91](../Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java#L91) |
+| `POST /api/v1/auth/login` | [LIDO AuthController.java:47](../Backend/src/main/java/br/com/fooddelivery/identity/AuthController.java#L47) |
+| `POST /api/v1/auth/logout` | [LIDO AuthController.java:52](../Backend/src/main/java/br/com/fooddelivery/identity/AuthController.java#L52) |
+| `POST /api/v1/auth/operator-applications` | [LIDO AuthController.java:41](../Backend/src/main/java/br/com/fooddelivery/identity/AuthController.java#L41) |
+| `POST /api/v1/auth/password-recovery` | [LIDO AuthController.java:57](../Backend/src/main/java/br/com/fooddelivery/identity/AuthController.java#L57) |
+| `POST /api/v1/auth/password-recovery/reset` | [LIDO AuthController.java:64](../Backend/src/main/java/br/com/fooddelivery/identity/AuthController.java#L64) |
+| `POST /api/v1/auth/register` | [LIDO AuthController.java:34](../Backend/src/main/java/br/com/fooddelivery/identity/AuthController.java#L34) |
+| `POST /api/v1/courier/offers/{id}/accept` | [LIDO DeliveryController.java:22](../Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java#L22) |
+| `POST /api/v1/courier/payout-code` | [LIDO CourierFinanceController.java:17](../Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java#L17) |
+| `POST /api/v1/courier/payouts` | [LIDO CourierFinanceController.java:18](../Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java#L18) |
+| `POST /api/v1/courier/payouts/{id}/cancel` | [LIDO CourierFinanceController.java:19](../Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceController.java#L19) |
+| `POST /api/v1/deliveries/{id}/messages` | [LIDO OperationMessageController.java:121](../Backend/src/main/java/br/com/fooddelivery/communication/OperationMessageController.java#L121) |
+| `POST /api/v1/demo/payments/{id}/{outcome}` | [LIDO DemoController.java:28](../Backend/src/main/java/br/com/fooddelivery/config/DemoController.java#L28) |
+| `POST /api/v1/demo/whatsapp` | [LIDO DemoWhatsAppController.java:11](../Backend/src/main/java/br/com/fooddelivery/whatsapp/DemoWhatsAppController.java#L11) |
+| `POST /api/v1/dev/payments/{id}/approve` | [LIDO DevelopmentPaymentController.java:15](../Backend/src/main/java/br/com/fooddelivery/payments/DevelopmentPaymentController.java#L15) |
+| `POST /api/v1/dev/reservations/{id}/approve-payment` | [LIDO DevelopmentReservationPaymentController.java:17](../Backend/src/main/java/br/com/fooddelivery/reservations/DevelopmentReservationPaymentController.java#L17) |
+| `POST /api/v1/merchant/orders/{orderId}/delivery` | [LIDO DeliveryController.java:17](../Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java#L17) |
+| `POST /api/v1/merchant/stores` | [LIDO CatalogController.java:59](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L59) |
+| `POST /api/v1/merchant/stores/{id}/cover` | [LIDO StoreAssetController.java:38](../Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java#L38) |
+| `POST /api/v1/merchant/stores/{id}/hours/preview` | [LIDO CatalogController.java:82](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L82) |
+| `POST /api/v1/merchant/stores/{id}/items` | [LIDO CatalogController.java:102](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L102) |
+| `POST /api/v1/merchant/stores/{id}/professionals` | [LIDO CatalogController.java:123](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L123) |
+| `POST /api/v1/merchant/stores/{id}/professionals/{pid}/availability/preview` | [LIDO BookingAvailabilityController.java:31](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L31) |
+| `POST /api/v1/merchant/stores/{id}/resubmit` | [LIDO CatalogController.java:70](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L70) |
+| `POST /api/v1/merchant/stores/{storeId}/mercadopago/connect` | [LIDO MercadoPagoAccountController.java:18](../Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoAccountController.java#L18) |
+| `POST /api/v1/orders` | [LIDO OrderController.java:45](../Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java#L45) |
+| `POST /api/v1/orders/{id}/cancel` | [LIDO OrderController.java:76](../Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java#L76) |
+| `POST /api/v1/orders/{id}/cancellation-request` | [LIDO OrderController.java:84](../Backend/src/main/java/br/com/fooddelivery/orders/OrderController.java#L84) |
+| `POST /api/v1/orders/{id}/messages` | [LIDO OperationMessageController.java:64](../Backend/src/main/java/br/com/fooddelivery/communication/OperationMessageController.java#L64) |
+| `POST /api/v1/payments/{id}/checkout` | [LIDO PaymentController.java:17](../Backend/src/main/java/br/com/fooddelivery/payments/PaymentController.java#L17) |
+| `POST /api/v1/payments/{id}/sync` | [LIDO PaymentController.java:31](../Backend/src/main/java/br/com/fooddelivery/payments/PaymentController.java#L31) |
+| `POST /api/v1/reservations` | [LIDO ReservationController.java:62](../Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java#L62) |
+| `POST /api/v1/reservations/{id}/cancel` | [LIDO ReservationController.java:131](../Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java#L131) |
+| `POST /api/v1/reservations/{id}/cancellation-request` | [LIDO ReservationController.java:155](../Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java#L155) |
+| `POST /api/v1/reservations/{id}/messages` | [LIDO OperationMessageController.java:94](../Backend/src/main/java/br/com/fooddelivery/communication/OperationMessageController.java#L94) |
+| `POST /api/v1/support/tickets` | [LIDO SupportTicketController.java:39](../Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java#L39) |
+| `POST /api/v1/support/tickets/{id}/messages` | [LIDO SupportTicketController.java:59](../Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java#L59) |
+| `POST /api/v1/webhooks/mercadopago` | [LIDO MercadoPagoWebhookController.java:36](../Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoWebhookController.java#L36) |
+| `POST /api/v1/webhooks/whatsapp` | [LIDO WhatsAppController.java:27](../Backend/src/main/java/br/com/fooddelivery/whatsapp/WhatsAppController.java#L27) |
+| `PUT /api/v1/account/addresses/{id}` | [LIDO CustomerAddressController.java:45](../Backend/src/main/java/br/com/fooddelivery/identity/CustomerAddressController.java#L45) |
+| `PUT /api/v1/account/profile` | [LIDO ProfileController.java:19](../Backend/src/main/java/br/com/fooddelivery/identity/ProfileController.java#L19) |
+| `PUT /api/v1/admin/accounts/{id}/profile` | [LIDO AdminController.java:50](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L50) |
+| `PUT /api/v1/admin/integration-settings` | [LIDO IntegrationSettingsController.java:14](../Backend/src/main/java/br/com/fooddelivery/admin/IntegrationSettingsController.java#L14) |
+| `PUT /api/v1/admin/service-cities/{id}` | [LIDO AdminCoverageController.java:42](../Backend/src/main/java/br/com/fooddelivery/admin/AdminCoverageController.java#L42) |
+| `PUT /api/v1/admin/stores/{id}/booking-policy` | [LIDO BookingAvailabilityController.java:28](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L28) |
+| `PUT /api/v1/admin/stores/{id}/hours` | [LIDO CatalogController.java:90](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L90) |
+| `PUT /api/v1/admin/stores/{id}/professionals/{pid}/availability` | [LIDO BookingAvailabilityController.java:36](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L36) |
+| `PUT /api/v1/admin/stores/{id}/profile` | [LIDO AdminController.java:82](../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L82) |
+| `PUT /api/v1/merchant/items/{id}` | [LIDO CatalogController.java:139](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L139) |
+| `PUT /api/v1/merchant/professionals/{id}` | [LIDO CatalogController.java:127](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L127) |
+| `PUT /api/v1/merchant/stores/{id}` | [LIDO CatalogController.java:72](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L72) |
+| `PUT /api/v1/merchant/stores/{id}/booking-policy` | [LIDO BookingAvailabilityController.java:26](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L26) |
+| `PUT /api/v1/merchant/stores/{id}/hours` | [LIDO CatalogController.java:84](../Backend/src/main/java/br/com/fooddelivery/catalog/CatalogController.java#L84) |
+| `PUT /api/v1/merchant/stores/{id}/professionals/{pid}/availability` | [LIDO BookingAvailabilityController.java:32](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L32) |
+
+## Variáveis sem valores
+
+| Identificador | Fonte |
 |---|---|
-| [V1__initial_schema.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V1__initial_schema.sql) | 13 instruções; relações/índices: `accounts`, `catalog_items`, `customer_orders`, `delivery_tasks`, `order_lines`, `payments`, `reservations`, `stores` |
-| [V2__account_profiles_and_notifications.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V2__account_profiles_and_notifications.sql) | 7 instruções; relações/índices: `account_notifications`, `accounts` |
-| [V3__marketplace_payment_support.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V3__marketplace_payment_support.sql) | 13 instruções; relações/índices: `customer_orders`, `marketplace_payment_accounts`, `payments`, `stores` |
-| [V4__payment_expiration_and_reservation_capacity.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V4__payment_expiration_and_reservation_capacity.sql) | 4 instruções; relações/índices: `reservation_slots`, `reservations` |
-| [V5__refund_tracking.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V5__refund_tracking.sql) | 5 instruções; relações/índices: `payments` |
-| [V6__operator_applications_and_store_branding.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V6__operator_applications_and_store_branding.sql) | 4 instruções; relações/índices: `accounts`, `stores` |
-| [V7__customer_address_book.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V7__customer_address_book.sql) | 2 instruções; relações/índices: `customer_addresses` |
-| [V8__delivery_location_sharing.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V8__delivery_location_sharing.sql) | 3 instruções; relações/índices: `delivery_tasks` |
-| [V9__account_security_and_store_location.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-h2/V9__account_security_and_store_location.sql) | 13 instruções; relações/índices: `accounts`, `stores` |
-| [V9__account_security_and_store_location.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-postgres/V9__account_security_and_store_location.sql) | 13 instruções; relações/índices: `accounts`, `stores` |
-| [V10__account_credential_version.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V10__account_credential_version.sql) | 1 instruções; relações/índices: `accounts` |
-| [V11__operation_messages.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V11__operation_messages.sql) | 6 instruções; relações/índices: `customer_orders`, `operation_messages`, `reservations` |
-| [V12__support_tickets.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V12__support_tickets.sql) | 5 instruções; relações/índices: `support_ticket_messages`, `support_tickets` |
-| [V13__account_platform_requests.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V13__account_platform_requests.sql) | 6 instruções; relações/índices: `platform_requests`, `service_cities`, `stores` |
-| [V14__password_recovery.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V14__password_recovery.sql) | 3 instruções; relações/índices: `accounts`, `recovery_codes` |
-| [V15__service_payment_options.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V15__service_payment_options.sql) | 2 instruções; relações/índices: `catalog_items`, `reservations` |
-| [V16__administrator_store_categories.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V16__administrator_store_categories.sql) | 2 instruções; relações/índices: `store_categories` |
-| [V17__store_professionals_and_soft_delete.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V17__store_professionals_and_soft_delete.sql) | 6 instruções; relações/índices: `reservation_slots`, `reservations`, `store_professionals` |
-| [V18__notification_navigation_targets.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V18__notification_navigation_targets.sql) | 3 instruções; relações/índices: `account_notifications` |
-| [V19__store_operating_hours.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V19__store_operating_hours.sql) | 3 instruções; relações/índices: `stores` |
-| [V20__reservation_capacity_and_service_duration.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V20__reservation_capacity_and_service_duration.sql) | 15 instruções; relações/índices: `catalog_items`, `reservation_slots`, `reservations` |
-| [V21__customer_cancellation_requests.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V21__customer_cancellation_requests.sql) | 8 instruções; relações/índices: `customer_orders`, `reservations` |
-| [V22__store_map_coordinates.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V22__store_map_coordinates.sql) | 2 instruções; relações/índices: `stores` |
-| [V23__admin_audit_events.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V23__admin_audit_events.sql) | 3 instruções; relações/índices: `admin_audit_events` |
-| [V24__store_cover_moderation.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V24__store_cover_moderation.sql) | 3 instruções; relações/índices: `store_cover_submissions` |
-| [V25__store_fulfillment_options.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V25__store_fulfillment_options.sql) | 4 instruções; relações/índices: `stores` |
-| [V26__reservation_hours_change_notice.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V26__reservation_hours_change_notice.sql) | 4 instruções; relações/índices: `reservations` |
-| [V27__courier_finance.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V27__courier_finance.sql) | 7 instruções; relações/índices: `courier_compensation`, `courier_earnings`, `courier_payouts`, `delivery_tasks` |
-| [V28__payment_reconciliation.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V28__payment_reconciliation.sql) | 2 instruções; relações/índices: `payment_reconciliations` |
-| [V29__private_configuration_and_admin_mfa.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V29__private_configuration_and_admin_mfa.sql) | 2 instruções; relações/índices: `administrator_mfa`, `private_settings` |
-| [V30__professional_availability_and_booking_policy.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V30__professional_availability_and_booking_policy.sql) | 6 instruções; relações/índices: `store_professionals`, `stores` |
-| [V31__whatsapp_commerce.sql](/home/wilker/Projetos/FoodDelivery/Backend/src/main/resources/db/migration-common/V31__whatsapp_commerce.sql) | 7 instruções; relações/índices: `whatsapp_bindings`, `whatsapp_events`, `whatsapp_replies`, `whatsapp_sessions` |
+| `APP_ADMIN_EMAIL` | [LIDO persistente.py:42](../deploy/persistente.py#L42) |
+| `APP_ADMIN_EMAIL` | [LIDO render.yaml:37](../render.yaml#L37) |
+| `APP_ADMIN_PASSWORD` | [LIDO persistente.py:43](../deploy/persistente.py#L43) |
+| `APP_ADMIN_PASSWORD` | [LIDO render.yaml:39](../render.yaml#L39) |
+| `APP_SECURITY_CLIENT_ADDRESS_HEADER` | [LIDO persistente.py:65](../deploy/persistente.py#L65) |
+| `AUTH_COOKIE_SECURE` | [LIDO application.yml:49](../Backend/src/main/resources/application.yml#L49) |
+| `AUTH_COOKIE_SECURE` | [LIDO application.yml:150](../Backend/src/main/resources/application.yml#L150) |
+| `AUTH_COOKIE_SECURE` | [LIDO persistente.py:59](../deploy/persistente.py#L59) |
+| `DATABASE_PASSWORD` | [LIDO application.yml:89](../Backend/src/main/resources/application.yml#L89) |
+| `DATABASE_PASSWORD` | [LIDO application.yml:131](../Backend/src/main/resources/application.yml#L131) |
+| `DATABASE_PASSWORD` | [LIDO persistente.py:36](../deploy/persistente.py#L36) |
+| `DATABASE_PASSWORD` | [LIDO persistente.py:40](../deploy/persistente.py#L40) |
+| `DATABASE_PASSWORD` | [LIDO render.yaml:27](../render.yaml#L27) |
+| `DATABASE_POOL_SIZE` | [LIDO application.yml:93](../Backend/src/main/resources/application.yml#L93) |
+| `DATABASE_POOL_SIZE` | [LIDO application.yml:135](../Backend/src/main/resources/application.yml#L135) |
+| `DATABASE_POOL_SIZE` | [LIDO render.yaml:17](../render.yaml#L17) |
+| `DATABASE_SCHEMA` | [LIDO application.yml:92](../Backend/src/main/resources/application.yml#L92) |
+| `DATABASE_SCHEMA` | [LIDO application.yml:97](../Backend/src/main/resources/application.yml#L97) |
+| `DATABASE_SCHEMA` | [LIDO application.yml:98](../Backend/src/main/resources/application.yml#L98) |
+| `DATABASE_SCHEMA` | [LIDO application.yml:134](../Backend/src/main/resources/application.yml#L134) |
+| `DATABASE_SCHEMA` | [LIDO application.yml:139](../Backend/src/main/resources/application.yml#L139) |
+| `DATABASE_SCHEMA` | [LIDO application.yml:140](../Backend/src/main/resources/application.yml#L140) |
+| `DATABASE_SCHEMA` | [LIDO persistente.py:28](../deploy/persistente.py#L28) |
+| `DATABASE_SCHEMA` | [LIDO render.yaml:15](../render.yaml#L15) |
+| `DATABASE_URL` | [LIDO application.yml:87](../Backend/src/main/resources/application.yml#L87) |
+| `DATABASE_URL` | [LIDO application.yml:129](../Backend/src/main/resources/application.yml#L129) |
+| `DATABASE_URL` | [LIDO persistente.py:19](../deploy/persistente.py#L19) |
+| `DATABASE_URL` | [LIDO render.yaml:23](../render.yaml#L23) |
+| `DATABASE_USERNAME` | [LIDO application.yml:88](../Backend/src/main/resources/application.yml#L88) |
+| `DATABASE_USERNAME` | [LIDO application.yml:130](../Backend/src/main/resources/application.yml#L130) |
+| `DATABASE_USERNAME` | [LIDO persistente.py:30](../deploy/persistente.py#L30) |
+| `DATABASE_USERNAME` | [LIDO render.yaml:25](../render.yaml#L25) |
+| `FOODDELIVERY_ALLOWED_ORIGINS` | [LIDO application.yml:31](../Backend/src/main/resources/application.yml#L31) |
+| `FOODDELIVERY_ALLOWED_ORIGINS` | [LIDO persistente.py:60](../deploy/persistente.py#L60) |
+| `FRONTEND_URL` | [LIDO application.yml:57](../Backend/src/main/resources/application.yml#L57) |
+| `FRONTEND_URL` | [LIDO persistente.py:60](../deploy/persistente.py#L60) |
+| `JWT_SECRET` | [LIDO application.yml:51](../Backend/src/main/resources/application.yml#L51) |
+| `JWT_SECRET` | [LIDO application.yml:149](../Backend/src/main/resources/application.yml#L149) |
+| `JWT_SECRET` | [LIDO persistente.py:46](../deploy/persistente.py#L46) |
+| `JWT_SECRET` | [LIDO render.yaml:33](../render.yaml#L33) |
+| `MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE` | [LIDO persistente.py:66](../deploy/persistente.py#L66) |
+| `MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS` | [LIDO persistente.py:67](../deploy/persistente.py#L67) |
+| `MP_CLIENT_ID` | [LIDO application.yml:54](../Backend/src/main/resources/application.yml#L54) |
+| `MP_CLIENT_SECRET` | [LIDO application.yml:55](../Backend/src/main/resources/application.yml#L55) |
+| `MP_NOTIFICATION_BASE_URL` | [LIDO application.yml:60](../Backend/src/main/resources/application.yml#L60) |
+| `MP_NOTIFICATION_BASE_URL` | [LIDO persistente.py:63](../deploy/persistente.py#L63) |
+| `MP_REDIRECT_URI` | [LIDO application.yml:56](../Backend/src/main/resources/application.yml#L56) |
+| `MP_REDIRECT_URI` | [LIDO persistente.py:62](../deploy/persistente.py#L62) |
+| `MP_SANDBOX` | [LIDO application.yml:61](../Backend/src/main/resources/application.yml#L61) |
+| `MP_SANDBOX` | [LIDO persistente.py:61](../deploy/persistente.py#L61) |
+| `MP_TEST_WEBHOOK_SIGNATURE` | [LIDO application.yml:62](../Backend/src/main/resources/application.yml#L62) |
+| `MP_TEST_WEBHOOK_SIGNATURE` | [LIDO persistente.py:61](../deploy/persistente.py#L61) |
+| `MP_TOKEN_ENCRYPTION_KEY` | [LIDO application.yml:58](../Backend/src/main/resources/application.yml#L58) |
+| `MP_WEBHOOK_SECRET` | [LIDO application.yml:59](../Backend/src/main/resources/application.yml#L59) |
+| `PATH` | [LIDO persistente.py:79](../deploy/persistente.py#L79) |
+| `PORT` | [LIDO application.yml:65](../Backend/src/main/resources/application.yml#L65) |
+| `PORT` | [LIDO Dockerfile.homologacao:17](../deploy/Dockerfile.homologacao#L17) |
+| `PORT` | [LIDO Dockerfile.persistente:28](../deploy/Dockerfile.persistente#L28) |
+| `PORT` | [LIDO persistente.py:79](../deploy/persistente.py#L79) |
+| `PRIVATE_CONFIG_ENCRYPTION_KEY` | [LIDO application.yml:29](../Backend/src/main/resources/application.yml#L29) |
+| `PRIVATE_CONFIG_ENCRYPTION_KEY` | [LIDO persistente.py:46](../deploy/persistente.py#L46) |
+| `PRIVATE_CONFIG_ENCRYPTION_KEY` | [LIDO render.yaml:35](../render.yaml#L35) |
+| `RECOVERY_EMAIL_FROM` | [LIDO application.yml:33](../Backend/src/main/resources/application.yml#L33) |
+| `RENDER_EXTERNAL_URL` | [LIDO persistente.py:14](../deploy/persistente.py#L14) |
+| `SERVER_ADDRESS` | [LIDO persistente.py:64](../deploy/persistente.py#L64) |
+| `SERVER_PORT` | [LIDO persistente.py:64](../deploy/persistente.py#L64) |
+| `SMTP_AUTH` | [LIDO application.yml:22](../Backend/src/main/resources/application.yml#L22) |
+| `SMTP_HOST` | [LIDO application.yml:17](../Backend/src/main/resources/application.yml#L17) |
+| `SMTP_PASSWORD` | [LIDO application.yml:20](../Backend/src/main/resources/application.yml#L20) |
+| `SMTP_PORT` | [LIDO application.yml:18](../Backend/src/main/resources/application.yml#L18) |
+| `SMTP_STARTTLS` | [LIDO application.yml:23](../Backend/src/main/resources/application.yml#L23) |
+| `SMTP_USERNAME` | [LIDO application.yml:19](../Backend/src/main/resources/application.yml#L19) |
+| `SPRING_FLYWAY_PASSWORD` | [LIDO persistente.py:35](../deploy/persistente.py#L35) |
+| `SPRING_FLYWAY_PASSWORD` | [LIDO persistente.py:36](../deploy/persistente.py#L36) |
+| `SPRING_FLYWAY_USER` | [LIDO persistente.py:34](../deploy/persistente.py#L34) |
+| `SPRING_PROFILES_ACTIVE` | [LIDO persistente.py:57](../deploy/persistente.py#L57) |
+| `SPRING_PROFILES_ACTIVE` | [LIDO persistente.py:59](../deploy/persistente.py#L59) |
+| `SPRING_PROFILES_ACTIVE` | [LIDO render.yaml:13](../render.yaml#L13) |
+| `STORE_ASSETS_DIR` | [LIDO application.yml:47](../Backend/src/main/resources/application.yml#L47) |
+| `STORE_ASSETS_PROVIDER` | [LIDO application.yml:42](../Backend/src/main/resources/application.yml#L42) |
+| `STORE_ASSETS_PROVIDER` | [LIDO persistente.py:53](../deploy/persistente.py#L53) |
+| `STORE_ASSETS_PROVIDER` | [LIDO render.yaml:19](../render.yaml#L19) |
+| `SUPABASE_PROJECT_URL` | [LIDO application.yml:44](../Backend/src/main/resources/application.yml#L44) |
+| `SUPABASE_PROJECT_URL` | [LIDO persistente.py:54](../deploy/persistente.py#L54) |
+| `SUPABASE_PROJECT_URL` | [LIDO render.yaml:29](../render.yaml#L29) |
+| `SUPABASE_SECRET_KEY` | [LIDO application.yml:46](../Backend/src/main/resources/application.yml#L46) |
+| `SUPABASE_SECRET_KEY` | [LIDO persistente.py:55](../deploy/persistente.py#L55) |
+| `SUPABASE_SECRET_KEY` | [LIDO render.yaml:31](../render.yaml#L31) |
+| `SUPABASE_SERVICE_ROLE_KEY` | [LIDO application.yml:46](../Backend/src/main/resources/application.yml#L46) |
+| `SUPABASE_SERVICE_ROLE_KEY` | [LIDO persistente.py:55](../deploy/persistente.py#L55) |
+| `SUPABASE_STORAGE_BUCKET` | [LIDO application.yml:45](../Backend/src/main/resources/application.yml#L45) |
+| `SUPABASE_STORAGE_BUCKET` | [LIDO render.yaml:21](../render.yaml#L21) |
+| `WHATSAPP_ACCESS_TOKEN` | [LIDO application.yml:38](../Backend/src/main/resources/application.yml#L38) |
+| `WHATSAPP_CLOUD_ENABLED` | [LIDO application.yml:35](../Backend/src/main/resources/application.yml#L35) |
+| `WHATSAPP_GRAPH_VERSION` | [LIDO application.yml:36](../Backend/src/main/resources/application.yml#L36) |
+| `WHATSAPP_OTP_TEMPLATE` | [LIDO application.yml:39](../Backend/src/main/resources/application.yml#L39) |
+| `WHATSAPP_PHONE_NUMBER_ID` | [LIDO application.yml:37](../Backend/src/main/resources/application.yml#L37) |
+| `WHATSAPP_TEMPLATE_LANGUAGE` | [LIDO application.yml:40](../Backend/src/main/resources/application.yml#L40) |
+| `XDG_CONFIG_HOME` | [LIDO persistente.py:81](../deploy/persistente.py#L81) |
+| `XDG_DATA_HOME` | [LIDO persistente.py:82](../deploy/persistente.py#L82) |
 
-## Arquivos de operação
+## Migrações por variante
 
-| Arquivo | Papel e avaliação |
+| Identificador | Fonte |
 |---|---|
-| `scripts/dev.py` | Supervisor local; identifica serviços existentes para não iniciar cópias. Seis testes unitários cobrem sondagem/reutilização. |
-| `scripts/homologacao.py` | Supervisor isolado; não lê `.env`, gera chave própria, valida portas e inicia fixtures. SO_REUSEADDR permite reinício após fechamento sem compartilhar listener ocupado. |
-| `Frontend/scripts/start.py` | Servidor local de arquivos e proxy exclusivo de demonstração; não é servidor de borda para produção. |
-| `Backend/scripts/backup-db.sh` | Dump e checksum. Ensaio PostgreSQL descartável coberto por test_postgres.py; recuperação completa de produção permanece pendente. |
-| `Backend/scripts/restore-db.sh` | Confere checksum e confirmação de banco; é destrutivo no destino escolhido. Não foi executado no banco real. |
-| `scripts/test_homologacao.py` | Contratos da simulação, cinco logins por execução; não rodar repetidamente junto de outros logins sem considerar rate limit. |
-| `scripts/test_jornadas.py` | CRUD, autorização, suporte, administração e sequência completa de entrega em fixtures. |
-| `.github/workflows` | Qualidade/segurança declaradas; presença de YAML não demonstra execução bem-sucedida no GitHub. |
-| `Frontend/styles.css` / `theme.css` | Base e refinamentos de componentes, responsividade e foco; estilos sobrepostos exigem inspeção do resultado computado. |
-| `Frontend/index.html` / `demo.html` | Entrada normal e caixa de mensagens fictícias; metadados e carregamento de módulos. |
-| `Frontend/runtime-config.js` | Em estático mantém modo normal; o servidor fictício fornece marcador explícito de homologação. |
-| `Backend/src/main/resources/application*.yml` | Configuração por perfil; credenciais privadas e ambiente não devem ser publicados como documentação. |
+| `V10__account_credential_version.sql` | [LIDO V10__account_credential_version.sql:1](../Backend/src/main/resources/db/migration-common/V10__account_credential_version.sql#L1) |
+| `V11__operation_messages.sql` | [LIDO V11__operation_messages.sql:1](../Backend/src/main/resources/db/migration-common/V11__operation_messages.sql#L1) |
+| `V12__support_tickets.sql` | [LIDO V12__support_tickets.sql:1](../Backend/src/main/resources/db/migration-common/V12__support_tickets.sql#L1) |
+| `V13__account_platform_requests.sql` | [LIDO V13__account_platform_requests.sql:1](../Backend/src/main/resources/db/migration-common/V13__account_platform_requests.sql#L1) |
+| `V14__password_recovery.sql` | [LIDO V14__password_recovery.sql:1](../Backend/src/main/resources/db/migration-common/V14__password_recovery.sql#L1) |
+| `V15__service_payment_options.sql` | [LIDO V15__service_payment_options.sql:1](../Backend/src/main/resources/db/migration-common/V15__service_payment_options.sql#L1) |
+| `V16__administrator_store_categories.sql` | [LIDO V16__administrator_store_categories.sql:1](../Backend/src/main/resources/db/migration-common/V16__administrator_store_categories.sql#L1) |
+| `V17__store_professionals_and_soft_delete.sql` | [LIDO V17__store_professionals_and_soft_delete.sql:1](../Backend/src/main/resources/db/migration-common/V17__store_professionals_and_soft_delete.sql#L1) |
+| `V18__notification_navigation_targets.sql` | [LIDO V18__notification_navigation_targets.sql:1](../Backend/src/main/resources/db/migration-common/V18__notification_navigation_targets.sql#L1) |
+| `V19__store_operating_hours.sql` | [LIDO V19__store_operating_hours.sql:1](../Backend/src/main/resources/db/migration-common/V19__store_operating_hours.sql#L1) |
+| `V1__initial_schema.sql` | [LIDO V1__initial_schema.sql:1](../Backend/src/main/resources/db/migration-common/V1__initial_schema.sql#L1) |
+| `V20__reservation_capacity_and_service_duration.sql` | [LIDO V20__reservation_capacity_and_service_duration.sql:1](../Backend/src/main/resources/db/migration-common/V20__reservation_capacity_and_service_duration.sql#L1) |
+| `V21__customer_cancellation_requests.sql` | [LIDO V21__customer_cancellation_requests.sql:1](../Backend/src/main/resources/db/migration-common/V21__customer_cancellation_requests.sql#L1) |
+| `V22__store_map_coordinates.sql` | [LIDO V22__store_map_coordinates.sql:1](../Backend/src/main/resources/db/migration-common/V22__store_map_coordinates.sql#L1) |
+| `V23__admin_audit_events.sql` | [LIDO V23__admin_audit_events.sql:1](../Backend/src/main/resources/db/migration-common/V23__admin_audit_events.sql#L1) |
+| `V24__store_cover_moderation.sql` | [LIDO V24__store_cover_moderation.sql:1](../Backend/src/main/resources/db/migration-common/V24__store_cover_moderation.sql#L1) |
+| `V25__store_fulfillment_options.sql` | [LIDO V25__store_fulfillment_options.sql:1](../Backend/src/main/resources/db/migration-common/V25__store_fulfillment_options.sql#L1) |
+| `V26__reservation_hours_change_notice.sql` | [LIDO V26__reservation_hours_change_notice.sql:1](../Backend/src/main/resources/db/migration-common/V26__reservation_hours_change_notice.sql#L1) |
+| `V27__courier_finance.sql` | [LIDO V27__courier_finance.sql:1](../Backend/src/main/resources/db/migration-common/V27__courier_finance.sql#L1) |
+| `V28__payment_reconciliation.sql` | [LIDO V28__payment_reconciliation.sql:1](../Backend/src/main/resources/db/migration-common/V28__payment_reconciliation.sql#L1) |
+| `V29__private_configuration_and_admin_mfa.sql` | [LIDO V29__private_configuration_and_admin_mfa.sql:1](../Backend/src/main/resources/db/migration-common/V29__private_configuration_and_admin_mfa.sql#L1) |
+| `V2__account_profiles_and_notifications.sql` | [LIDO V2__account_profiles_and_notifications.sql:1](../Backend/src/main/resources/db/migration-common/V2__account_profiles_and_notifications.sql#L1) |
+| `V30__professional_availability_and_booking_policy.sql` | [LIDO V30__professional_availability_and_booking_policy.sql:1](../Backend/src/main/resources/db/migration-common/V30__professional_availability_and_booking_policy.sql#L1) |
+| `V31__whatsapp_commerce.sql` | [LIDO V31__whatsapp_commerce.sql:1](../Backend/src/main/resources/db/migration-common/V31__whatsapp_commerce.sql#L1) |
+| `V32__shared_rate_limits.sql` | [LIDO V32__shared_rate_limits.sql:1](../Backend/src/main/resources/db/migration-postgres/V32__shared_rate_limits.sql#L1) |
+| `V33__order_totals_and_domains.sql` | [LIDO V33__order_totals_and_domains.sql:1](../Backend/src/main/resources/db/migration-h2/V33__order_totals_and_domains.sql#L1) |
+| `V33__order_totals_and_domains.sql` | [LIDO V33__order_totals_and_domains.sql:1](../Backend/src/main/resources/db/migration-postgres/V33__order_totals_and_domains.sql#L1) |
+| `V3__marketplace_payment_support.sql` | [LIDO V3__marketplace_payment_support.sql:1](../Backend/src/main/resources/db/migration-common/V3__marketplace_payment_support.sql#L1) |
+| `V4__payment_expiration_and_reservation_capacity.sql` | [LIDO V4__payment_expiration_and_reservation_capacity.sql:1](../Backend/src/main/resources/db/migration-common/V4__payment_expiration_and_reservation_capacity.sql#L1) |
+| `V5__refund_tracking.sql` | [LIDO V5__refund_tracking.sql:1](../Backend/src/main/resources/db/migration-common/V5__refund_tracking.sql#L1) |
+| `V6__operator_applications_and_store_branding.sql` | [LIDO V6__operator_applications_and_store_branding.sql:1](../Backend/src/main/resources/db/migration-common/V6__operator_applications_and_store_branding.sql#L1) |
+| `V7__customer_address_book.sql` | [LIDO V7__customer_address_book.sql:1](../Backend/src/main/resources/db/migration-common/V7__customer_address_book.sql#L1) |
+| `V8__delivery_location_sharing.sql` | [LIDO V8__delivery_location_sharing.sql:1](../Backend/src/main/resources/db/migration-common/V8__delivery_location_sharing.sql#L1) |
+| `V9__account_security_and_store_location.sql` | [LIDO V9__account_security_and_store_location.sql:1](../Backend/src/main/resources/db/migration-h2/V9__account_security_and_store_location.sql#L1) |
+| `V9__account_security_and_store_location.sql` | [LIDO V9__account_security_and_store_location.sql:1](../Backend/src/main/resources/db/migration-postgres/V9__account_security_and_store_location.sql#L1) |
+
+## Tabelas declaradas pelas migrações
+
+| Identificador | Fonte |
+|---|---|
+| `account_notifications` | [LIDO V2__account_profiles_and_notifications.sql:7](../Backend/src/main/resources/db/migration-common/V2__account_profiles_and_notifications.sql#L7) |
+| `accounts` | [LIDO V1__initial_schema.sql:1](../Backend/src/main/resources/db/migration-common/V1__initial_schema.sql#L1) |
+| `admin_audit_events` | [LIDO V23__admin_audit_events.sql:1](../Backend/src/main/resources/db/migration-common/V23__admin_audit_events.sql#L1) |
+| `administrator_mfa` | [LIDO V29__private_configuration_and_admin_mfa.sql:6](../Backend/src/main/resources/db/migration-common/V29__private_configuration_and_admin_mfa.sql#L6) |
+| `authentication_rate_windows` | [LIDO V32__shared_rate_limits.sql:1](../Backend/src/main/resources/db/migration-postgres/V32__shared_rate_limits.sql#L1) |
+| `catalog_items` | [LIDO V1__initial_schema.sql:27](../Backend/src/main/resources/db/migration-common/V1__initial_schema.sql#L27) |
+| `courier_compensation` | [LIDO V27__courier_finance.sql:1](../Backend/src/main/resources/db/migration-common/V27__courier_finance.sql#L1) |
+| `courier_earnings` | [LIDO V27__courier_finance.sql:9](../Backend/src/main/resources/db/migration-common/V27__courier_finance.sql#L9) |
+| `courier_payouts` | [LIDO V27__courier_finance.sql:17](../Backend/src/main/resources/db/migration-common/V27__courier_finance.sql#L17) |
+| `customer_addresses` | [LIDO V7__customer_address_book.sql:1](../Backend/src/main/resources/db/migration-common/V7__customer_address_book.sql#L1) |
+| `customer_orders` | [LIDO V1__initial_schema.sql:41](../Backend/src/main/resources/db/migration-common/V1__initial_schema.sql#L41) |
+| `delivery_tasks` | [LIDO V1__initial_schema.sql:87](../Backend/src/main/resources/db/migration-common/V1__initial_schema.sql#L87) |
+| `marketplace_payment_accounts` | [LIDO V3__marketplace_payment_support.sql:16](../Backend/src/main/resources/db/migration-common/V3__marketplace_payment_support.sql#L16) |
+| `operation_messages` | [LIDO V11__operation_messages.sql:4](../Backend/src/main/resources/db/migration-common/V11__operation_messages.sql#L4) |
+| `order_lines` | [LIDO V1__initial_schema.sql:55](../Backend/src/main/resources/db/migration-common/V1__initial_schema.sql#L55) |
+| `payment_reconciliations` | [LIDO V28__payment_reconciliation.sql:1](../Backend/src/main/resources/db/migration-common/V28__payment_reconciliation.sql#L1) |
+| `payments` | [LIDO V1__initial_schema.sql:63](../Backend/src/main/resources/db/migration-common/V1__initial_schema.sql#L63) |
+| `platform_requests` | [LIDO V13__account_platform_requests.sql:14](../Backend/src/main/resources/db/migration-common/V13__account_platform_requests.sql#L14) |
+| `private_settings` | [LIDO V29__private_configuration_and_admin_mfa.sql:1](../Backend/src/main/resources/db/migration-common/V29__private_configuration_and_admin_mfa.sql#L1) |
+| `recovery_codes` | [LIDO V14__password_recovery.sql:3](../Backend/src/main/resources/db/migration-common/V14__password_recovery.sql#L3) |
+| `reservation_slots` | [LIDO V4__payment_expiration_and_reservation_capacity.sql:3](../Backend/src/main/resources/db/migration-common/V4__payment_expiration_and_reservation_capacity.sql#L3) |
+| `reservations` | [LIDO V1__initial_schema.sql:72](../Backend/src/main/resources/db/migration-common/V1__initial_schema.sql#L72) |
+| `service_cities` | [LIDO V13__account_platform_requests.sql:4](../Backend/src/main/resources/db/migration-common/V13__account_platform_requests.sql#L4) |
+| `store_categories` | [LIDO V16__administrator_store_categories.sql:1](../Backend/src/main/resources/db/migration-common/V16__administrator_store_categories.sql#L1) |
+| `store_cover_submissions` | [LIDO V24__store_cover_moderation.sql:1](../Backend/src/main/resources/db/migration-common/V24__store_cover_moderation.sql#L1) |
+| `store_professionals` | [LIDO V17__store_professionals_and_soft_delete.sql:1](../Backend/src/main/resources/db/migration-common/V17__store_professionals_and_soft_delete.sql#L1) |
+| `stores` | [LIDO V1__initial_schema.sql:13](../Backend/src/main/resources/db/migration-common/V1__initial_schema.sql#L13) |
+| `support_ticket_messages` | [LIDO V12__support_tickets.sql:13](../Backend/src/main/resources/db/migration-common/V12__support_tickets.sql#L13) |
+| `support_tickets` | [LIDO V12__support_tickets.sql:1](../Backend/src/main/resources/db/migration-common/V12__support_tickets.sql#L1) |
+| `whatsapp_bindings` | [LIDO V31__whatsapp_commerce.sql:1](../Backend/src/main/resources/db/migration-common/V31__whatsapp_commerce.sql#L1) |
+| `whatsapp_events` | [LIDO V31__whatsapp_commerce.sql:12](../Backend/src/main/resources/db/migration-common/V31__whatsapp_commerce.sql#L12) |
+| `whatsapp_replies` | [LIDO V31__whatsapp_commerce.sql:22](../Backend/src/main/resources/db/migration-common/V31__whatsapp_commerce.sql#L22) |
+| `whatsapp_sessions` | [LIDO V31__whatsapp_commerce.sql:7](../Backend/src/main/resources/db/migration-common/V31__whatsapp_commerce.sql#L7) |
+
+## Scripts
+
+| Identificador | Fonte |
+|---|---|
+| `Backend/scripts/backup-db.sh` | [LIDO backup-db.sh:1](../Backend/scripts/backup-db.sh#L1) |
+| `Backend/scripts/backup-offsite.sh` | [LIDO backup-offsite.sh:1](../Backend/scripts/backup-offsite.sh#L1) |
+| `Backend/scripts/database-env.sh` | [LIDO database-env.sh:1](../Backend/scripts/database-env.sh#L1) |
+| `Backend/scripts/restore-db.sh` | [LIDO restore-db.sh:1](../Backend/scripts/restore-db.sh#L1) |
+| `Backend/scripts/restore-offsite.sh` | [LIDO restore-offsite.sh:1](../Backend/scripts/restore-offsite.sh#L1) |
+| `Backend/scripts/run-api.sh` | [LIDO run-api.sh:1](../Backend/scripts/run-api.sh#L1) |
+| `Backend/scripts/setup-local-postgres.sh` | [LIDO setup-local-postgres.sh:1](../Backend/scripts/setup-local-postgres.sh#L1) |
+| `Backend/scripts/start-db.sh` | [LIDO start-db.sh:1](../Backend/scripts/start-db.sh#L1) |
+| `Backend/scripts/stop-db.sh` | [LIDO stop-db.sh:1](../Backend/scripts/stop-db.sh#L1) |
+| `Frontend/scripts/check.mjs` | [LIDO check.mjs:1](../Frontend/scripts/check.mjs#L1) |
+| `Frontend/scripts/start.py` | [LIDO start.py:1](../Frontend/scripts/start.py#L1) |
+| `scripts/auditar_docs.py` | [LIDO auditar_docs.py:1](../scripts/auditar_docs.py#L1) |
+| `scripts/check_code_scanning.py` | [LIDO check_code_scanning.py:1](../scripts/check_code_scanning.py#L1) |
+| `scripts/cover_fixture.py` | [LIDO cover_fixture.py:1](../scripts/cover_fixture.py#L1) |
+| `scripts/dev.py` | [LIDO dev.py:1](../scripts/dev.py#L1) |
+| `scripts/docs/OpenApiDocTest.java` | [LIDO OpenApiDocTest.java:1](../scripts/docs/OpenApiDocTest.java#L1) |
+| `scripts/docs/claude.py` | [LIDO claude.py:1](../scripts/docs/claude.py#L1) |
+| `scripts/docs/grafos.py` | [LIDO grafos.py:1](../scripts/docs/grafos.py#L1) |
+| `scripts/docs/modelo.py` | [LIDO modelo.py:1](../scripts/docs/modelo.py#L1) |
+| `scripts/docs/openapi.sh` | [LIDO openapi.sh:1](../scripts/docs/openapi.sh#L1) |
+| `scripts/docs/referencia_detalhada.py` | [LIDO referencia_detalhada.py:1](../scripts/docs/referencia_detalhada.py#L1) |
+| `scripts/docs/schema.sh` | [LIDO schema.sh:1](../scripts/docs/schema.sh#L1) |
+| `scripts/generate_reference.py` | [LIDO generate_reference.py:1](../scripts/generate_reference.py#L1) |
+| `scripts/homologacao.py` | [LIDO homologacao.py:1](../scripts/homologacao.py#L1) |
+| `scripts/test_backup_scripts.py` | [LIDO test_backup_scripts.py:1](../scripts/test_backup_scripts.py#L1) |
+| `scripts/test_caddy_peer.py` | [LIDO test_caddy_peer.py:1](../scripts/test_caddy_peer.py#L1) |
+| `scripts/test_courier_finance.py` | [LIDO test_courier_finance.py:1](../scripts/test_courier_finance.py#L1) |
+| `scripts/test_dev.py` | [LIDO test_dev.py:1](../scripts/test_dev.py#L1) |
+| `scripts/test_homologacao.py` | [LIDO test_homologacao.py:1](../scripts/test_homologacao.py#L1) |
+| `scripts/test_jornadas.py` | [LIDO test_jornadas.py:1](../scripts/test_jornadas.py#L1) |
+| `scripts/test_offsite_backup.py` | [LIDO test_offsite_backup.py:1](../scripts/test_offsite_backup.py#L1) |
+| `scripts/test_persistent_deploy.py` | [LIDO test_persistent_deploy.py:1](../scripts/test_persistent_deploy.py#L1) |
+| `scripts/test_postgres.py` | [LIDO test_postgres.py:1](../scripts/test_postgres.py#L1) |
+| `scripts/test_preview_container.py` | [LIDO test_preview_container.py:1](../scripts/test_preview_container.py#L1) |
+| `scripts/test_public_preview.py` | [LIDO test_public_preview.py:1](../scripts/test_public_preview.py#L1) |
+| `scripts/test_published_preview.py` | [LIDO test_published_preview.py:1](../scripts/test_published_preview.py#L1) |
+| `scripts/test_security_capabilities.py` | [LIDO test_security_capabilities.py:1](../scripts/test_security_capabilities.py#L1) |
+| `scripts/test_store_covers.py` | [LIDO test_store_covers.py:1](../scripts/test_store_covers.py#L1) |
+| `scripts/test_store_hours.py` | [LIDO test_store_hours.py:1](../scripts/test_store_hours.py#L1) |
+| `scripts/test_store_location_modes.py` | [LIDO test_store_location_modes.py:1](../scripts/test_store_location_modes.py#L1) |
+
+## Workflows
+
+| Identificador | Fonte |
+|---|---|
+| `backup-externo.yml` | [LIDO backup-externo.yml:1](../.github/workflows/backup-externo.yml#L1) |
+| `health.yml` | [LIDO health.yml:1](../.github/workflows/health.yml#L1) |
+| `quality.yml` | [LIDO quality.yml:1](../.github/workflows/quality.yml#L1) |
+| `security.yml` | [LIDO security.yml:1](../.github/workflows/security.yml#L1) |
+
+## Seletores da interface
+
+| Identificador | Fonte |
+|---|---|
+| `data-about-modal` | [LIDO authViews.js:33](../Frontend/src/views/authViews.js#L33) |
+| `data-about-us` | [LIDO authViews.js:8](../Frontend/src/views/authViews.js#L8) |
+| `data-accept-delivery` | [LIDO deliveryBindings.js:3](../Frontend/src/deliveryBindings.js#L3) |
+| `data-accepted` | [LIDO main.js:806](../Frontend/src/main.js#L806) |
+| `data-account-active` | [LIDO main.js:557](../Frontend/src/main.js#L557) |
+| `data-account-role` | [LIDO main.js:559](../Frontend/src/main.js#L559) |
+| `data-account-section` | [LIDO main.js:524](../Frontend/src/main.js#L524) |
+| `data-action` | [LIDO shoppingViews.js:49](../Frontend/src/features/shoppingViews.js#L49) |
+| `data-active` | [LIDO adminViews.js:41](../Frontend/src/views/adminViews.js#L41) |
+| `data-add-address` | [LIDO shoppingViews.js:33](../Frontend/src/features/shoppingViews.js#L33) |
+| `data-add-item` | [LIDO shoppingViews.js:13](../Frontend/src/features/shoppingViews.js#L13) |
+| `data-add-shift` | [LIDO storeHours.js:20](../Frontend/src/storeHours.js#L20) |
+| `data-address-form` | [LIDO shoppingViews.js:35](../Frontend/src/features/shoppingViews.js#L35) |
+| `data-admin-account-edit` | [LIDO adminActions.js:23](../Frontend/src/features/adminActions.js#L23) |
+| `data-admin-area` | [LIDO adminViews.js:6](../Frontend/src/views/adminViews.js#L6) |
+| `data-admin-definition-section` | [LIDO main.js:525](../Frontend/src/main.js#L525) |
+| `data-admin-edit-account` | [LIDO main.js:558](../Frontend/src/main.js#L558) |
+| `data-admin-edit-store` | [LIDO main.js:520](../Frontend/src/main.js#L520) |
+| `data-admin-hours` | [LIDO adminStoreEditor.js:37](../Frontend/src/adminStoreEditor.js#L37) |
+| `data-admin-mfa` | [LIDO main.js:493](../Frontend/src/main.js#L493) |
+| `data-admin-page` | [LIDO adminPagination.js:21](../Frontend/src/adminPagination.js#L21) |
+| `data-admin-profile-save` | [LIDO main.js:513](../Frontend/src/main.js#L513) |
+| `data-admin-team-section` | [LIDO main.js:585](../Frontend/src/main.js#L585) |
+| `data-admin-ticket` | [LIDO supportActions.js:18](../Frontend/src/features/supportActions.js#L18) |
+| `data-approve-store` | [LIDO adminActions.js:48](../Frontend/src/features/adminActions.js#L48) |
+| `data-approved` | [LIDO courierFinance.js:9](../Frontend/src/courierFinance.js#L9) |
+| `data-auth-mode` | [LIDO authViews.js:23](../Frontend/src/views/authViews.js#L23) |
+| `data-available-slots` | [LIDO shoppingViews.js:66](../Frontend/src/features/shoppingViews.js#L66) |
+| `data-back` | [LIDO courierFinance.js:10](../Frontend/src/courierFinance.js#L10) |
+| `data-booking-date` | [LIDO bookingAvailability.js:6](../Frontend/src/bookingAvailability.js#L6) |
+| `data-booking-policy` | [LIDO main.js:491](../Frontend/src/main.js#L491) |
+| `data-cancel-address` | [LIDO shoppingViews.js:35](../Frontend/src/features/shoppingViews.js#L35) |
+| `data-cancel-logout` | [LIDO main.js:973](../Frontend/src/main.js#L973) |
+| `data-cancel-order` | [LIDO main.js:934](../Frontend/src/main.js#L934) |
+| `data-cancel-payout` | [LIDO courierFinance.js:9](../Frontend/src/courierFinance.js#L9) |
+| `data-cancel-reservation` | [LIDO main.js:935](../Frontend/src/main.js#L935) |
+| `data-cart-mode` | [LIDO shoppingViews.js:32](../Frontend/src/features/shoppingViews.js#L32) |
+| `data-catalog-item-update` | [LIDO main.js:853](../Frontend/src/main.js#L853) |
+| `data-category` | [LIDO main.js:507](../Frontend/src/main.js#L507) |
+| `data-category-select` | [LIDO main.js:506](../Frontend/src/main.js#L506) |
+| `data-cep` | [LIDO adminActions.js:23](../Frontend/src/features/adminActions.js#L23) |
+| `data-cep-feedback` | [LIDO main.js:430](../Frontend/src/main.js#L430) |
+| `data-chat-draft` | [LIDO main.js:594](../Frontend/src/main.js#L594) |
+| `data-chat-form` | [LIDO main.js:593](../Frontend/src/main.js#L593) |
+| `data-chat-id` | [LIDO main.js:718](../Frontend/src/main.js#L718) |
+| `data-chat-panel` | [LIDO main.js:711](../Frontend/src/main.js#L711) |
+| `data-chat-type` | [LIDO main.js:718](../Frontend/src/main.js#L718) |
+| `data-checkout` | [LIDO shoppingViews.js:40](../Frontend/src/features/shoppingViews.js#L40) |
+| `data-checkout-note` | [LIDO shoppingViews.js:37](../Frontend/src/features/shoppingViews.js#L37) |
+| `data-checkout-pay` | [LIDO main.js:577](../Frontend/src/main.js#L577) |
+| `data-city` | [LIDO main.js:441](../Frontend/src/main.js#L441) |
+| `data-city-count` | [LIDO main.js:430](../Frontend/src/main.js#L430) |
+| `data-city-list` | [LIDO main.js:430](../Frontend/src/main.js#L430) |
+| `data-city-request` | [LIDO main.js:533](../Frontend/src/main.js#L533) |
+| `data-clear-notifications` | [LIDO main.js:919](../Frontend/src/main.js#L919) |
+| `data-close` | [LIDO storeHours.js:14](../Frontend/src/storeHours.js#L14) |
+| `data-close-about` | [LIDO authViews.js:33](../Frontend/src/views/authViews.js#L33) |
+| `data-close-admin-edit` | [LIDO accessibility.js:33](../Frontend/src/accessibility.js#L33) |
+| `data-close-cart` | [LIDO accessibility.js:33](../Frontend/src/accessibility.js#L33) |
+| `data-close-catalog-edit` | [LIDO accessibility.js:33](../Frontend/src/accessibility.js#L33) |
+| `data-close-chat` | [LIDO main.js:595](../Frontend/src/main.js#L595) |
+| `data-close-item` | [LIDO main.js:853](../Frontend/src/main.js#L853) |
+| `data-close-location` | [LIDO main.js:430](../Frontend/src/main.js#L430) |
+| `data-close-modal` | [LIDO accessibility.js:33](../Frontend/src/accessibility.js#L33) |
+| `data-close-support` | [LIDO accessibility.js:33](../Frontend/src/accessibility.js#L33) |
+| `data-close-today` | [LIDO storeHours.js:38](../Frontend/src/storeHours.js#L38) |
+| `data-code` | [LIDO courierFinance.js:15](../Frontend/src/courierFinance.js#L15) |
+| `data-confirm-logout` | [LIDO main.js:973](../Frontend/src/main.js#L973) |
+| `data-connect-mercadopago` | [LIDO main.js:931](../Frontend/src/main.js#L931) |
+| `data-courier-finance` | [LIDO main.js:494](../Frontend/src/main.js#L494) |
+| `data-cover-review` | [LIDO main.js:565](../Frontend/src/main.js#L565) |
+| `data-create-item` | [LIDO catalogBindings.js:3](../Frontend/src/catalogBindings.js#L3) |
+| `data-create-operator` | [LIDO main.js:554](../Frontend/src/main.js#L554) |
+| `data-create-store` | [LIDO main.js:535](../Frontend/src/main.js#L535) |
+| `data-decide` | [LIDO courierFinance.js:9](../Frontend/src/courierFinance.js#L9) |
+| `data-decision` | [LIDO main.js:874](../Frontend/src/main.js#L874) |
+| `data-default-address` | [LIDO main.js:940](../Frontend/src/main.js#L940) |
+| `data-delete-address` | [LIDO main.js:941](../Frontend/src/main.js#L941) |
+| `data-delivery-card` | [LIDO main.js:782](../Frontend/src/main.js#L782) |
+| `data-delivery-status` | [LIDO main.js:572](../Frontend/src/main.js#L572) |
+| `data-dismiss` | [LIDO storeHours.js:30](../Frontend/src/storeHours.js#L30) |
+| `data-dismiss-temp-password` | [LIDO main.js:561](../Frontend/src/main.js#L561) |
+| `data-enabled` | [LIDO adminViews.js:50](../Frontend/src/views/adminViews.js#L50) |
+| `data-enrollment` | [LIDO adminSecurity.js:13](../Frontend/src/adminSecurity.js#L13) |
+| `data-exception-editor` | [LIDO storeHours.js:38](../Frontend/src/storeHours.js#L38) |
+| `data-forgot-password` | [LIDO authViews.js:31](../Frontend/src/views/authViews.js#L31) |
+| `data-help` | [LIDO main.js:387](../Frontend/src/main.js#L387) |
+| `data-id` | [LIDO shoppingViews.js:31](../Frontend/src/features/shoppingViews.js#L31) |
+| `data-item-` | [LIDO main.js:832](../Frontend/src/main.js#L832) |
+| `data-item-activate` | [LIDO main.js:540](../Frontend/src/main.js#L540) |
+| `data-item-deactivate` | [LIDO main.js:539](../Frontend/src/main.js#L539) |
+| `data-item-edit` | [LIDO catalogBindings.js:4](../Frontend/src/catalogBindings.js#L4) |
+| `data-item-kind` | [LIDO main.js:544](../Frontend/src/main.js#L544) |
+| `data-location-cep` | [LIDO main.js:430](../Frontend/src/main.js#L430) |
+| `data-location-clear` | [LIDO main.js:430](../Frontend/src/main.js#L430) |
+| `data-location-confirm` | [LIDO main.js:430](../Frontend/src/main.js#L430) |
+| `data-location-gps` | [LIDO main.js:430](../Frontend/src/main.js#L430) |
+| `data-location-map` | [LIDO main.js:430](../Frontend/src/main.js#L430) |
+| `data-location-picker` | [LIDO main.js:386](../Frontend/src/main.js#L386) |
+| `data-location-result` | [LIDO main.js:453](../Frontend/src/main.js#L453) |
+| `data-location-results` | [LIDO main.js:430](../Frontend/src/main.js#L430) |
+| `data-location-search` | [LIDO main.js:430](../Frontend/src/main.js#L430) |
+| `data-location-selection` | [LIDO main.js:430](../Frontend/src/main.js#L430) |
+| `data-location-selection-label` | [LIDO main.js:430](../Frontend/src/main.js#L430) |
+| `data-logout` | [LIDO main.js:960](../Frontend/src/main.js#L960) |
+| `data-lookup-cep` | [LIDO shoppingViews.js:35](../Frontend/src/features/shoppingViews.js#L35) |
+| `data-map-canvas` | [LIDO storeMaps.js:33](../Frontend/src/storeMaps.js#L33) |
+| `data-map-clear` | [LIDO storeMaps.js:33](../Frontend/src/storeMaps.js#L33) |
+| `data-map-content` | [LIDO storeMaps.js:33](../Frontend/src/storeMaps.js#L33) |
+| `data-map-feedback` | [LIDO storeMaps.js:33](../Frontend/src/storeMaps.js#L33) |
+| `data-map-results` | [LIDO storeMaps.js:33](../Frontend/src/storeMaps.js#L33) |
+| `data-map-search` | [LIDO storeMaps.js:33](../Frontend/src/storeMaps.js#L33) |
+| `data-map-toggle` | [LIDO storeMaps.js:33](../Frontend/src/storeMaps.js#L33) |
+| `data-mask` | [LIDO adminActions.js:23](../Frontend/src/features/adminActions.js#L23) |
+| `data-merchant-store-select` | [LIDO main.js:537](../Frontend/src/main.js#L537) |
+| `data-mobile-more` | [LIDO main.js:383](../Frontend/src/main.js#L383) |
+| `data-money` | [LIDO courierFinance.js:8](../Frontend/src/courierFinance.js#L8) |
+| `data-name` | [LIDO adminViews.js:42](../Frontend/src/views/adminViews.js#L42) |
+| `data-next` | [LIDO courierFinance.js:16](../Frontend/src/courierFinance.js#L16) |
+| `data-no-show-warning` | [LIDO main.js:823](../Frontend/src/main.js#L823) |
+| `data-notification-target` | [LIDO main.js:920](../Frontend/src/main.js#L920) |
+| `data-offer-delivery` | [LIDO main.js:567](../Frontend/src/main.js#L567) |
+| `data-open` | [LIDO storeHours.js:14](../Frontend/src/storeHours.js#L14) |
+| `data-open-chat-id` | [LIDO courierViews.js:8](../Frontend/src/views/courierViews.js#L8) |
+| `data-open-chat-type` | [LIDO main.js:592](../Frontend/src/main.js#L592) |
+| `data-operating-hours` | [LIDO main.js:538](../Frontend/src/main.js#L538) |
+| `data-operating-hours-editor` | [LIDO storeHours.js:38](../Frontend/src/storeHours.js#L38) |
+| `data-operator-active` | [LIDO main.js:556](../Frontend/src/main.js#L556) |
+| `data-operator-application` | [LIDO main.js:555](../Frontend/src/main.js#L555) |
+| `data-operator-request` | [LIDO main.js:532](../Frontend/src/main.js#L532) |
+| `data-order-cancellation-decision` | [LIDO main.js:938](../Frontend/src/main.js#L938) |
+| `data-order-card` | [LIDO main.js:782](../Frontend/src/main.js#L782) |
+| `data-order-status` | [LIDO main.js:566](../Frontend/src/main.js#L566) |
+| `data-page` | [LIDO adminPagination.js:21](../Frontend/src/adminPagination.js#L21) |
+| `data-paid` | [LIDO courierFinance.js:9](../Frontend/src/courierFinance.js#L9) |
+| `data-password-change` | [LIDO main.js:521](../Frontend/src/main.js#L521) |
+| `data-pay-after-service` | [LIDO main.js:545](../Frontend/src/main.js#L545) |
+| `data-phone-verify-confirm` | [LIDO main.js:523](../Frontend/src/main.js#L523) |
+| `data-phone-verify-request` | [LIDO main.js:522](../Frontend/src/main.js#L522) |
+| `data-platform-review` | [LIDO main.js:534](../Frontend/src/main.js#L534) |
+| `data-policy` | [LIDO courierFinance.js:15](../Frontend/src/courierFinance.js#L15) |
+| `data-prev` | [LIDO courierFinance.js:16](../Frontend/src/courierFinance.js#L16) |
+| `data-private-fields` | [LIDO adminSecurity.js:6](../Frontend/src/adminSecurity.js#L6) |
+| `data-private-integrations` | [LIDO main.js:492](../Frontend/src/main.js#L492) |
+| `data-professional-active` | [LIDO main.js:543](../Frontend/src/main.js#L543) |
+| `data-professional-create` | [LIDO main.js:541](../Frontend/src/main.js#L541) |
+| `data-professional-hours` | [LIDO main.js:542](../Frontend/src/main.js#L542) |
+| `data-professional-schedule` | [LIDO bookingAvailability.js:17](../Frontend/src/bookingAvailability.js#L17) |
+| `data-profile-save` | [LIDO main.js:512](../Frontend/src/main.js#L512) |
+| `data-profile-store-map` | [LIDO shoppingViews.js:8](../Frontend/src/features/shoppingViews.js#L8) |
+| `data-qty` | [LIDO shoppingViews.js:31](../Frontend/src/features/shoppingViews.js#L31) |
+| `data-recovery-back` | [LIDO authViews.js:21](../Frontend/src/views/authViews.js#L21) |
+| `data-recovery-channel` | [LIDO authViews.js:38](../Frontend/src/views/authViews.js#L38) |
+| `data-refresh` | [LIDO courierFinance.js:16](../Frontend/src/courierFinance.js#L16) |
+| `data-refresh-audit` | [LIDO main.js:563](../Frontend/src/main.js#L563) |
+| `data-refresh-integrations` | [LIDO main.js:562](../Frontend/src/main.js#L562) |
+| `data-remove-key` | [LIDO adminSecurity.js:7](../Frontend/src/adminSecurity.js#L7) |
+| `data-remove-shift` | [LIDO storeHours.js:14](../Frontend/src/storeHours.js#L14) |
+| `data-reopen-store` | [LIDO main.js:574](../Frontend/src/main.js#L574) |
+| `data-request` | [LIDO courierFinance.js:15](../Frontend/src/courierFinance.js#L15) |
+| `data-request-order-cancellation` | [LIDO main.js:936](../Frontend/src/main.js#L936) |
+| `data-request-reservation-cancellation` | [LIDO main.js:937](../Frontend/src/main.js#L937) |
+| `data-reservation-cancellation-decision` | [LIDO main.js:806](../Frontend/src/main.js#L806) |
+| `data-reservation-card` | [LIDO main.js:782](../Frontend/src/main.js#L782) |
+| `data-reservation-status` | [LIDO main.js:568](../Frontend/src/main.js#L568) |
+| `data-reserve` | [LIDO shoppingViews.js:13](../Frontend/src/features/shoppingViews.js#L13) |
+| `data-reset-password` | [LIDO main.js:560](../Frontend/src/main.js#L560) |
+| `data-resubmit-store` | [LIDO main.js:536](../Frontend/src/main.js#L536) |
+| `data-resume-order` | [LIDO main.js:932](../Frontend/src/main.js#L932) |
+| `data-resume-reservation` | [LIDO main.js:933](../Frontend/src/main.js#L933) |
+| `data-retry-page` | [LIDO main.js:418](../Frontend/src/main.js#L418) |
+| `data-risk-ack-field` | [LIDO main.js:823](../Frontend/src/main.js#L823) |
+| `data-role` | [LIDO adminViews.js:42](../Frontend/src/views/adminViews.js#L42) |
+| `data-save-exception` | [LIDO storeHours.js:38](../Frontend/src/storeHours.js#L38) |
+| `data-scroll-stores` | [LIDO main.js:576](../Frontend/src/main.js#L576) |
+| `data-section` | [LIDO main.js:579](../Frontend/src/main.js#L579) |
+| `data-service-city-create` | [LIDO main.js:514](../Frontend/src/main.js#L514) |
+| `data-service-city-toggle` | [LIDO main.js:517](../Frontend/src/main.js#L517) |
+| `data-service-city-update` | [LIDO main.js:516](../Frontend/src/main.js#L516) |
+| `data-service-duration-field` | [LIDO main.js:822](../Frontend/src/main.js#L822) |
+| `data-service-payment-field` | [LIDO main.js:822](../Frontend/src/main.js#L822) |
+| `data-share-location` | [LIDO main.js:573](../Frontend/src/main.js#L573) |
+| `data-shift` | [LIDO storeHours.js:18](../Frontend/src/storeHours.js#L18) |
+| `data-shifts` | [LIDO storeHours.js:20](../Frontend/src/storeHours.js#L20) |
+| `data-status` | [LIDO adminViews.js:43](../Frontend/src/views/adminViews.js#L43) |
+| `data-stock-field` | [LIDO main.js:822](../Frontend/src/main.js#L822) |
+| `data-store` | [LIDO main.js:509](../Frontend/src/main.js#L509) |
+| `data-store-active` | [LIDO main.js:570](../Frontend/src/main.js#L570) |
+| `data-store-category-create` | [LIDO main.js:515](../Frontend/src/main.js#L515) |
+| `data-store-category-delete` | [LIDO main.js:518](../Frontend/src/main.js#L518) |
+| `data-store-commission` | [LIDO main.js:930](../Frontend/src/main.js#L930) |
+| `data-store-cover` | [LIDO main.js:564](../Frontend/src/main.js#L564) |
+| `data-store-directory-map` | [LIDO main.js:496](../Frontend/src/main.js#L496) |
+| `data-store-filter` | [LIDO main.js:552](../Frontend/src/main.js#L552) |
+| `data-store-map-picker` | [LIDO adminStoreEditor.js:42](../Frontend/src/adminStoreEditor.js#L42) |
+| `data-support-list` | [LIDO main.js:530](../Frontend/src/main.js#L530) |
+| `data-switch-role` | [LIDO main.js:531](../Frontend/src/main.js#L531) |
+| `data-table` | [LIDO merchantViews.js:49](../Frontend/src/views/merchantViews.js#L49) |
+| `data-target-id` | [LIDO accountViews.js:33](../Frontend/src/views/accountViews.js#L33) |
+| `data-ticket-admin` | [LIDO adminViews.js:43](../Frontend/src/views/adminViews.js#L43) |
+| `data-ticket-back` | [LIDO supportActions.js:13](../Frontend/src/features/supportActions.js#L13) |
+| `data-ticket-compose` | [LIDO supportActions.js:13](../Frontend/src/features/supportActions.js#L13) |
+| `data-ticket-create` | [LIDO supportActions.js:12](../Frontend/src/features/supportActions.js#L12) |
+| `data-ticket-id` | [LIDO supportActions.js:18](../Frontend/src/features/supportActions.js#L18) |
+| `data-ticket-open` | [LIDO main.js:526](../Frontend/src/main.js#L526) |
+| `data-ticket-status` | [LIDO main.js:527](../Frontend/src/main.js#L527) |
+| `data-tracking-map` | [LIDO main.js:588](../Frontend/src/main.js#L588) |
+| `data-uf` | [LIDO main.js:441](../Frontend/src/main.js#L441) |
+| `data-update-store` | [LIDO main.js:553](../Frontend/src/main.js#L553) |
+| `data-user-ticket` | [LIDO supportActions.js:12](../Frontend/src/features/supportActions.js#L12) |
+| `data-whole-day` | [LIDO storeHours.js:20](../Frontend/src/storeHours.js#L20) |
+

@@ -1,0 +1,24 @@
+# Verificação e operação
+
+[EXECUTADO] Para confrontar a documentação com o código, rode o verificador na raiz com as dependências Python de referência instaladas. Use o catálogo de scripts para localizar também ensaios específicos de mapas, horários, capas, financeiro, concorrência e TLS. [Inventário](Inventario_Interfaces_e_Dados.md#scripts) · [Qualidade](../.github/workflows/quality.yml).
+
+| Como executar na raiz | O que o resultado demonstra | Limite |
+|---|---|---|
+| `mvn -f Backend/pom.xml test` | Regras Java e testes Spring descobertos pelo Surefire | O PostgreSQL externo exige ensaio próprio |
+| `npm --prefix Frontend run check` e `npm --prefix Frontend test` | Sintaxe e comportamento coberto pelos testes JS | Leitor de tela e aparelho físico exigem aceite |
+| `python3 scripts/test_postgres.py --major 17` (repetir com 16) | Banco descartável, migrações Flyway, concorrência, equivalência da V9, dump e restauração | Não mede RTO do piloto |
+| `python3 -m unittest scripts.test_offsite_backup` | Falhas de cifragem, chave, destino e restauração; requer age e jq | Usa ambiente de teste |
+| `python3 scripts/test_persistent_deploy.py` | Opções de segurança do inicializador | Com `--container` é preciso construir a imagem de QA indicada no workflow |
+| `npm run start:demo` e, em outro terminal, `npm run test:demo` | Jornadas com dados e canais fictícios | Sem aprovação financeira do provedor |
+
+## Como adicionar uma migração
+
+[LIDO application.yml:96] Leia a maior versão no [inventário de migrações](Inventario_Interfaces_e_Dados.md#migrações-por-variante). Crie o próximo arquivo com prefixo V, número, dois sublinhados e finalidade. Use o diretório comum para SQL aceito pelos dois bancos, ou variantes por dialeto se a sintaxe exigir. Preserve scripts já aplicados e seus checksums. Execute os ensaios nos dois bancos antes de integrar. A V9 tem duas expressões de DDL para preservar o comportamento entre H2 e PostgreSQL. O teste cria ambos os modelos, compara colunas e exercita restrições. [Teste da V9](../Backend/src/test/java/br/com/fooddelivery/V9MigrationEquivalenceIT.java#L12).
+
+## Operação
+
+[LIDO persistente.py:25] O piloto exige TLS verificado, esquema privado e credenciais próprias para banco e imagens. Consulte as [variáveis por fonte](Inventario_Interfaces_e_Dados.md#variáveis-sem-valores) e o [roteiro de implantação](Persistencia_gratuita.md).
+
+[LIDO backup-offsite.sh:56] Para o ensaio, gere a cópia cifrada, restaure em banco vazio e bucket de teste, confira contagens e leitura de imagens. Registre a idade do último dado recuperado (RPO) e o tempo até retomar o serviço (RTO). Guarde a identidade age, JWT_SECRET, PRIVATE_CONFIG_ENCRYPTION_KEY e a chave dos tokens do marketplace fora do pacote. [Procedimento](Recuperacao_e_banco_de_producao.md) · [Restauração](../Backend/scripts/restore-offsite.sh).
+
+[LIDO health.yml:15] O agendamento depende de MONITOR_PILOT. O ensaio manual de falha confirma que o alerta chega ao responsável. O teste de prontidão verifica a resposta do serviço; a compra, a agenda e o repasse exigem testes de jornada. [Monitoramento](../.github/workflows/health.yml#L15).

@@ -1,0 +1,8 @@
+{
+  "name": "fooddelivery-documentacao",
+  "private": true,
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "12.2.0",
+    "madge": "8.0.0"
+  }
+}

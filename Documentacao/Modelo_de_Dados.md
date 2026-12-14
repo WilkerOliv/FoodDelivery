@@ -1,50 +1,6 @@
-# Modelo de dados do backend
+# Modelo de dados
 
-**Banco:** PostgreSQL 17 · **Migrações:** Flyway em `Backend/src/main/resources/db/`; versões comuns V1–V8 e V10–V23, com V9 adaptada em `migration-postgres` e `migration-h2`.
-
-## Entidades e relações
-
-```mermaid
-erDiagram
-    ACCOUNTS ||--o{ STORES : owns
-    ACCOUNTS ||--o{ CUSTOMER_ORDERS : places
-    ACCOUNTS ||--o{ RESERVATIONS : makes
-    ACCOUNTS ||--o{ ACCOUNT_NOTIFICATIONS : receives
-    ACCOUNTS ||--o{ ADMIN_AUDIT_EVENTS : acts
-    STORES ||--o{ CATALOG_ITEMS : offers
-    STORES ||--o{ CUSTOMER_ORDERS : receives
-    STORES ||--o{ RESERVATIONS : receives
-    STORES ||--o| MARKETPLACE_PAYMENT_ACCOUNTS : connects
-    CUSTOMER_ORDERS ||--|{ ORDER_LINES : contains
-    CUSTOMER_ORDERS ||--o| PAYMENTS : paid_by
-    RESERVATIONS ||--o| PAYMENTS : paid_by
-    RESERVATIONS ||--o| RESERVATION_SLOTS : occupies
-    CUSTOMER_ORDERS ||--o| DELIVERY_TASKS : delivered_as
-    ACCOUNTS ||--o{ DELIVERY_TASKS : assigned_courier
-```
-
-| Tabela | Conteúdo |
-|---|---|
-| `accounts` | Identidade, e-mail único, hash de senha, perfil/endereço brasileiro, papel, situação e aprovação de acesso operacional. |
-| `stores` | Estabelecimento do comerciante, categoria, endereço, imagem de capa, aprovação, comissão configurável e taxa fixa de entrega. |
-| `catalog_items` | Produtos ou serviços, preço em centavos, estoque, disponibilidade, duração de serviço e indicador de serviço. |
-| `customer_orders` | Cliente, loja, modalidade, endereço de entrega, subtotal, taxa de entrega congelada, total e estado. |
-| `order_lines` | Snapshot do identificador, nome, quantidade e preço unitário dos itens comprados. |
-| `payments` | Pagamento de um pedido ou reserva, dados de checkout/provedor e ciclo de vida de estornos. |
-| `reservations` | Serviço, estabelecimento, cliente, intervalo início/fim, profissional opcional, valor congelado e estado. |
-| `reservation_slots` | Bloqueio de intervalo por loja e recurso (profissional ou loja inteira), liberado quando a reserva deixa de ocupar o horário. |
-| `delivery_tasks` | Oferta/atribuição e progresso de uma entrega associada a pedido de delivery. |
-| `account_notifications` | Notificações persistidas e isoladas por conta, com data de leitura. |
-| `admin_audit_events` | Ações administrativas instrumentadas, alvo, resumo seguro e data; não guarda credenciais ou documentos pessoais (V23). |
-| `marketplace_payment_accounts` | Vínculo OAuth da loja com a conta Mercado Pago; tokens são armazenados criptografados. |
-| `customer_addresses` | Livro de endereços do cliente, com endereço padrão (V7). |
-| `operation_messages` | Mensagens de pedido, reserva ou entrega, com remetente e data (V11). |
-| `support_tickets` | Chamados de suporte vinculados a uma conta, assunto, categoria e estado (V12). |
-| `support_ticket_messages` | Histórico ordenado de mensagens do chamado, com remetente e data (V12). |
-| `platform_requests` | Solicitações de perfil, cidade de operação ou nova loja; registra estado, responsável e decisão (V13). |
-| `service_cities` | Cidades liberadas pelo administrador para aparecer na seleção de localização (V13). |
-| `recovery_codes` | Hashes de códigos temporários de recuperação/verificação, com validade, tentativas, canal e consumo (V14). |
-| `flyway_schema_history` | Versões, checksums e resultado das migrações aplicadas pelo Flyway. |
+[EXECUTADO] O [catálogo PostgreSQL](Catalogo_PostgreSQL.md) foi extraído com tbls de um banco descartável após a aplicação das migrações pelo Flyway. Ele contém nomes, tipos de coluna, nulabilidade, restrições e relações. A contagem vem da extração. Consulte também as [migrações por variante](Inventario_Interfaces_e_Dados.md#migrações-por-variante).
 
 ## Regras de negócio e integridade
 
@@ -108,10 +64,10 @@ Cancelamento/recusa pela loja de pedido ou reserva já pago gera pedido de estor
 ## Limites conhecidos
 
 - A agenda bloqueia o intervalo completo do serviço e impede sobreposição por profissional/recurso. A disponibilidade semanal individual e as exceções por profissional estão modeladas; a grade consulta horários livres. Não há capacidade maior que um por recurso.
-- `order_lines.catalog_item_id` e `reservations.catalog_item_id` preservam o identificador do item como snapshot, sem FK que impediria removê-lo do catálogo.
+- `order_lines.catalog_item_id` e `reservations.catalog_item_id` preservam o identificador do item como snapshot, conforme as restrições de cada tabela no catálogo gerado.
 - O estorno automático precisa de homologação com credenciais reais/de teste do Mercado Pago. Em Marketplace Split 1:1, saldo insuficiente na conta do vendedor pode exigir ação manual no provedor.
 - Há conciliação de estados de pagamentos; isso não equivale a conciliação contábil de liquidação. Chargebacks e transferência Pix iniciada pela plataforma não estão implementados. Cancelamentos pós-pagamento iniciados pelo cliente seguem solicitação com decisão da loja.
-- Capas são gravadas em armazenamento de arquivos configurável; o banco mantém somente `stores.cover_image_url`.
+- Capas são gravadas em armazenamento de arquivos configurável; o banco mantém a referência publicada e as submissões de moderação.
 
 ## Moderação de capas — V24
 
@@ -134,3 +90,9 @@ O JSON semanal aceita listas de até seis turnos por dia e lê objetos legados. 
 - **V31:** vínculo de WhatsApp por identificador protegido e versão de credencial, estado de conversa cifrado, eventos deduplicados por mensagem e fila de respostas. Sua persistência não comprova entrega pela Meta.
 
 As migrações anteriores continuam necessárias para criar e atualizar bancos. Não são arquivos obsoletos a excluir.
+
+## Limites compartilhados e totais
+
+[LIDO V32__shared_rate_limits.sql:1] A variante PostgreSQL acrescenta a persistência das janelas de limite. [Migração](../Backend/src/main/resources/db/migration-postgres/V32__shared_rate_limits.sql#L1).
+
+[LIDO V33__order_totals_and_domains.sql:1] A V33 acrescenta verificações dos domínios e dos totais. O ensaio compara estados do banco às enumerações e tenta gravar valores inválidos. [PostgreSQL](../Backend/src/main/resources/db/migration-postgres/V33__order_totals_and_domains.sql#L1) · [Teste](../Backend/src/test/java/br/com/fooddelivery/DatabaseDomainsIT.java#L17).
