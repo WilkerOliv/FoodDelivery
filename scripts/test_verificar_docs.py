@@ -7,9 +7,27 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import verificar_docs as v
+from docs import modelo
 
 
 class Verificacao(unittest.TestCase):
+    def test_catalogo_contem_indice_e_valor_padrao(self):
+        coluna = {'name':'active','type':'boolean','default':'true'}
+        indice = {'name':'idx','def':'CREATE INDEX idx ON public.accounts (active)'}
+        schema = {'tables':[{'name':'public.accounts','columns':[coluna],'indexes':[indice]}]}
+        with patch.object(modelo, 'COLUNAS', {'active':'Ativa'}), patch.object(modelo, 'FINALIDADES', {'accounts':'Contas'}):
+            inicial = modelo.render(schema)
+            self.assertIn(indice['def'], inicial)
+            self.assertIn('`true`', inicial)
+            indice['def'] += ' WHERE active'
+            parcial = modelo.render(schema)
+            self.assertNotEqual(parcial, inicial)
+            coluna['default'] = 'false'
+            self.assertNotEqual(modelo.render(schema), parcial)
+            coluna['name'] = 'outra'
+            with self.assertRaisesRegex(ValueError, 'dicionário de colunas'):
+                modelo.render(schema)
+
     def test_fonte_alterada_depois_da_revisao(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(v,'ROOT',Path(temp)):
             root = Path(temp)

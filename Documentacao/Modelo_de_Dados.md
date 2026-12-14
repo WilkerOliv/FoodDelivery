@@ -1,13 +1,13 @@
 ---
 status: atual
-verificado_em: '2026-12-13'
-commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+verificado_em: '2026-12-14'
+commit: 736c68e01e516f6ae459adca16ba87648e74256c
 fontes: ["Backend/src/main/resources/db", "Backend/src/main/java/br/com/fooddelivery/"]
 ---
 
 # Modelo de dados
 
-[EXECUTADO] O [catálogo PostgreSQL](Catalogo_PostgreSQL.md) foi extraído com tbls de um banco descartável após a aplicação das migrações pelo Flyway. Ele contém nomes, tipos de coluna, nulabilidade, restrições e relações. A contagem vem da extração. Consulte também as [migrações por variante](Inventario_Interfaces_e_Dados.md#migrações-por-variante).
+[EXECUTADO] O [catálogo PostgreSQL](Catalogo_PostgreSQL.md) foi extraído com tbls de um banco descartável após a aplicação das migrações pelo Flyway. Para cada campo, leia o tipo, a possibilidade de ficar vazio, o valor padrão e o significado no sistema. Cada tabela mostra as restrições e os índices. As contagens incluem o controle de migrações do Flyway. Consulte também as [migrações por variante](Inventario_Interfaces_e_Dados.md#migrações-por-variante).
 
 ## Regras de negócio e integridade
 

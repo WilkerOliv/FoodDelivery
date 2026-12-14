@@ -1,7 +1,7 @@
 ---
 status: atual
-verificado_em: '2026-12-13'
-commit: 5ffde8c6a0f5ff59464c9f2547c54cb087294e28
+verificado_em: '2026-12-14'
+commit: 736c68e01e516f6ae459adca16ba87648e74256c
 fontes: [".github/workflows/quality.yml", "Backend/scripts", "scripts", ".github/workflows/health.yml"]
 ---
 
@@ -38,6 +38,8 @@ npm --prefix Frontend run check
 
 ## Como reproduzir o job de documentação
 
-[LIDO quality.yml] Na raiz, instale as versões de Python e Node indicadas no [workflow](../.github/workflows/quality.yml). Com Java 21, Docker e Maven disponíveis, execute os comandos sob os passos **Extrair schema, API e grafos** e **Verificar documentação**. A exportação inicializa perfis descartáveis e verifica as transições do domínio. O passo seguinte introduz deliberadamente um link inválido e exige que a mensagem de erro identifique o destino.
+[LIDO quality.yml:91] Na raiz, instale as versões de Python e Node indicadas no [workflow](../.github/workflows/quality.yml#L91). Com Java 21, Docker e Maven disponíveis, execute os comandos sob os passos **Extrair schema, API e grafos** e **Verificar documentação**. A exportação inicializa perfis descartáveis e verifica as transições do domínio. O passo seguinte introduz deliberadamente um link inválido e exige que a mensagem de erro identifique o destino.
 
-[LIDO quality.yml] No GitHub, abra **Actions → Project quality → Documentação e contratos executáveis**. O artefato `documentacao-contratos` contém as duas descrições OpenAPI, os grafos, o catálogo PostgreSQL, a auditoria TSV e as referências detalhadas de Java e JavaScript. Para usar os links relativos das referências baixadas, coloque os dois arquivos detalhados na pasta Documentacao de uma cópia da mesma revisão.
+[LIDO quality.yml:136] No GitHub, abra **Actions → Project quality → Documentação e contratos executáveis**. O artefato `documentacao-contratos` contém as duas descrições OpenAPI, os grafos, o catálogo PostgreSQL, a auditoria TSV e as referências detalhadas de Java e JavaScript. Para usar os links relativos das referências baixadas, coloque os dois arquivos detalhados na pasta Documentacao de uma cópia da mesma revisão.
+
+[LIDO test_verificar_docs.py:14] O teste do catálogo troca a condição de um índice e o valor padrão de uma coluna separadamente. Os dois casos precisam alterar o documento gerado. Um nome de coluna sem explicação interrompe a geração. Ao incluir uma coluna, revise o dicionário de [campos](../scripts/docs/modelo.py#L47) e gere o catálogo antes de atualizar a cópia para leitura externa.
