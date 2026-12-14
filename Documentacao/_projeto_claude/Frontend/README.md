@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
+commit: b61ac77ff4bca28f418053954d824e8b6863e70a
 fontes: ["scripts/docs/claude.py", "Frontend/README.md"]
 ---
 
@@ -13,7 +13,7 @@ Frontend responsivo em JavaScript modular, HTML e CSS, sem biblioteca de build o
 
 Na raiz do projeto, execute `npm start`. O comando inicia PostgreSQL, API e interface juntos. Abra `http://127.0.0.1:5173`.
 
-[LIDO application.yml:30] A lista de origens do navegador é configurável por FOODDELIVERY_ALLOWED_ORIGINS. [Configuração](../../../Backend/src/main/resources/application.yml#L30).
+[LIDO application.yml:31] A lista de origens do navegador é configurável por FOODDELIVERY_ALLOWED_ORIGINS. [Configuração](../../../Backend/src/main/resources/application.yml#L31).
 
 ## Telas
 

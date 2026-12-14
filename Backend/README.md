@@ -1,8 +1,8 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
-fontes: ["package.json", "Backend/pom.xml", "Frontend/src", ".github/workflows/quality.yml"]
+commit: b61ac77ff4bca28f418053954d824e8b6863e70a
+fontes: ["package.json", "Backend/pom.xml", "Frontend/src", ".github/workflows/quality.yml", "Backend/src/main/java/br/com/fooddelivery/reservations", "Backend/src/main/java/br/com/fooddelivery/platform/CityMatcher.java", "Backend/src/main/java/br/com/fooddelivery/payments"]
 ---
 
 # Food Delivery API
@@ -44,7 +44,7 @@ O administrador inicial é `admin@fooddelivery.local`; consulte a senha aleatór
 5. O cliente abre o Checkout Pro por `POST /api/v1/payments/{paymentId}/checkout`. A operação só avança após a confirmação verificada pelo Mercado Pago. O simulador legado existe em `dev-h2`; o ambiente isolado `homologacao` oferece simulador próprio no checkout e bloqueia os pontos de entrada de integração real.
 6. Comerciante avança estado via `PATCH /api/v1/merchant/orders/{id}/status` usando `ACCEPTED`, `PREPARING`, `READY`, `COMPLETED` conforme a transição permitida. Um pedido delivery pronto pode ser ofertado via `POST /api/v1/merchant/orders/{orderId}/delivery`.
 7. Entregador consulta ofertas em `GET /api/v1/courier/offers`, aceita em `POST /api/v1/courier/offers/{deliveryId}/accept` e atualiza para `PICKED_UP`, `IN_TRANSIT`, `DELIVERED`. Durante `IN_TRANSIT`, pode compartilhar a localização do aparelho em `PATCH /api/v1/courier/deliveries/{deliveryId}/location`; o endpoint só aceita o entregador atribuído e a posição é removida ao concluir. O cliente vê as etapas e a última posição em `GET /api/v1/orders/mine`, que o frontend atualiza periodicamente. A atribuição usa atualização condicional atômica: somente um aceite vence.
-8. Comerciante cadastra um serviço com `serviceItem: true`. Cliente cria reserva em `POST /api/v1/reservations` indicando `storeId`, `serviceItemId` e `startsAt`; o preço e a modalidade vêm do catálogo. Com pagamento antecipado, a resposta traz o `paymentId` para abrir o checkout. Com `payAfterService: true`, a reserva fica confirmada sem cobrança pelo site, e o cliente paga diretamente à loja após o atendimento. Produtos não aceitam essa modalidade. Comerciante consulta `/api/v1/merchant/reservations` e atualiza estado em `PATCH /api/v1/merchant/reservations/{id}`. Pagamentos pendentes expiram em 15 minutos; estoque e horários são liberados automaticamente.
+8. Comerciante cadastra um serviço com `serviceItem: true`. Cliente cria reserva em `POST /api/v1/reservations` indicando `storeId`, `serviceItemId` e `startsAt`; o preço e a modalidade vêm do catálogo. Com pagamento antecipado, a resposta traz o `paymentId` para abrir o checkout. [LIDO ReservationController.java:93] A opção `payAfterService` só vale se a cidade e a UF cadastradas do cliente coincidirem com as da loja. Nesse caso, o cliente paga à loja após o atendimento. [Comparação](src/main/java/br/com/fooddelivery/platform/CityMatcher.java#L10-L19). Produtos não aceitam essa modalidade. Comerciante consulta `/api/v1/merchant/reservations` e atualiza estado em `PATCH /api/v1/merchant/reservations/{id}`. Pagamentos pendentes expiram em 15 minutos; estoque e horários são liberados automaticamente.
 
 ### Horário de funcionamento das lojas
 
@@ -71,9 +71,9 @@ O checkout usa **Split de Pagamentos 1:1 com Checkout Pro**. Cada comerciante co
 1. Crie no painel de desenvolvedor do Mercado Pago uma aplicação de pagamentos online, modelo **Marketplace**, Checkout Pro.
 2. Cadastre como URL OAuth de redirecionamento o valor de `MP_REDIRECT_URI` (local: `http://127.0.0.1:8080/api/v1/payments/mercadopago/callback`; produção deve usar HTTPS).
 3. Copie `client_id` e `client_secret` para `MP_CLIENT_ID` e `MP_CLIENT_SECRET` no arquivo privado `Backend/.env`. Nunca envie esses segredos no chat, frontend ou Git.
-4. Gere `MP_TOKEN_ENCRYPTION_KEY` com `openssl rand -base64 32` e mantenha o valor privado e em backup seguro. Já foi criada uma chave local neste notebook. Perdê-la exige que cada vendedor reconecte a conta.
+4. Gere `MP_TOKEN_ENCRYPTION_KEY` com `openssl rand -base64 32` e mantenha o valor privado e em backup seguro. [LIDO MarketplaceTokenCipher.java:29] A chave é necessária para ler os tokens já cifrados.
 5. Para testar Webhooks em ambiente local, publique a API por um túnel HTTPS e defina `MP_NOTIFICATION_BASE_URL` como a origem pública do túnel, sem o caminho `/api`. Configure no Mercado Pago a chave de assinatura de Webhooks em `MP_WEBHOOK_SECRET`. Use contas de teste e `MP_SANDBOX=true`.
-6. No painel administrativo do Pronto, configure a comissão percentual por loja. Ela pode variar de 0% a 50%; o valor é fixado para cada checkout criado.
+6. No painel administrativo do FoodDelivery, configure a comissão percentual por loja. Ela pode variar de 0% a 50%; o valor é fixado para cada checkout criado.
 
 Em produção, o backend bloqueia o checkout se não houver URL de notificação HTTPS e chave de webhook. Retorno do navegador não é considerado prova de pagamento: a confirmação exige validação da assinatura e consulta autenticada do pagamento. Chamadas HTTP ao Mercado Pago usam timeout de 5 s para conexão e 15 s para resposta; falha temporária ao validar um webhook retorna erro de gateway para permitir nova tentativa pelo provedor. Split 1:1 precisa de autorização OAuth de cada vendedor e da habilitação comercial exigida pelo Mercado Pago.
 

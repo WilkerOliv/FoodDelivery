@@ -1,0 +1,50 @@
+grupo	fontes	fundamento
+identity	Backend/src/main/java/br/com/fooddelivery/identity/AuthController.java:34 Backend/src/main/java/br/com/fooddelivery/identity/AuthSessionCookie.java:25	A emissão da sessão pertence ao servidor. Um acesso a campo isolado não demonstra titularidade.
+catalog	Backend/src/main/java/br/com/fooddelivery/catalog/Store.java:78 Backend/src/main/java/br/com/fooddelivery/admin/AdminCategoryController.java:52	Publicação consulta permissões da conta, além da situação da loja.
+orders	Backend/src/main/java/br/com/fooddelivery/orders/OrderService.java:23 Backend/src/main/java/br/com/fooddelivery/orders/OrderService.java:41	A reserva e a reposição de estoque precisam ser lidas no ciclo do pedido.
+reservations	Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java:86 Backend/src/main/java/br/com/fooddelivery/reservations/ReservationSlotRepository.java:17	A regra de conflito compara o intervalo e o recurso ocupado.
+payments	Backend/src/main/java/br/com/fooddelivery/payments/PaymentService.java:19 Backend/src/main/java/br/com/fooddelivery/payments/PaymentReconciliationService.java:13	O estado financeiro depende da confirmação processada, não do retorno da tela.
+delivery	Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryRepository.java:10 Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java:25	A oferta é visível antes da atribuição. Não confundir acesso à oferta com acesso a uma entrega atribuída.
+finance	Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceService.java:37 Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceService.java:44	O repasse usa saldo disponível e não executa a transferência bancária.
+settings	Backend/src/main/java/br/com/fooddelivery/settings/IntegrationSettings.java:11 Backend/src/main/java/br/com/fooddelivery/settings/PrivateCipher.java:15	A lista de campos é fixa. A cifra protege os valores privados aceitos.
+whatsapp	Backend/src/main/java/br/com/fooddelivery/whatsapp/WhatsAppCommerce.java:55	O comando de compra passa pelo serviço de pedidos. A mensagem não confirma pagamento.
+admin	Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java:50 Backend/src/main/java/br/com/fooddelivery/admin/AdminAuditService.java:10	Autorizações e trilha devem ser comprovadas na ação instrumentada.
+platform	Backend/src/main/java/br/com/fooddelivery/platform/PlatformRequestController.java:48	A análise da solicitação possui rota individual e papel próprio.
+communication	Backend/src/main/java/br/com/fooddelivery/communication/OperationMessageController.java:56	A permissão vem da participação na operação.
+support	Backend/src/main/java/br/com/fooddelivery/support/SupportTicketController.java:43	A abertura de chamado e a fila administrativa são operações distintas.
+notifications	Backend/src/main/java/br/com/fooddelivery/notifications/NotificationController.java:12	A identidade da sessão limita a consulta de avisos.
+config	Backend/src/main/java/br/com/fooddelivery/config/SecurityConfig.java:87 Backend/src/main/java/br/com/fooddelivery/config/SessionOriginFilter.java:15	A origem da sessão e a validade da conta são verificações separadas.
+location	Backend/src/main/java/br/com/fooddelivery/location/DemoGeocodingController.java:8 Backend/src/main/java/br/com/fooddelivery/location/GeocodingController.java:21	Há respostas diferentes por perfil. Não garantir CEP para cada resultado.
+media	Backend/src/main/java/br/com/fooddelivery/media/StoreImageStorage.java:7 Backend/src/main/java/br/com/fooddelivery/media/SupabaseStoreImageStorage.java:31	O armazenamento é um contrato separado da aprovação da capa.
+api-java	Backend/src/main/java/br/com/fooddelivery/api/ApiExceptionHandler.java:46 Backend/src/main/java/br/com/fooddelivery/api/HealthController.java:10	O modelo reutilizou o nome do cliente HTTP nos controladores de erro e saúde do Java.
+fooddelivery	Backend/src/main/java/br/com/fooddelivery/FoodDeliveryApplication.java:9	A entrada inicializa o Spring. A divisão de responsabilidades é recomendação editorial.
+views	Frontend/src/main.js:6	A tela é composta com dependências explícitas. O texto não descreve cada evento.
+features	Frontend/src/main.js:2	A ligação de ações é feita na composição. A autorização ainda depende da API.
+outros	Frontend/src/chatSession.js:8 Frontend/src/sessionState.js:2 Frontend/src/adminPagination.js:5	A mensagem genérica de inicialização omite conversa, sessão ou paginação.
+accessibility	Frontend/src/accessibility.js:7	Há controle de teclado. O ensaio assistido é uma verificação diferente.
+actionGuard	Frontend/src/actionGuard.js:5	A interface protege contra cliques repetidos. Isso não prova idempotência da API.
+adminProfile	Frontend/src/adminProfile.js:4	O formulário administrativo distingue limpar e preservar CPF.
+adminSections	Frontend/src/adminSections.js:1	A divisão do painel não concede permissão administrativa.
+adminSecurity	Frontend/src/adminSecurity.js:11	O formulário invoca o segundo fator. O aceite é do servidor.
+adminStoreEditor	Frontend/src/adminStoreEditor.js:11	O editor usa elementos DOM. Validação de loja cabe ao servidor.
+api	Frontend/src/api.js:21 Backend/src/main/java/br/com/fooddelivery/identity/AuthSessionCookie.java:25	O cliente faz a requisição. A restrição HttpOnly é aplicada pelo servidor.
+bookingAvailability	Frontend/src/bookingAvailability.js:8	Uma consulta de horários pode ser cancelada. A seleção não ocupa a vaga.
+catalogBindings	Frontend/src/catalogBindings.js:3	A associação do envio não demonstra persistência manual.
+catalogPolicy	Frontend/src/catalogPolicy.js:5 Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java:93	A seleção visual de região não define a regra de cobrança posterior.
+courierFinance	Frontend/src/courierFinance.js:9	Há solicitação e decisão de repasse, sem prova de movimentação bancária.
+deliveryBindings	Frontend/src/deliveryBindings.js:3	O botão passa o identificador da entrega. Exclusividade é verificada na API.
+demoInbox	Frontend/src/demoInbox.js:4 Backend/src/main/java/br/com/fooddelivery/config/DemoController.java:15	A caixa local só representa a comunicação no ambiente simulado.
+inputMasks	Frontend/src/inputMasks.js:3	A máscara controla formato. Não comprova identidade.
+main	Frontend/src/main.js:6	Há composição de telas. A preferência pela refatoração gradual é uma opinião.
+mobileNavigation	Frontend/src/mobileNavigation.js:8	A lista escolhe prioridades por perfil. A legibilidade requer teste de tela.
+pageData	Frontend/src/pageData.js:3	A consulta produz dados por página. Disponibilidade do catálogo precisa ser tratada na resposta.
+pageLoading	Frontend/src/pageLoading.js:8	Consultas antigas podem ser invalidadas. Não há reversão de uma gravação já aceita.
+postalCode	Frontend/src/postalCode.js:2	O serviço de CEP é uma dependência externa. Sua disponibilidade não se prova pelo código.
+reservationList	Frontend/src/reservationList.js:24	Ordenação de apresentação não altera o estado persistido da reserva.
+storeCovers	Frontend/src/storeCovers.js:3 Backend/src/main/java/br/com/fooddelivery/catalog/StoreAssetController.java:72	O editor prepara a imagem. A publicação depende de revisão no servidor.
+storeHours	Frontend/src/storeHours.js:37 Backend/src/main/java/br/com/fooddelivery/catalog/StoreHoursChangeService.java:15	A edição tem prévia específica antes da aplicação.
+storeLocation	Frontend/src/storeLocation.js:5	O link usa coordenadas e não cadastra um estabelecimento no provedor.
+storeMaps	Frontend/src/storeMaps.js:28	O marcador é uma forma de encontrar a loja. Não é requisito de publicação.
+storeOptions	Frontend/src/storeOptions.js:1 Backend/src/main/java/br/com/fooddelivery/orders/OrderService.java:24	Os indicadores de modalidade não substituem a autorização de compra.
+storeTime	Frontend/src/storeTime.js:1	O navegador estima o horário. A API confirma a disponibilidade.
+supportComposer	Frontend/src/supportComposer.js:1	O formulário identifica a resposta. Não decide quem acessa o chamado.

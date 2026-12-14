@@ -1,8 +1,8 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
-fontes: ["scripts/auditar_docs.py", "scripts/docs/auditoria_estrutural.py", "scripts/docs/referencia_detalhada.py", "scripts/verificar_docs.py", "scripts/test_verificar_docs.py"]
+commit: b61ac77ff4bca28f418053954d824e8b6863e70a
+fontes: ["scripts/auditar_docs.py", "scripts/docs/auditoria_estrutural.py", "scripts/docs/referencia_detalhada.py", "scripts/verificar_docs.py", "scripts/test_verificar_docs.py", "scripts/revisar_docs.py", "scripts/docs/pareceres.tsv", "scripts/docs/contextos.tsv"]
 ---
 
 # Auditoria documental
@@ -25,7 +25,7 @@ python3 scripts/auditar_docs.py --resumo auditoria.tsv
 
 [LIDO auditoria_estrutural.py:74] A análise usa a árvore sintática dos arquivos do próprio commit. Confere assinatura, nome, linha e chamadas da função. Para condições, retornos e efeitos, procura o trecho no corpo indicado, que inclui funções internas. Quando a função já não está naquela linha, também divergem os trechos atribuídos à posição antiga. Uma coincidência textual não demonstra execução nem o motivo de uma decisão.
 
-[NÃO VERIFICADO] A coluna “Sem prova automática” inclui texto livre, afirmações padronizadas do gerador antigo e a tabela mantida pelo Flyway fora das migrações de negócio. Para esta última, consulte a [extração do banco](Catalogo_PostgreSQL.md#publicflyway_schema_history). Os textos padronizados não servem como prova de comportamento. O detalhamento atual conserva assinaturas, retornos, condições e chamadas. Para interpretar o propósito consulte os [módulos](Modulos.md) e os [ADRs](adr/). A conferência individual de toda a prosa histórica continua sem atestado.
+[EXECUTADO] A coluna “Sem prova automática” preserva a classificação inicial. Todas as ocorrências dessa coluna têm um [parecer complementar](#revisão-dos-registros-sem-prova-automática). Para saber se uma afirmação se sustenta, consulte o parecer junto com a linha original.
 
 | Documento na base | Confere | Diverge | Sem prova automática | Destino |
 |---|---:|---:|---:|---|
@@ -69,6 +69,37 @@ python3 scripts/auditar_docs.py --resumo auditoria.tsv
 | `381a14b:README.md` | 19 | 0 | 17 | ATUALIZAR |
 | `381a14b:SECURITY.md` | 1 | 0 | 2 | ATUALIZAR |
 | **Total** | 22767 | 5268 | 6355 | |
+
+## Revisão dos registros sem prova automática
+
+[EXECUTADO] Em 14/12/2026, o cruzamento de `auditoria.tsv` com os [pareceres de prosa](../scripts/docs/pareceres.tsv), os [contextos do gerador](../scripts/docs/contextos.tsv) e as árvores sintáticas gerou a tabela abaixo. O artefato `documentacao-contratos` contém a planilha `revisao_semantica.tsv`. Filtre por documento, linha e verificação original. Em `Modelo_de_Dados.md`, a linha 47 tem duas avaliações, uma da descrição e outra da [tabela do Flyway](Catalogo_PostgreSQL.md#publicflyway_schema_history).
+
+| Parecer | Registros |
+|---|---:|
+| CONFERE | 559 |
+| CONTEXTO | 1921 |
+| DIVERGE | 1017 |
+| ESTRUTURA | 70 |
+| MODELO | 1867 |
+| ORIENTAÇÃO | 228 |
+| PARCIAL | 319 |
+| RETRATO | 363 |
+| SEM COMPROVAÇÃO | 11 |
+| **Total revisado** | **6355** |
+
+[LIDO revisar_docs.py:57] A chave da revisão é o endereço da afirmação junto com o método original. A conferência recusa uma omissão, repetição ou troca dessa sequência. Cada linha de saída traz o SHA-256 do texto UTF-8 sem a quebra de linha, destino do documento, fundamento e referências no formato `commit:arquivo:linha`. O original é recuperável no commit indicado no topo. As fontes de comparação pertencem a `b61ac77ff4bca28f418053954d824e8b6863e70a`. Para reproduzir a segunda etapa depois da extração da matriz, execute na raiz do projeto:
+
+```sh
+python3 scripts/revisar_docs.py auditoria.tsv revisao_semantica.tsv
+```
+
+[LIDO revisar_docs.py:109] A revisão é por ocorrência e por grupos com fundamento comum. Na prosa, cada grupo enumera explicitamente as linhas abrangidas. Nas referências geradas, a análise separa o texto escolhido pelo nome da função do texto repetido por pacote. **MODELO** indica uma fórmula que deve sair da explicação da função. **CONTEXTO** remete uma regra geral ao guia da área. Nenhum dos dois serve como justificativa de projeto.
+
+[EXECUTADO] **CONFERE** mantém o ponto descrito dentro do alcance das fontes. **DIVERGE** manda corrigir a afirmação, substituir a referência deslocada ou distinguir o requisito do comportamento entregue. **PARCIAL** conserva somente a parte sustentada. **ORIENTAÇÃO** identifica proposta ou procedimento. **ESTRUTURA** identifica cabeçalhos e separadores. O destino do documento continua independente do parecer da linha. Um erro no arquivo histórico não altera o registro da época.
+
+[NÃO VERIFICADO] **RETRATO** identifica uma medição ou declaração datada que não foi repetida nesta revisão. **SEM COMPROVAÇÃO** identifica uma afirmação externa sem confirmação suficiente. A contagem de pareceres mede cobertura editorial. Não é uma contagem de testes nem de defeitos da aplicação.
+
+[EXECUTADO] A leitura encontrou explicações obsoletas ainda nos guias de [administração](Definicoes_administrativas.md#credenciais-das-integrações), [agenda](Funcionamento_e_reservas.md), [demonstração](Homologacao_sem_dados_reais.md), [modelo](Modelo_de_Dados.md) e [backup](Recuperacao_e_banco_de_producao.md). A orientação atual diferencia alteração de valores e criação de chaves, seleção de profissional e recurso da loja, saldo e transferência externa, comissão e frete, dados cifrados e chaves de leitura.
 
 ## Reconciliação
 

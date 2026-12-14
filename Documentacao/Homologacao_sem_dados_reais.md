@@ -1,8 +1,8 @@
 ---
 status: atual
-verificado_em: '2026-12-13'
-commit: 78a06473198433cc50446c770d11b0cd505ee6f4
-fontes: ["scripts/homologacao.py", "Backend/src/main/java/br/com/fooddelivery/config", "package.json"]
+verificado_em: '2026-12-14'
+commit: b61ac77ff4bca28f418053954d824e8b6863e70a
+fontes: ["scripts/homologacao.py", "Backend/src/main/java/br/com/fooddelivery/config", "package.json", "Backend/src/main/java/br/com/fooddelivery/finance", "scripts/test_courier_finance.py"]
 ---
 
 # Homologação local sem dados reais
@@ -76,7 +76,7 @@ Também execute `npm --prefix Frontend run check`, `npm --prefix Frontend test` 
 Verificação de 04/11/2026: 60 testes Java e 32 testes JavaScript aprovados, 12 módulos JavaScript com sintaxe válida e diff sem erros de whitespace. O roteiro HTTP passou incluindo estorno local e teste de propriedade de pagamento. Mailpit recebeu e-mail por SMTP. No navegador, login, compra fictícia, recusa, aprovação e retorno aos pedidos foram acionados; novo login depois de reiniciar a API também foi confirmado com cookie antigo presente.
 
 - O ambiente contém credenciais conhecidas e códigos de recuperação visíveis ao administrador; deve continuar restrito à máquina local. Não publique esse perfil na internet.
-- Não há saldo ou saque de entregador implementado. O modo de testes não inventa uma carteira financeira nem homologa repasses Pix.
+- [LIDO CourierFinanceService.java:37] O entregador pode consultar o saldo e solicitar um repasse sujeito ao valor disponível. O [serviço financeiro](../Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceService.java#L37-L52) registra a decisão administrativa. O [roteiro local](../scripts/test_courier_finance.py) exercita o fluxo com dados fictícios. O teste não realiza Pix.
 - O teste HTTP não substitui revisão visual, acessibilidade, aparelhos reais, carga, recuperação de PostgreSQL, GPS real ou homologação de provedores.
 - Para recomeçar, pare o ambiente e arquive a pasta `Backend/data/homologacao/` com outro nome. Ao iniciar, um novo banco de demonstração será criado. Não altere a pasta de dados habitual nem o PostgreSQL.
 

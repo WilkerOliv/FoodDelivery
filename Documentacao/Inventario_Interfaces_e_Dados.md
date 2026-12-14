@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
+commit: b61ac77ff4bca28f418053954d824e8b6863e70a
 fontes: ["scripts/generate_reference.py", "scripts", "Frontend/scripts", "Backend/scripts", ".github/workflows", "Backend/src/main/resources/db", "Frontend/src", "Backend/src/main/java/br/com/fooddelivery/", "deploy", "render.yaml"]
 ---
 
@@ -406,6 +406,7 @@ fontes: ["scripts/generate_reference.py", "scripts", "Frontend/scripts", "Backen
 | `scripts/docs/schema.sh` | [LIDO schema.sh:1](../scripts/docs/schema.sh#L1) |
 | `scripts/generate_reference.py` | [LIDO generate_reference.py:1](../scripts/generate_reference.py#L1) |
 | `scripts/homologacao.py` | [LIDO homologacao.py:1](../scripts/homologacao.py#L1) |
+| `scripts/revisar_docs.py` | [LIDO revisar_docs.py:1](../scripts/revisar_docs.py#L1) |
 | `scripts/test_backup_scripts.py` | [LIDO test_backup_scripts.py:1](../scripts/test_backup_scripts.py#L1) |
 | `scripts/test_caddy_peer.py` | [LIDO test_caddy_peer.py:1](../scripts/test_caddy_peer.py#L1) |
 | `scripts/test_courier_finance.py` | [LIDO test_courier_finance.py:1](../scripts/test_courier_finance.py#L1) |
