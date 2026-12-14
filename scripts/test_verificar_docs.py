@@ -138,6 +138,22 @@ class Verificacao(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'referência de implementação'):
             leitura.perguntas(gabarito.replace('[Implementação, linha ', '[Implementação, linha 999',1), fontes)
 
+    def test_leitura_recusa_linha_existente_de_outra_operacao(self):
+        from docs import leitura
+        gabarito = (v.DOC/'Perguntas_de_leitura.md').read_text()
+        fontes = {nome:(v.ROOT/nome).read_text().splitlines() for nome in leitura.GUIAS}
+        # A linha e a legenda continuam iguais. O destino agora explica estoque.
+        errado = gabarito.replace('[Guia, linha 16](Jornadas.md#L16)',
+                                  '[Guia, linha 13](Jornadas.md#L13)', 1)
+        with self.assertRaisesRegex(ValueError,'Pergunta 1 com divergência'):
+            leitura.perguntas(errado, fontes)
+        # Mesmo arquivo Java, mas uma linha antes do cálculo da taxa.
+        errado = gabarito.replace('OrderService.java:29]', 'OrderService.java:28]', 1)
+        errado = errado.replace('Implementação, linha 29]', 'Implementação, linha 28]', 1)
+        errado = errado.replace('OrderService.java#L29', 'OrderService.java#L28', 1)
+        with self.assertRaisesRegex(ValueError,'Pergunta 3 com divergência'):
+            leitura.perguntas(errado, fontes)
+
 
 if __name__=='__main__':
     unittest.main()

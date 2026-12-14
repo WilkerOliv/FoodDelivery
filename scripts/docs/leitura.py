@@ -32,6 +32,10 @@ def perguntas(gabarito, guias):
         link = re.search(r'\[Implementação, linha (\d+)\]\(([^)#]+)#L(\d+)\)', resposta)
         if not fonte or not link or Path(link[2]).name != fonte[1] or not fonte[2] == link[1] == link[3]:
             raise ValueError(f'Pergunta {numero} com referência de implementação inconsistente')
+        # Os dois links podem ser válidos separadamente e citar operações diferentes.
+        alvo = f'[LIDO {fonte[1]}:{fonte[2]}]({link[2]}#L{link[3]})'
+        if alvo not in linhas[n-1]:
+            raise ValueError(f'Pergunta {numero} com divergência entre guia e implementação')
         questoes.append(f'{numero}. {titulo}')
     return questoes
 

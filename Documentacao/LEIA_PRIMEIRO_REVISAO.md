@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: b61ac77ff4bca28f418053954d824e8b6863e70a
+commit: 473ff37ca8539f8e0178726d0b56fbc56d4ef816
 fontes: ["Documentacao/00-Indice.md"]
 ---
 
