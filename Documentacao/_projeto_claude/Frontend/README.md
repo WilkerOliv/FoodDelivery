@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["scripts/docs/claude.py", "Frontend/README.md"]
+---
+
 # FoodDelivery — interface web
 
 Frontend responsivo em JavaScript modular, HTML e CSS, sem biblioteca de build ou dependências instaladas. A interface consome o backend Spring Boot em `http://127.0.0.1:8080/api/v1`.

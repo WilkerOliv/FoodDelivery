@@ -29,4 +29,5 @@ def outputs():
 if __name__=='__main__':
     for dest,body in outputs():
         dest.parent.mkdir(parents=True,exist_ok=True)
-        dest.write_text(body)
+        from formato import gravar
+        gravar(dest, body)

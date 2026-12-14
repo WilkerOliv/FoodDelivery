@@ -1,3 +1,10 @@
+---
+status: histórico
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["scripts/auditar_docs.py"]
+---
+
 > Retrato de 17/11/2026. Não descreve o estado atual. Estado atual: [prontidão](../Prontidao_Producao.md).
 
 # Publicação persistente — 17/11/2026

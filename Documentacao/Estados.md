@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/src/main/java/br/com/fooddelivery/orders", "Backend/src/main/java/br/com/fooddelivery/payments", "Backend/src/main/java/br/com/fooddelivery/reservations", "Backend/src/main/java/br/com/fooddelivery/delivery", "Backend/src/main/java/br/com/fooddelivery/finance", "scripts/docs/EstadosDocTest.java"]
+---
+
 # Como ler os estados
 
 [LIDO Order.java:40] O pedido registra o trabalho da loja, o pagamento registra o dinheiro, e a entrega registra a corrida. O mesmo pedido pode estar cancelado enquanto o estorno continua em processamento. [Pedido](../Backend/src/main/java/br/com/fooddelivery/orders/Order.java#L40) · [Pagamento](../Backend/src/main/java/br/com/fooddelivery/payments/PaymentService.java#L24).
@@ -66,7 +73,7 @@ stateDiagram-v2
 
 ## Repasse
 
-[LIDO CourierPayout.java:28] A aprovação da administração reserva o valor. O registro do comprovante externo é uma etapa separada. [Repasse](../Backend/src/main/java/br/com/fooddelivery/finance/CourierPayout.java#L28).
+[LIDO CourierPayout.java:26] A aprovação da administração reserva o valor. O registro do comprovante externo é uma etapa separada. [Repasse](../Backend/src/main/java/br/com/fooddelivery/finance/CourierPayout.java#L26).
 
 ```mermaid
 stateDiagram-v2

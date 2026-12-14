@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/src/main/java/br/com/fooddelivery/", "Frontend/src", "Backend/scripts"]
+---
+
 # Do clique ao registro
 
 ## Pedido e pagamento
@@ -7,7 +14,7 @@
 3. Na retirada a taxa é zero. Na entrega o pedido recebe uma cópia da taxa fixa da loja. [INFERIDO] Esse retrato permite explicar o total mesmo quando a tabela de preços muda. A comissão do marketplace é calculada ao criar a preferência, sobre o valor do pagamento em centavos e os pontos-base da loja, com arredondamento decimal; segue no campo `marketplace_fee`. [LIDO OrderService.java:28](../Backend/src/main/java/br/com/fooddelivery/orders/OrderService.java#L28) [LIDO MercadoPagoCheckoutService.java:60](../Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoCheckoutService.java#L60)
 4. O comprador abre o checkout. No retorno o navegador consulta o pagamento; com identificador do provedor pede sincronização. A API verifica dono, referência, valor e moeda. A tela de retorno sozinha não comprova dinheiro recebido. [LIDO main.js:279](../Frontend/src/main.js#L279) [LIDO MercadoPagoCheckoutService.java:95](../Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoCheckoutService.java#L95)
 5. O webhook verifica assinatura e consulta o pagamento no provedor. Se ele aprovou, o pedido passa a aguardar a loja e ambas as partes recebem aviso. Uma confirmação repetida de pagamento já pago ou em estorno retorna sem repetir a transição. Aprovação tardia de pedido cancelado ou recusado inicia estorno. [LIDO MercadoPagoWebhookController.java:43](../Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoWebhookController.java#L43) [LIDO PaymentService.java:17](../Backend/src/main/java/br/com/fooddelivery/payments/PaymentService.java#L17)
-6. O prazo é de quinze minutos a partir da criação. O processo periódico procura operações vencidas, confere o pagamento, cancela o pedido e repõe as unidades. Na reserva ele libera a vaga. A varredura roda com intervalo de um minuto; o prazo não é um cronômetro exato na tela. [LIDO UnpaidCheckoutExpirationJob.java:16](../Backend/src/main/java/br/com/fooddelivery/payments/UnpaidCheckoutExpirationJob.java#L16) [LIDO UnpaidCheckoutExpirationJob.java:29](../Backend/src/main/java/br/com/fooddelivery/payments/UnpaidCheckoutExpirationJob.java#L29)
+6. O prazo é de quinze minutos a partir da criação. O processo periódico procura operações vencidas, confere o estado local do pagamento, cancela o pedido e repõe as unidades. Na reserva ele libera a vaga. A varredura roda com intervalo de um minuto; o prazo não é um cronômetro exato na tela. [LIDO UnpaidCheckoutExpirationJob.java:16](../Backend/src/main/java/br/com/fooddelivery/payments/UnpaidCheckoutExpirationJob.java#L16) [LIDO UnpaidCheckoutExpirationJob.java:29](../Backend/src/main/java/br/com/fooddelivery/payments/UnpaidCheckoutExpirationJob.java#L29)
 
 ## Cancelamento e estorno
 
@@ -24,7 +31,7 @@
 ## Entrega e repasse
 
 1. A loja oferece para entrega um pedido pronto. O sistema copia a remuneração fixa configurada pela administração para a tarefa. O entregador vê a oferta e solicita o aceite. [LIDO orderActions.js:19](../Frontend/src/features/orderActions.js#L19) [LIDO DeliveryController.java:19](../Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java#L19)
-2. O banco atribui a tarefa somente se ela ainda estiver oferecida e sem entregador. O segundo aceite perde a disputa. O entregador atribuído atualiza coleta, trajeto e entrega. A conclusão retira a localização e registra um crédito único pela tarefa. [LIDO DeliveryRepository.java:10](../Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryRepository.java#L10) [LIDO DeliveryController.java:23](../Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java#L23) [LIDO DeliveryTask.java:29](../Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryTask.java#L29) [LIDO CourierFinanceService.java:29](../Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceService.java#L29)
+2. O banco atribui a tarefa somente se ela ainda estiver oferecida e sem entregador. O segundo aceite perde a disputa. O entregador atribuído atualiza coleta, trajeto e entrega. A conclusão retira a localização e registra um crédito único pela tarefa que tenha remuneração válida. [LIDO DeliveryRepository.java:10](../Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryRepository.java#L10) [LIDO DeliveryController.java:23](../Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryController.java#L23) [LIDO DeliveryTask.java:29](../Backend/src/main/java/br/com/fooddelivery/delivery/DeliveryTask.java#L29) [LIDO CourierFinanceService.java:29](../Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceService.java#L29)
 3. O financeiro mostra ganhos menos valores reservados e pagos. Para pedir repasse o entregador confirma senha, CPF, código de verificação e saldo. Repetir a chave com o mesmo valor recupera o pedido anterior. A administração pode recusar ou aprovar. A transferência ocorre fora do site e a referência do comprovante encerra o registro. [LIDO courierFinance.js:1](../Frontend/src/courierFinance.js#L1) [LIDO CourierFinanceService.java:37](../Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceService.java#L37) [LIDO CourierPayout.java:26](../Backend/src/main/java/br/com/fooddelivery/finance/CourierPayout.java#L26)
 
 ## Login, permissões e MFA

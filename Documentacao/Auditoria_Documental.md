@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 5ffde8c6a0f5ff59464c9f2547c54cb087294e28
+fontes: ["scripts/auditar_docs.py", "scripts/verificar_docs.py"]
+---
+
 # Auditoria documental
 
 [EXECUTADO] Base recuperável `381a14b562cc7c15d9e0e17acaa7a82ba077487b`. A consulta `git ls-files '*.md'` encontrou 39 documentos. O inventário inclui sete diretórios de evidência e 46 anexos rastreados.
@@ -54,3 +61,94 @@
 [EXECUTADO] O novo índice incorpora a navegação por tema do índice antigo. O endereço anterior continua válido como atalho. O texto integral e as notas de interpretação originais permanecem recuperáveis em `381a14b:Documentacao/LEIA_PRIMEIRO_REVISAO.md`. O conteúdo histórico dos READMEs também permanece na mesma revisão.
 
 [EXECUTADO] Em banco descartável, o modelo gerado mostrou uma chave estrangeira de reservas para itens de catálogo. Foi corrigida a afirmação que atribuía ausência dessa chave às reservas. A mesma consulta mostra que o armazenamento de capas inclui submissões além da URL pública.
+
+[EXECUTADO] Da proposta `16dca8815a1f8a8385ad58b2f13c9eaed4fe9f92` também foram preservados o [aceite de novembro](arquivo/Aceite_2026-11-25.md), o [levantamento de dependências](arquivo/scan-2026-11-25.tsv) e o [inventário histórico de plugins](arquivo/Plugins_disponiveis_2026-11-25.md). O aceite aponta para a captura original no commit que a contém.
+
+## Conferência adicional e divergências decididas
+
+[EXECUTADO] A matriz reproduzível compara também hashes, trechos literais, chamadas, referências por linha, entradas de scripts e comandos npm contra o Git na mesma revisão. Resultados sobre um arquivo existir não atestam que a operação de negócio funcionou. A matriz de comportamento mantém a evidência específica e os limites de cada jornada.
+
+| Seção afetada | Divergência encontrada | Decisão e evidência atual |
+|---|---|---|
+| API, fluxo de solicitação | O README indicava PATCH na rota da lista. | Separar consulta da decisão em PATCH no recurso identificado. [LIDO PlatformRequestController.java:48](../Backend/src/main/java/br/com/fooddelivery/platform/PlatformRequestController.java#L48) |
+| Autenticação, limites | O texto atribuía toda a cota ao IP e descartava qualquer cabeçalho. | Documentar a identidade, a cota por origem e o proxy de confiança. [LIDO AuthenticationRateLimitFilter.java:111](../Backend/src/main/java/br/com/fooddelivery/config/AuthenticationRateLimitFilter.java#L111) |
+| Backup e banco | O manual enviava ao relatório de engenharia superado e usava caminhos de scripts dependentes do diretório de execução. | Informar caminhos a partir da raiz e apontar ao [roteiro de recuperação](Recuperacao_e_banco_de_producao.md). |
+| Repasse | A referência apontava para além do fim da classe. | Citar o registro do comprovante. [LIDO CourierPayout.java:26](../Backend/src/main/java/br/com/fooddelivery/finance/CourierPayout.java#L26) |
+| Contagens e tipos | A documentação de modelo não descrevia o banco até a migração corrente. | Conferir o [catálogo extraído](Catalogo_PostgreSQL.md) e o [inventário por variante](Inventario_Interfaces_e_Dados.md#migrações-por-variante). |
+
+[NÃO VERIFICADO] Resultados externos registrados no passado e afirmações livres sem evidência independente continuam identificados como tal. O relatório de contagens estruturais e o gabarito da autoria não medem compreensão de um leitor independente.
+
+[EXECUTADO] Na base auditada, catorze hashes de arquivos, treze referências textuais a chamadas e uma linha do JavaScript divergiam da árvore. Para cada ocorrência dessas famílias, a decisão é ATUALIZAR pela extração da revisão em uso. Os destinos dependentes da máquina foram substituídos por links relativos. O TSV identifica cada ocorrência separadamente. As pastas e os arquivos privados criados na execução são conferidos pelas declarações que os geram.
+
+## Anexos preservados
+
+[EXECUTADO] As somas SHA-256 dos anexos históricos são distintas. O agrupamento por ensaio identifica as capturas e os dados associados que permitem revisar o recorte original.
+
+### Evidencias_2026-11-04
+
+- [01-admin-loja-360.png](Evidencias_2026-11-04/01-admin-loja-360.png)
+- [02-cliente-reserva-360.png](Evidencias_2026-11-04/02-cliente-reserva-360.png)
+- [03-vendedor-edicao-360.png](Evidencias_2026-11-04/03-vendedor-edicao-360.png)
+- [04-vendedor-dados-1440.png](Evidencias_2026-11-04/04-vendedor-dados-1440.png)
+- [05-vendedor-remocao-1440.png](Evidencias_2026-11-04/05-vendedor-remocao-1440.png)
+- [06-entregador-320.png](Evidencias_2026-11-04/06-entregador-320.png)
+- [07-cliente-compra-360.png](Evidencias_2026-11-04/07-cliente-compra-360.png)
+- [resultados.json](Evidencias_2026-11-04/resultados.json)
+
+### Evidencias_capas_2026-11-04
+
+- [01-aprovacao-desktop.png](Evidencias_capas_2026-11-04/01-aprovacao-desktop.png)
+- [02-capa-publicada.png](Evidencias_capas_2026-11-04/02-capa-publicada.png)
+- [03-capa-celular.png](Evidencias_capas_2026-11-04/03-capa-celular.png)
+
+### Evidencias_carregamento_2026-11-07
+
+- [admin-desktop.png](Evidencias_carregamento_2026-11-07/admin-desktop.png)
+- [admin-mobile.png](Evidencias_carregamento_2026-11-07/admin-mobile.png)
+- [falha-consulta.png](Evidencias_carregamento_2026-11-07/falha-consulta.png)
+
+### Evidencias_homologacao_publicada_2026-11-05
+
+- [acesso-homologacao-local.jpg](Evidencias_homologacao_publicada_2026-11-05/acesso-homologacao-local.jpg)
+- [admin-publicado-acesso-confirmado.jpg](Evidencias_homologacao_publicada_2026-11-05/admin-publicado-acesso-confirmado.jpg)
+- [catalogo-local-celular.jpg](Evidencias_homologacao_publicada_2026-11-05/catalogo-local-celular.jpg)
+- [chamado-encerrado-manual-publicado.jpg](Evidencias_homologacao_publicada_2026-11-05/chamado-encerrado-manual-publicado.jpg)
+- [chamados-admin-local-celular.jpg](Evidencias_homologacao_publicada_2026-11-05/chamados-admin-local-celular.jpg)
+- [checkout-recusa-repeticao-publicado.jpg](Evidencias_homologacao_publicada_2026-11-05/checkout-recusa-repeticao-publicado.jpg)
+- [entrega-aceita-corrigida-publicado.jpg](Evidencias_homologacao_publicada_2026-11-05/entrega-aceita-corrigida-publicado.jpg)
+- [entrega-concluida-privacidade-publicado.jpg](Evidencias_homologacao_publicada_2026-11-05/entrega-concluida-privacidade-publicado.jpg)
+- [entrega-concluida-privacidade-publicado.txt](Evidencias_homologacao_publicada_2026-11-05/entrega-concluida-privacidade-publicado.txt)
+- [entregador-publicado-acesso-confirmado.jpg](Evidencias_homologacao_publicada_2026-11-05/entregador-publicado-acesso-confirmado.jpg)
+- [estoque-reposto-manual-publicado.jpg](Evidencias_homologacao_publicada_2026-11-05/estoque-reposto-manual-publicado.jpg)
+- [financeiro-credito-entrega-publicado.txt](Evidencias_homologacao_publicada_2026-11-05/financeiro-credito-entrega-publicado.txt)
+- [financeiro-entregador-local-celular.jpg](Evidencias_homologacao_publicada_2026-11-05/financeiro-entregador-local-celular.jpg)
+- [oferta-aceite-bloqueado-publicado.jpg](Evidencias_homologacao_publicada_2026-11-05/oferta-aceite-bloqueado-publicado.jpg)
+- [pedido-entregue-comprador-publicado.jpg](Evidencias_homologacao_publicada_2026-11-05/pedido-entregue-comprador-publicado.jpg)
+- [pedido-entregue-comprador-publicado.txt](Evidencias_homologacao_publicada_2026-11-05/pedido-entregue-comprador-publicado.txt)
+- [reservas-local-celular.jpg](Evidencias_homologacao_publicada_2026-11-05/reservas-local-celular.jpg)
+- [resposta-suporte-cliente-publicado.jpg](Evidencias_homologacao_publicada_2026-11-05/resposta-suporte-cliente-publicado.jpg)
+- [resultado-api-publicacao-atualizada.json](Evidencias_homologacao_publicada_2026-11-05/resultado-api-publicacao-atualizada.json)
+- [resultado-api.json](Evidencias_homologacao_publicada_2026-11-05/resultado-api.json)
+- [resultado-jornadas-isoladas.txt](Evidencias_homologacao_publicada_2026-11-05/resultado-jornadas-isoladas.txt)
+- [suporte-rotulo-admin-corrigido-publicado.txt](Evidencias_homologacao_publicada_2026-11-05/suporte-rotulo-admin-corrigido-publicado.txt)
+- [suporte-rotulo-cliente-corrigido-publicado.jpg](Evidencias_homologacao_publicada_2026-11-05/suporte-rotulo-cliente-corrigido-publicado.jpg)
+
+### Evidencias_horarios_2026-11-05
+
+- [editor-desktop.png](Evidencias_horarios_2026-11-05/editor-desktop.png)
+- [editor-mobile.png](Evidencias_horarios_2026-11-05/editor-mobile.png)
+- [reserva-cancelada.png](Evidencias_horarios_2026-11-05/reserva-cancelada.png)
+- [turnos-mobile.png](Evidencias_horarios_2026-11-05/turnos-mobile.png)
+
+### Evidencias_mapas_2026-11-05
+
+- [01-mapa-cliente.png](Evidencias_mapas_2026-11-05/01-mapa-cliente.png)
+- [02-mapa-celular.png](Evidencias_mapas_2026-11-05/02-mapa-celular.png)
+
+### Evidencias_modularizacao_2026-11-14
+
+- [admin-celular.jpg](Evidencias_modularizacao_2026-11-14/admin-celular.jpg)
+- [admin-desktop.jpg](Evidencias_modularizacao_2026-11-14/admin-desktop.jpg)
+- [resultados.txt](Evidencias_modularizacao_2026-11-14/resultados.txt)
+
+[LIDO backup-db.sh:13] A comparação adicional encontrou quatro instruções operacionais desatualizadas. O contador compartilhado já existe no PostgreSQL. O dump aceita seleção de schema. A duração do script de restauração cobre uma parte do RTO até o aceite. As chaves de sessão, configuração e tokens têm finalidades distintas. Os guias de [arquitetura](Arquitetura_e_operacao.md), [persistência](Persistencia_gratuita.md) e [recuperação](Recuperacao_e_banco_de_producao.md) identificam as fontes de cada correção.

@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/src/main/java/br/com/fooddelivery/", "scripts/generate_reference.py"]
+---
+
 # Índice de funções
 
 [EXECUTADO] Índice da árvore sintática. O número em cada link abre a declaração. As chamadas, retornos e rejeições locais também constam no artefato de documentação da CI.

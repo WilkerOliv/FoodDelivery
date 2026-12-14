@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/pom.xml", "deploy/Dockerfile.persistente"]
+---
+
 # Plataforma Java da API
 
 [LIDO Backend/pom.xml:8] A versão escolhida é Spring Boot 4.2.0 com Java 21. Manter a JVM permite verificar separadamente a mudança das bibliotecas e dos formatos. A referência de compatibilidade é a [documentação do Spring Boot](https://docs.spring.io/spring-boot/system-requirements.html).

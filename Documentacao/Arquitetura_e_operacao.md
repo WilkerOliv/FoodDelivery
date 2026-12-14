@@ -1,6 +1,13 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/src/main", "deploy", "Frontend/src"]
+---
+
 # Arquitetura e operação do FoodDelivery
 
-Atualizado em 7 de novembro de 2026.
+[LIDO] Para seguir uma compra desde o clique, consulte as [jornadas verificáveis](Jornadas.md).
 
 ## Arquitetura existente
 
@@ -15,7 +22,7 @@ O frontend é uma aplicação JavaScript sem processo de compilação. `src/main
 - A API verifica que o intervalo inteiro cabe no horário semanal/exceção da loja, no fuso cadastrado para aquela loja.
 - Reservas da mesma loja são criadas sob bloqueio da linha da loja. Isso serializa duas tentativas simultâneas durante a verificação de sobreposição e gravação.
 - O profissional é o recurso quando selecionado. Sem profissional, usa-se uma chave fixa não nula para o recurso da loja. A restrição única do banco protege duplicidade exata mesmo com `NULL` e o teste cobre essa regressão.
-- A consulta de intervalo usa início exclusivo/fim exclusivo para que um atendimento possa começar exatamente quando o anterior termina.
+- [LIDO ReservationSlotRepository.java:12] Há sobreposição quando o início existente é anterior ao novo fim e o fim existente é posterior ao novo início. Dois intervalos adjacentes podem usar o mesmo recurso. [Consulta](../Backend/src/main/java/br/com/fooddelivery/reservations/ReservationSlotRepository.java#L12).
 
 Ao adicionar outra forma de reserva (por exemplo, alterar horário), ela também precisa obter o mesmo bloqueio da loja e atualizar o intervalo/reserva e o recurso na mesma transação. Não faça somente uma checagem `exists` seguida de `save`: duas requisições podem observar simultaneamente que o horário ainda está livre.
 
@@ -34,19 +41,19 @@ O link não publica nem verifica uma empresa no Google Maps. A criação/ediçã
 ## Segurança e trilha administrativa
 
 - Rotas sem correspondência explícita exigem JWT autenticado; requisições anônimas são negadas por padrão. Rotas públicas continuam declaradas explicitamente. A troca obrigatória de senha limita a sessão às rotas explicitamente autorizadas para esse fluxo.
-- Login e recuperação limitam identificadores normalizados com hash e um orçamento adicional por peer; operações sensíveis usam identidade JWT validada. Cadastro também possui limitação. O filtro não confia livremente em `X-Forwarded-For`. No piloto persistente, o Caddy aceita `X-Forwarded-For` somente de faixas privadas, lê o cabeçalho da direita para a esquerda e entrega o resultado em `X-Fooddelivery-Client-IP`, sobrescrevendo qualquer valor do visitante; a API só usa esse cabeçalho em conexões de loopback e quando o valor é um endereço IP literal (`APP_SECURITY_CLIENT_ADDRESS_HEADER`). Se o balanceador do provedor não estiver em faixa privada, o Caddy usa o endereço do balanceador e o comportamento volta a ser o orçamento coletivo anterior. Confirme nos registros após publicar. Os contadores continuam locais ao processo. As janelas e limites ficam em `AuthRateLimitFilter`.
-- A limitação é local ao processo e não substitui um gateway/WAF nem armazenamento compartilhado. Atrás de proxy, pode agrupar usuários no endereço do proxy; configurar endereços confiáveis requer definir e testar a topologia antes de passar a confiar em cabeçalhos encaminhados. Para múltiplas réplicas, mover contadores para Redis ou serviço equivalente.
+- Login e recuperação limitam identificadores normalizados com hash e um orçamento adicional por peer; operações sensíveis usam identidade JWT validada. Cadastro também possui limitação. O filtro não confia livremente em `X-Forwarded-For`. No piloto persistente, o Caddy aceita `X-Forwarded-For` somente de faixas privadas, lê o cabeçalho da direita para a esquerda e entrega o resultado em `X-Fooddelivery-Client-IP`, sobrescrevendo qualquer valor do visitante; a API só usa esse cabeçalho em conexões de loopback e quando o valor é um endereço IP literal (`APP_SECURITY_CLIENT_ADDRESS_HEADER`). Se o balanceador do provedor não estiver em faixa privada, o Caddy usa o endereço do balanceador e o comportamento volta a ser o orçamento coletivo anterior. Confirme nos registros após publicar. Os limites por operação estão no [filtro de autenticação](../Backend/src/main/java/br/com/fooddelivery/config/AuthenticationRateLimitFilter.java#L184).
+- [LIDO SecurityConfig.java:141] Por padrão, cada processo tem contadores em memória e reiniciá-lo limpa essas janelas. Para várias réplicas, habilite a propriedade `app.security.shared-rate-limit` em todas e aponte-as ao mesmo PostgreSQL migrado. A [configuração](../Backend/src/main/java/br/com/fooddelivery/config/SecurityConfig.java#L141) seleciona o [contador transacional](../Backend/src/main/java/br/com/fooddelivery/config/PostgresRateWindows.java#L16). A identificação de visitantes distintos no balanceador do ambiente publicado requer medição.
 - V23 mantém eventos de ações administrativas sensíveis e uma consulta autenticada de administrador em `GET /api/v1/admin/audit-events`. Resumos não devem conter credenciais, CPF ou tokens. A trilha cobre mutações administrativas instrumentadas no controlador atual; ainda não é completa para todo o sistema, nem imutável contra acesso direto ao banco. Restringir permissões SQL, definir retenção/exportação e acrescentar eventos de autenticação, pagamentos, suporte e mudanças feitas fora desse controlador antes de tratá-la como trilha de conformidade.
 - Os testes H2 verificam migrações, autorização anônima/autenticada, limitação por origem e formato dos eventos. Isso não equivale a teste de invasão, auditoria independente ou validação de PostgreSQL em produção.
 
-## Migrações recentes
+## Migrações que introduziram capacidade, cancelamento, mapa e auditoria
 
 - `V20__reservation_capacity_and_service_duration.sql`: duração do serviço, início/fim do compromisso, chave de recurso não nula e índices de sobreposição.
 - `V21__customer_cancellation_requests.sql`: estado, momento e observação das solicitações de cancelamento de pedido e reserva.
 - `V22__store_map_coordinates.sql`: latitude e longitude opcionais de cada loja.
 - `V23__admin_audit_events.sql`: registro de eventos administrativos sensíveis, com referência opcional ao administrador e resumo seguro.
 
-Não editar uma migração já aplicada em um ambiente compartilhado. Corrigir esquema com uma nova migração versionada. Antes de publicar V20+, faça backup do PostgreSQL; Flyway é executado na inicialização e o H2 em modo PostgreSQL dos testes não substitui uma execução contra a versão real do PostgreSQL.
+[LIDO application.yml:96] A [lista gerada de migrações](Inventario_Interfaces_e_Dados.md#migrações-por-variante) inclui as versões posteriores. Preserve as migrações já aplicadas em ambiente compartilhado. Corrigir esquema com uma nova migração versionada. Antes de publicar V20+, faça backup do PostgreSQL; Flyway é executado na inicialização e o H2 em modo PostgreSQL dos testes não substitui uma execução contra a versão real do PostgreSQL.
 
 ## Verificações locais e automáticas
 
@@ -61,7 +68,7 @@ cd ../Backend
 JWT_SECRET='<chave de teste com pelo menos 256 bits>' mvn test
 ```
 
-O workflow `.github/workflows/quality.yml` executa sintaxe/testes do frontend, testes Spring com migrações H2 e o job `PostgreSQL concurrency and restore`. Este último executa `scripts/test_postgres.py` contra PostgreSQL 17 descartável: disputa de estoque, conflito de agenda, isolamento do simulador e dump/restauração em outro banco com conferência de contagens. A execução local passou e o job remoto passou no workflow de qualidade do commit `3c456d7` (execução `42335443672`). O conjunto não faz chamada real a Mercado Pago, SMTP, WhatsApp Cloud, Google Maps ou ViaCEP, nem substitui testes em dispositivos físicos ou recuperação completa de produção.
+O workflow `.github/workflows/quality.yml` executa sintaxe/testes do frontend, testes Spring com migrações H2 e o job `PostgreSQL concurrency and restore`. Este último executa `scripts/test_postgres.py` contra PostgreSQL 16 e 17 descartáveis: disputa de estoque, conflito de agenda, isolamento do simulador e dump/restauração em outro banco com conferência de contagens. A execução local passou e o job remoto passou no workflow de qualidade do commit `3c456d7` (execução `42335443672`). O conjunto não faz chamada real a Mercado Pago, SMTP, WhatsApp Cloud, Google Maps ou ViaCEP, nem substitui testes em dispositivos físicos ou recuperação completa de produção.
 
 
 ## Configurações externas e limites que continuam

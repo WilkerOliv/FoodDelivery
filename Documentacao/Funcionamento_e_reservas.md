@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/src/main/java/br/com/fooddelivery/catalog", "Backend/src/main/java/br/com/fooddelivery/reservations", "Frontend/src"]
+---
+
 # Funcionamento da loja e reservas
 
 Revisão: 05/11/2026. Este documento descreve a implementação atual e seus testes. Valores e contas usados na homologação são fictícios.

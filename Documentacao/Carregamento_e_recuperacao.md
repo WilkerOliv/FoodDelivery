@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Frontend/index.html", "Frontend/src"]
+---
+
 # Carregamento, sessão e recuperação de consultas
 
 Implementação revisada entre 06 e 07/11/2026; verificação manual local em 07/11. Ambiente: `http://127.0.0.1:5180`, perfil isolado `homologacao`, contas e registros fictícios.

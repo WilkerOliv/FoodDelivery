@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["deploy", "Backend/src/main/java/br/com/fooddelivery/config", "scripts/homologacao.py"]
+---
+
 # Fidelidade da homologação e critérios para lançamento
 
 Verificação do código e dos testes em 06/11/2026. A homologação não é uma comprovação integral da operação com usuários, dinheiro e provedores reais.

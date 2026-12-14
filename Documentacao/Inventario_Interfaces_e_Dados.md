@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 5ffde8c6a0f5ff59464c9f2547c54cb087294e28
+fontes: ["scripts/generate_reference.py", "scripts", "Frontend/scripts", "Backend/scripts", ".github/workflows", "Backend/src/main/resources/db", "Frontend/src", "Backend/src/main/java/br/com/fooddelivery/", "deploy", "render.yaml"]
+---
+
 # Inventário de interfaces e operação
 
 [EXECUTADO] Lista derivada das declarações versionadas. O contrato OpenAPI detalhado é exportado no job de documentação.
@@ -385,8 +392,11 @@
 | `scripts/check_code_scanning.py` | [LIDO check_code_scanning.py:1](../scripts/check_code_scanning.py#L1) |
 | `scripts/cover_fixture.py` | [LIDO cover_fixture.py:1](../scripts/cover_fixture.py#L1) |
 | `scripts/dev.py` | [LIDO dev.py:1](../scripts/dev.py#L1) |
+| `scripts/docs/EstadosDocTest.java` | [LIDO EstadosDocTest.java:1](../scripts/docs/EstadosDocTest.java#L1) |
 | `scripts/docs/OpenApiDocTest.java` | [LIDO OpenApiDocTest.java:1](../scripts/docs/OpenApiDocTest.java#L1) |
 | `scripts/docs/claude.py` | [LIDO claude.py:1](../scripts/docs/claude.py#L1) |
+| `scripts/docs/diagramas.py` | [LIDO diagramas.py:1](../scripts/docs/diagramas.py#L1) |
+| `scripts/docs/formato.py` | [LIDO formato.py:1](../scripts/docs/formato.py#L1) |
 | `scripts/docs/grafos.py` | [LIDO grafos.py:1](../scripts/docs/grafos.py#L1) |
 | `scripts/docs/modelo.py` | [LIDO modelo.py:1](../scripts/docs/modelo.py#L1) |
 | `scripts/docs/openapi.sh` | [LIDO openapi.sh:1](../scripts/docs/openapi.sh#L1) |
@@ -410,6 +420,8 @@
 | `scripts/test_store_covers.py` | [LIDO test_store_covers.py:1](../scripts/test_store_covers.py#L1) |
 | `scripts/test_store_hours.py` | [LIDO test_store_hours.py:1](../scripts/test_store_hours.py#L1) |
 | `scripts/test_store_location_modes.py` | [LIDO test_store_location_modes.py:1](../scripts/test_store_location_modes.py#L1) |
+| `scripts/test_verificar_docs.py` | [LIDO test_verificar_docs.py:1](../scripts/test_verificar_docs.py#L1) |
+| `scripts/verificar_docs.py` | [LIDO verificar_docs.py:1](../scripts/verificar_docs.py#L1) |
 
 ## Workflows
 

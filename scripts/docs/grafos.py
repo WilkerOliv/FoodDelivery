@@ -25,4 +25,5 @@ def graph():
 
 if __name__=='__main__':
     import sys
-    Path(sys.argv[1]).write_text(graph())
+    from formato import gravar
+    gravar(Path(sys.argv[1]), graph())

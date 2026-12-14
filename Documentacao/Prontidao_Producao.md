@@ -1,3 +1,10 @@
+---
+status: rascunho
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: [".github/workflows", "deploy", "Backend/src/main/java/br/com/fooddelivery/payments"]
+---
+
 # Prontidão para produção
 
 **[NÃO VERIFICADO] NO-GO para clientes reais.** A decisão exige evidência do ambiente definitivo e assinatura do dono. Os testes de homologação não autorizam movimentação financeira real.
@@ -14,12 +21,12 @@
 | G08 | Infraestrutura | Produção paga, isolada, domínio, SMTP, MFA | P0 | [NÃO VERIFICADO] | Serviço, banco e bucket distintos do piloto. Registrar evidência mascarada de isolamento e disponibilidade. | Dono |
 | G09 | Operação | Recuperação, carga e alertas recebidos | P0 | [NÃO VERIFICADO] | Restaurar cópia independente em destino vazio. Medir RPO/RTO, carga e entrega do alerta. | Operação |
 | G10 | Experiência | Acessibilidade, dispositivos e rede instável | P0 | [NÃO VERIFICADO] | UAT autenticado dos quatro perfis, tarefas por teclado e leitor de tela, layout e retomada em rede lenta. | Produto |
-| G11 | Documentação | Código, banco e referências reproduzíveis | P1 | [NÃO VERIFICADO] | [Auditoria](Auditoria_Documental.md). Reconciliar #12 antes de integrar. | Engenharia |
+| G11 | Documentação | Código, banco e referências reproduzíveis | P1 | [NÃO VERIFICADO] | [Auditoria](Auditoria_Documental.md). O conteúdo único da proposta #12 foi reconciliado. O [gabarito](Perguntas_de_leitura.md) está disponível. A leitura independente ainda está pendente. | Engenharia |
 | G12 | Jurídico e fiscal | Minutas revisadas e aprovadas | P0 | [NÃO VERIFICADO] | Parecer do advogado e validação fiscal do contador, com versão e data. | Dono |
 | G13 | Financeiro | Sandbox, conciliação, chargeback e repasse | P0 | [NÃO VERIFICADO] | Confrontar identificadores, moeda, valor, tarifas e saldo com provedor de teste. | Financeiro |
 | G14 | Lançamento | Pentest independente, reteste e aceite residual | P0 | [NÃO VERIFICADO] | Laudo e reteste independentes, assinatura e data da decisão. | Dono |
 | G15 | Expansão | PWA e Pix automático | P1 | [NÃO VERIFICADO] | Decidir após o piloto; verificar contrato e beneficiário antes de qualquer automação financeira. | Produto |
-| BD01 | Banco | Domínios e total do pedido | P0 | [EXECUTADO] em base descartável | V33 e ensaio de concorrência e restauração em PostgreSQL 16 e 17. Homologação consultada em leitura, na V31. [Contagem e limites](arquivo/Fase4_banco.md) | Engenharia |
+| BD01 | Banco | Domínios e total do pedido | P0 | [EXECUTADO] em base descartável | V33 e ensaio de concorrência e restauração em PostgreSQL 16 e 17. No recorte histórico do relatório, a leitura da homologação identificou V31. A revisão documental não consultou o piloto. [Contagem e limites](arquivo/Fase4_banco.md) | Engenharia |
 
 [EXECUTADO] `git cherry codex/verificacao-conjunta codex/p1-webhook` → `- f74a16b`; com `codex/p1-limites` → `- 750d924`. O sinal negativo identifica alteração com patch equivalente na integração de teste.
 

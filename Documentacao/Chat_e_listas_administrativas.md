@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/src/main/java/br/com/fooddelivery/communication", "Backend/src/main/java/br/com/fooddelivery/admin", "Frontend/src"]
+---
+
 # Chat e listas administrativas
 
 Implementação e validação local concluídas em 13/11/2026. Esta entrega não provisiona banco de produção nem homologa fornecedores externos.

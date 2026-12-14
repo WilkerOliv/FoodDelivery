@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["package.json", "Backend/pom.xml", "Frontend/src", ".github/workflows/quality.yml"]
+---
+
 # FoodDelivery
 
 [LIDO OrderService.java:19] Clientes encontram lojas da cidade, compram para retirada ou entrega e reservam horários. Vendedores gerenciam catálogo e agenda. Entregadores aceitam corridas e pedem repasses. Administradores aprovam lojas e operam as configurações. [Veja os fluxos por perfil](Documentacao/Jornadas.md).

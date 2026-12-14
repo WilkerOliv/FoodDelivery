@@ -1,6 +1,13 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["deploy", "render.yaml", "Backend/src/main/resources"]
+---
+
 # Banco e capas persistentes com plano gratuito
 
-Atualizado em 16/11/2026. **Conta Supabase criada, conexão SQL com TLS confirmada, schema privado e Storage configurados. Publicação persistente em validação.** As credenciais ficam no ambiente privado do Render e em arquivo local protegido fora do repositório; não são versionadas.
+[LIDO persistente.py:27] O inicializador valida a conexão PostgreSQL e o armazenamento privado do piloto. A [medição de novembro](arquivo/Ativacao_persistencia_2026-11-16.md) registra a configuração observada naquela data. Consulte o [estado de prontidão](Prontidao_Producao.md) para as verificações externas em aberto.
 
 ## Escolha e limites
 
@@ -86,7 +93,7 @@ Ainda é necessário validar, com a conta criada: conexão com TLS, migrações 
 ## 5. Recuperação
 
 - Faça cópia externa cifrada do schema `fooddelivery`, dos objetos do bucket e das chaves de configuração necessárias. Um dump SQL não contém os bytes das imagens.
-- Em banco Supabase compartilhado com schemas gerenciados, use `pg_dump --schema=fooddelivery --format=custom --no-owner` com conta limitada. Os scripts genéricos atuais de backup são validados para banco dedicado; não os execute sobre todos os schemas gerenciados como administrador.
+- Em banco Supabase compartilhado com schemas gerenciados, use `pg_dump --schema=fooddelivery --format=custom --no-owner` com conta limitada. [LIDO backup-db.sh:13] O script aceita `BACKUP_SCHEMA=fooddelivery` e o passa ao pg_dump. Use a conta limitada e confira o manifesto na restauração. [Script](../Backend/scripts/backup-db.sh#L13).
 - Guarde checksum e registre data, versão do aplicativo e quantidade de objetos. Teste restauração em destino descartável e meça o tempo real de recuperação.
 - Não prometa recuperação automática apenas por usar um banco remoto. Retenção, cópia fora da conta e ensaio conjunto continuam pendentes de ativação.
 
