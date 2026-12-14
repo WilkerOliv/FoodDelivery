@@ -1,7 +1,7 @@
 ---
 status: rascunho
 verificado_em: '2026-12-14'
-commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
+commit: b61ac77ff4bca28f418053954d824e8b6863e70a
 fontes: [".github/workflows", "deploy", "Backend/src/main/java/br/com/fooddelivery/payments"]
 ---
 
@@ -21,7 +21,7 @@ fontes: [".github/workflows", "deploy", "Backend/src/main/java/br/com/fooddelive
 | G08 | Infraestrutura | Produção paga, isolada, domínio, SMTP, MFA | P0 | [NÃO VERIFICADO] | Serviço, banco e bucket distintos do piloto. Registrar evidência mascarada de isolamento e disponibilidade. | Dono |
 | G09 | Operação | Recuperação, carga e alertas recebidos | P0 | [NÃO VERIFICADO] | Restaurar cópia independente em destino vazio. Medir RPO/RTO, carga e entrega do alerta. | Operação |
 | G10 | Experiência | Acessibilidade, dispositivos e rede instável | P0 | [NÃO VERIFICADO] | UAT autenticado dos quatro perfis, tarefas por teclado e leitor de tela, layout e retomada em rede lenta. | Produto |
-| G11 | Documentação | Código, banco e referências reproduzíveis | P1 | [NÃO VERIFICADO] | [Auditoria](Auditoria_Documental.md). O conteúdo único da proposta #12 foi reconciliado. O [gabarito](Perguntas_de_leitura.md) está disponível. A leitura independente ainda está pendente. | Engenharia |
+| G11 | Documentação | Código, banco e referências reproduzíveis | P1 | [NÃO VERIFICADO] | [Auditoria](Auditoria_Documental.md). [EXECUTADO] A revisão por registro complementa a matriz inicial e mantém as evidências históricas. O [gabarito](Perguntas_de_leitura.md) está disponível. A leitura independente ainda está pendente. | Engenharia |
 | G12 | Jurídico e fiscal | Minutas revisadas e aprovadas | P0 | [NÃO VERIFICADO] | Parecer do advogado e validação fiscal do contador, com versão e data. | Dono |
 | G13 | Financeiro | Sandbox, conciliação, chargeback e repasse | P0 | [NÃO VERIFICADO] | Confrontar identificadores, moeda, valor, tarifas e saldo com provedor de teste. | Financeiro |
 | G14 | Lançamento | Pentest independente, reteste e aceite residual | P0 | [NÃO VERIFICADO] | Laudo e reteste independentes, assinatura e data da decisão. | Dono |

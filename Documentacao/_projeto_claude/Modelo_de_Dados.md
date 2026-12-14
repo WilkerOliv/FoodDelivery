@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: 736c68e01e516f6ae459adca16ba87648e74256c
+commit: b61ac77ff4bca28f418053954d824e8b6863e70a
 fontes: ["scripts/docs/claude.py", "Documentacao/Modelo_de_Dados.md", "Documentacao/Catalogo_PostgreSQL.md"]
 ---
 
@@ -19,12 +19,12 @@ fontes: ["scripts/docs/claude.py", "Documentacao/Modelo_de_Dados.md", "Documenta
 - O CNPJ da loja é opcional. Quando informado, deve ser válido e único; o vendedor não o troca depois de vinculado. O administrador pode corrigir ou remover o documento em **Lojas > Editar dados da loja**, com evento de auditoria. Lojas adicionais passam pela aprovação individual.
 - Valores monetários são inteiros em centavos (BRL), sem aritmética de ponto flutuante.
 - Cada loja configura sua própria **taxa fixa de entrega**, cobrada somente em pedidos de delivery. Ela é copiada para o pedido no checkout; uma edição futura do perfil da loja não altera pedidos existentes. O valor permitido atualmente vai de R$ 0,00 a R$ 1.000,00.
-- Cada loja também configura a comissão do marketplace em pontos-base (0% a 50%). A comissão e a taxa de entrega são conceitos separados.
+- [LIDO AdminController.java:297] A [administração](../../Backend/src/main/java/br/com/fooddelivery/admin/AdminController.java#L297) configura a comissão por loja. A loja armazena a taxa em [pontos-base](../../Backend/src/main/java/br/com/fooddelivery/catalog/Store.java#L82), entre 0% e 50%. A comissão e a taxa de entrega são conceitos separados.
 - Pedidos guardam snapshots de subtotal, taxa, total e linhas; reservas guardam snapshot do valor do serviço.
 - Reservas de serviços só podem ser pagas diretamente à loja após o atendimento quando cidade e UF persistidas do cliente correspondem às da loja. Fora da cidade, o backend exige pagamento antecipado, ainda que a configuração do serviço aceite pagamento posterior.
 - Pagamento pertence exclusivamente a um pedido ou a uma reserva; uma constraint impede ambos (ou nenhum) e há no máximo um pagamento por alvo.
 - O funcionamento semanal e as exceções da loja ficam em `operating_hours_enabled`, `weekly_hours_json` e `hours_exceptions_json` (migração V19); o fuso é o IANA configurado na própria loja. A regra semanal começa desativada para manter lojas legadas compatíveis. Observações de exceções são privadas e removidas da resposta pública.
-- Uma reserva ocupa o intervalo completo definido pela duração congelada do serviço. A API serializa a verificação por loja e bloqueia sobreposição no recurso escolhido (profissional ou loja inteira quando não há escolha). A chave `slot_key` não nula e a constraint única também protegem horários idênticos; slots cancelados/expirados são liberados transacionalmente.
+- Uma reserva ocupa o intervalo completo definido pela duração congelada do serviço. [LIDO ReservationController.java:85] A API verifica vagas sob bloqueio da loja. Sem escolha explícita, tenta o primeiro profissional ativo que esteja livre e em expediente. Só usa o recurso da loja na [ausência de profissionais ativos](../../Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java#L85-L97). A chave `slot_key` não nula e a constraint única também protegem horários idênticos; slots cancelados/expirados são liberados transacionalmente.
 - Notificações são associadas a `account_id`; endpoints autenticados consultam apenas a conta da sessão.
 - Solicitações de vendedores e entregadores ficam pendentes até a aprovação administrativa; a conta continua ativa como cliente e `operator_application_status` registra o resultado.
 - Solicitações novas de perfil e cidade são serializadas por bloqueio da conta durante a verificação e gravação, reduzindo duplicatas concorrentes da mesma pessoa. Dados de uma loja não podem ser editados enquanto a solicitação estiver pendente.

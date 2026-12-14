@@ -1,17 +1,17 @@
 ---
 status: atual
-verificado_em: '2026-12-13'
-commit: 78a06473198433cc50446c770d11b0cd505ee6f4
-fontes: ["Backend/scripts", ".github/workflows/backup-externo.yml", "deploy/postgres"]
+verificado_em: '2026-12-14'
+commit: b61ac77ff4bca28f418053954d824e8b6863e70a
+fontes: ["Backend/scripts", ".github/workflows/backup-externo.yml", "deploy/postgres", "deploy/persistente.py", "Backend/src/main/resources/db/migration-common/V29__private_configuration_and_admin_mfa.sql"]
 ---
 
 # Banco de produção e recuperação
 
-Revisão de 11/11/2026. Estes procedimentos são para PostgreSQL; a demonstração H2 do Render continua descartável.
+[LIDO persistente.py:57] Estes procedimentos são para PostgreSQL. O [piloto persistente](../deploy/persistente.py#L57-L59) é separado da demonstração descartável em H2.
 
 ## Contas separadas
 
-`deploy/compose.production.yaml` usa `fooddelivery_admin` somente para inicialização/administração do PostgreSQL. A API recebe `fooddelivery_app`, proprietária do banco da aplicação para executar Flyway, sem SUPERUSER, CREATEDB, CREATEROLE, REPLICATION ou BYPASSRLS. Essa separação reduz o alcance de uma falha na aplicação, mas não impede que a proprietária altere seu próprio esquema. Separar também a conta de migração da conta de execução é uma evolução adicional.
+`deploy/compose.production.yaml` usa `fooddelivery_admin` somente para inicialização/administração do PostgreSQL. A API recebe `fooddelivery_app`, proprietária do banco da aplicação para executar Flyway, sem SUPERUSER, CREATEDB, CREATEROLE, REPLICATION ou BYPASSRLS. Essa separação reduz o alcance de uma falha na aplicação, mas não impede que a proprietária altere seu próprio esquema. [LIDO persistente.py:32] No piloto com Supabase, o inicializador já aceita `fooddelivery_runtime` com a credencial distinta do Flyway. [Condições](../deploy/persistente.py#L30-L38). A configuração do ambiente publicado exige conferência própria.
 
 O arquivo `deploy/postgres/10-app-role.sql` é aplicado **somente na primeira inicialização de um volume vazio**. Configure `PGADMIN_DB_PASSWORD` e `DATABASE_PASSWORD` com valores distintos em ambiente privado. Não publique esses valores nem passe o arquivo privado inteiro ao contêiner web. O Compose sobrescreve `PGADMIN_DB_PASSWORD` com vazio na API. Ainda assim, mantenha no arquivo apontado por `PRIVATE_ENV_FILE` somente os segredos de que a API precisa; esse arquivo é carregado pelo serviço.
 
@@ -50,7 +50,7 @@ Depois: conferir migrações, contagens, amostras de pedidos/reservas, saldo/rep
 
 ## Recuperação completa: dependências operacionais
 
-O dump não inclui arquivos de capa, configurações privadas, chaves de criptografia ou conta externa do provedor. Para um ponto de recuperação coerente:
+[LIDO backup-db.sh:21] O dump inclui as tabelas do escopo selecionado, inclusive os registros cifrados de [configurações privadas](../Backend/src/main/resources/db/migration-common/V29__private_configuration_and_admin_mfa.sql#L1) quando presentes nesse escopo. Os arquivos de capa, os valores do ambiente e as chaves que permitem decifrar os registros ficam fora desse dump. Para recuperar o conjunto, siga os passos abaixo.
 
 1. Suspenda escritas e filas; registre horário UTC e versão publicada.
 2. Gere o dump e copie o diretório de capas preservando nomes/permissões.
@@ -64,7 +64,7 @@ Destino externo, retenção, cifragem, agendamento e ensaio conjunto de banco/ar
 
 `Backend/scripts/backup-offsite.sh` gera um pacote único com o dump do schema privado (`fooddelivery`), as capas do bucket privado e um manifesto, cifrado com [age](https://age-encryption.org). A cópia usa só a chave **pública** (`BACKUP_AGE_RECIPIENT`); a identidade privada fica fora do GitHub e do Render. `Backend/scripts/restore-offsite.sh` verifica o SHA-256, decifra, recusa caminhos inseguros, restaura o banco com `restore-db.sh` (que exige a confirmação do banco de destino) e copia as capas para uma pasta. O tempo impresso mede a execução do script. Para o RTO da operação, inclua a recuperação das chaves, a reposição das capas e o tempo até o aceite funcional.
 
-O fluxo `.github/workflows/backup-externo.yml` roda todos os dias às 06:17 UTC e sob demanda, e guarda o pacote cifrado como artefato por 30 dias. Esse é o **RPO máximo teórico de 24 horas**; ele só vale depois do primeiro ensaio. Configure estes segredos do repositório:
+[LIDO backup-externo.yml:9] O [fluxo da cópia](../.github/workflows/backup-externo.yml#L9) prevê execução diária às 6h17 UTC e execução manual. A [retenção configurada](../.github/workflows/backup-externo.yml#L70) é de 30 dias. Uma execução atrasada ou malsucedida pode deixar a última cópia recuperável com mais de 24 horas. No ensaio, compare o instante de referência do incidente com o último registro recuperado e confronte o resultado com o limite de perda aceito. Configure no repositório os segredos indicados a seguir.
 
 | Segredo | Conteúdo |
 |---|---|

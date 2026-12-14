@@ -1,8 +1,8 @@
 ---
 status: atual
-verificado_em: '2026-12-13'
-commit: 78a06473198433cc50446c770d11b0cd505ee6f4
-fontes: ["deploy", "Backend/src/main/java/br/com/fooddelivery/config", "scripts/homologacao.py"]
+verificado_em: '2026-12-14'
+commit: b61ac77ff4bca28f418053954d824e8b6863e70a
+fontes: ["deploy", "Backend/src/main/java/br/com/fooddelivery/config", "scripts/homologacao.py", "Backend/src/main/java/br/com/fooddelivery/payments"]
 ---
 
 # Fidelidade da homologação e critérios para lançamento
@@ -60,7 +60,7 @@ Essas proteções devem continuar testadas a cada mudança. Presença de código
 
 ## Comprador no Checkout Pro
 
-- [LIDO NO CÓDIGO] Em homologação com `MP_SANDBOX=true`, o FoodDelivery envia os itens e a referência do pagamento. O comprador se identifica no checkout do provedor. O servidor exige que a resposta inclua `sandbox_init_point` para abrir o pagamento. Ver `Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoCheckoutService.java:62` e linha 81.
+- [LIDO MercadoPagoCheckoutService.java:62] No checkout externo com `MP_SANDBOX=true`, o servidor envia itens e referência, omite o campo `payer` e exige `sandbox_init_point` na [resposta do provedor](../Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoCheckoutService.java#L81). O [simulador local](../Backend/src/main/java/br/com/fooddelivery/config/DemoController.java#L28) é outro fluxo. A aprovação por botão local não testa a conta do comprador no provedor.
 - [EXECUTADO] `mvn -q -f Backend/pom.xml -Dtest=MercadoPagoCheckoutPreferenceTest,MercadoPagoWebhookTest,PaymentReconciliationTest test` passou com 11 testes, zero falhas, erros ou ignorados. Três casos inspecionam a requisição de preferência e a escolha da URL com o provedor simulado.
 - [NÃO VERIFICADO] Para validar a aprovação externa, abra o checkout em uma janela anônima com o comprador de teste brasileiro e use o cartão de teste com titular `APRO`. Confira a operação no Mercado Pago e o pagamento `PAID` do mesmo pedido no FoodDelivery antes de repetir uma tentativa. [Roteiro do provedor](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-preferences/integration-test/test-purchases)
 

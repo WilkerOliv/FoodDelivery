@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
+commit: b61ac77ff4bca28f418053954d824e8b6863e70a
 fontes: [".github/workflows", "deploy", "render.yaml", "scripts/check_code_scanning.py", "scripts/test_preview_container.py"]
 ---
 

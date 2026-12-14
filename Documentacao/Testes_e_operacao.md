@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
+commit: b61ac77ff4bca28f418053954d824e8b6863e70a
 fontes: [".github/workflows/quality.yml", "Backend/scripts", "scripts", ".github/workflows/health.yml"]
 ---
 
@@ -28,7 +28,7 @@ fontes: [".github/workflows/quality.yml", "Backend/scripts", "scripts", ".github
 
 [LIDO backup-offsite.sh:56] Para o ensaio, gere a cópia cifrada, restaure em banco vazio e bucket de teste, confira contagens e leitura de imagens. Registre a idade do último dado recuperado (RPO) e o tempo até retomar o serviço (RTO). Guarde a identidade age, JWT_SECRET, PRIVATE_CONFIG_ENCRYPTION_KEY e a chave dos tokens do marketplace fora do pacote. [Procedimento](Recuperacao_e_banco_de_producao.md) · [Restauração](../Backend/scripts/restore-offsite.sh).
 
-[LIDO health.yml:15] O agendamento depende de MONITOR_PILOT. O ensaio manual de falha confirma que o alerta chega ao responsável. O teste de prontidão verifica a resposta do serviço; a compra, a agenda e o repasse exigem testes de jornada. [Monitoramento](../.github/workflows/health.yml#L15).
+[LIDO health.yml:17] O agendamento depende de MONITOR_PILOT. A opção manual `testar_alerta` provoca uma falha. [NÃO VERIFICADO] Confirme o recebimento com o responsável antes de considerar o alerta operacional. O teste de prontidão verifica a resposta do serviço; a compra, a agenda e o repasse exigem testes de jornada. [Monitoramento](../.github/workflows/health.yml#L17).
 
 ## Exemplo executado pela verificação dos guias
 
@@ -40,11 +40,11 @@ npm --prefix Frontend run check
 
 [LIDO quality.yml:91] Na raiz, instale as versões de Python e Node indicadas no [workflow](../.github/workflows/quality.yml#L91). Com Java 21, Docker e Maven disponíveis, execute os comandos sob os passos **Extrair schema, API e grafos** e **Verificar documentação**. A exportação inicializa perfis descartáveis e verifica as transições do domínio. O passo seguinte introduz deliberadamente um link inválido e exige que a mensagem de erro identifique o destino.
 
-[LIDO quality.yml:136] No GitHub, abra **Actions → Project quality → Documentação e contratos executáveis**. O artefato `documentacao-contratos` contém as duas descrições OpenAPI, os grafos, o catálogo PostgreSQL, a auditoria TSV e as referências detalhadas de Java e JavaScript. Para usar os links relativos, copie apenas `Detalhes_Backend.md` e `Detalhes_Frontend.md` para Documentacao em uma cópia da mesma revisão. Preserve os índices curtos.
+[LIDO quality.yml:136] No GitHub, abra **Actions → Project quality → Documentação e contratos executáveis**. O artefato `documentacao-contratos` contém as duas descrições OpenAPI, os grafos, o catálogo PostgreSQL, a matriz original `auditoria.tsv`, os pareceres em `revisao_semantica.tsv` e as referências detalhadas de Java e JavaScript. Para usar os links relativos, copie apenas `Detalhes_Backend.md` e `Detalhes_Frontend.md` para Documentacao em uma cópia da mesma revisão. Preserve os índices curtos.
 
-[LIDO test_verificar_docs.py:16] O teste do catálogo troca a condição de um índice e o valor padrão de uma coluna separadamente. Os dois casos precisam alterar o documento gerado. Um nome de coluna sem explicação interrompe a geração. Ao incluir uma coluna, revise o dicionário de [campos](../scripts/docs/modelo.py#L47) e gere o catálogo antes de atualizar a cópia para leitura externa.
+[LIDO test_verificar_docs.py:17] O teste do catálogo troca a condição de um índice e o valor padrão de uma coluna separadamente. Os dois casos precisam alterar o documento gerado. Um nome de coluna sem explicação interrompe a geração. Ao incluir uma coluna, revise o dicionário de [campos](../scripts/docs/modelo.py#L47) e gere o catálogo antes de atualizar a cópia para leitura externa.
 
-[LIDO test_verificar_docs.py:33] O ensaio da auditoria exige que um trecho presente apenas em outra função seja recusado. A revisão da [matriz histórica](Auditoria_Documental.md#matriz-por-seção-e-linha) usa o histórico Git completo para confrontar o resumo com os registros de origem e verifica os arquivos preservados.
+[LIDO test_verificar_docs.py:34] O ensaio da auditoria exige que um trecho presente apenas em outra função seja recusado. A revisão da [matriz histórica](Auditoria_Documental.md#matriz-por-seção-e-linha) usa o histórico Git completo para confrontar o resumo com os registros de origem e verifica os arquivos preservados.
 
 ## Preparar a leitura independente
 

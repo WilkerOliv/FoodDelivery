@@ -1,7 +1,7 @@
 ---
 status: atual
-verificado_em: '2026-12-13'
-commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+verificado_em: '2026-12-14'
+commit: b61ac77ff4bca28f418053954d824e8b6863e70a
 fontes: ["Backend/src/main/java/br/com/fooddelivery/catalog", "Backend/src/main/java/br/com/fooddelivery/reservations", "Frontend/src"]
 ---
 
@@ -106,4 +106,8 @@ Faça backup antes de atualizar produção. Voltar apenas o executável para uma
 - Revisão manual no navegador: adicionar/remover turno; desistir da prévia; manter e cancelar uma reserva fictícia; rejeitar agendamento na pausa; confirmar agendamento futuro com a loja fechada no dia atual; revisão em desktop e celular de 360 px; aviso do cliente redirecionando para a reserva correta; acesso e salvamento do expediente pelo administrador.
 - Evidências em `Evidencias_horarios_2026-11-05/`. Capturas de diálogos com desfoque falharam no navegador desta sessão; seus textos e ações foram verificados pela árvore acessível. A limitação de captura não foi tratada como aprovação visual do diálogo.
 
-Ainda não há escala semanal individual de profissional, capacidade maior que um por recurso ou grade que liste todos os slots livres. São recursos distintos do expediente da loja. Os testes locais H2 e pagamentos simulados não comprovam concorrência sob carga em PostgreSQL nem estornos financeiros reais. Essas verificações continuam necessárias antes de produção.
+[LIDO BookingAvailabilityController.java:30] A agenda permite definir [horários e exceções por profissional](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L30). A [grade de horários livres](../Backend/src/main/java/br/com/fooddelivery/catalog/BookingAvailabilityController.java#L38) combina antecedência, duração, expediente e ocupação.
+
+[LIDO ReservationController.java:86] A seleção de um horário não bloqueia a vaga. Ao confirmar, a API verifica o intervalo novamente. Sem escolha de profissional, procura o primeiro ativo disponível. Quando não há profissionais ativos, usa o recurso da loja. [Seleção e gravação](../Backend/src/main/java/br/com/fooddelivery/reservations/ReservationController.java#L86-L97).
+
+[NÃO VERIFICADO] O ensaio local não comprova concorrência sob carga no ambiente publicado nem estorno real.

@@ -136,6 +136,7 @@ jobs:
         run: |
           python scripts/docs/referencia_detalhada.py "$RUNNER_TEMP/contratos/Documentacao"
           python scripts/auditar_docs.py > "$RUNNER_TEMP/contratos/auditoria.tsv"
+          python scripts/revisar_docs.py "$RUNNER_TEMP/contratos/auditoria.tsv" "$RUNNER_TEMP/contratos/revisao_semantica.tsv"
           python scripts/docs/leitura.py "$RUNNER_TEMP/contratos/Leitura_independente.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

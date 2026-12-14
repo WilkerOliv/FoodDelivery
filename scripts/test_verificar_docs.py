@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 import verificar_docs as v
 import auditar_docs as audit
+import revisar_docs as revisao
 from docs import modelo
 from docs.auditoria_estrutural import Extracao
 
@@ -48,6 +49,38 @@ class Verificacao(unittest.TestCase):
         self.assertTrue(table in doc, 'Regenere a matriz da base com scripts/auditar_docs.py --resumo')
         for name in audit.REPORTS:
             self.assertTrue((v.DOC/'arquivo'/(name+'.md')).is_file(), name)
+
+        output.seek(0)
+        ledger = io.StringIO()
+        totals = revisao.revisar(output, ledger)
+        self.assertIn(revisao.quadro(totals), doc)
+        ledger.seek(0)
+        registros = list(csv.DictReader(ledger, delimiter='\t'))
+        self.assertEqual(6355, len(registros))
+        self.assertEqual(6354, len({r['referência'] for r in registros}))
+        mesmo_id = [r for r in registros if r['referência'].endswith('Modelo_de_Dados.md:47')]
+        self.assertEqual(2, len({r['verificação original'] for r in mesmo_id}))
+        self.assertTrue(all('Catalogo_PostgreSQL.md:371' in r['fontes'] for r in mesmo_id))
+        self.assertEqual(1, sum(r['verificação original'].startswith('histórico mantido') for r in mesmo_id))
+        for registro in registros:
+            self.assertTrue(registro['fundamento'] and registro['fontes'])
+        self.assertTrue(any('interface de mídia' in r['fundamento'] and
+                            r['parecer']=='DIVERGE' for r in registros))
+        output.seek(0)
+        matriz = revisao.universo(csv.DictReader(output,delimiter='\t'))
+        with self.assertRaisesRegex(ValueError, 'Conjunto de pendências'):
+            revisao.universo(matriz[1:])
+        with self.assertRaisesRegex(ValueError, 'repetido'):
+            revisao.universo(matriz + matriz[:1])
+
+    def test_pareceres_ambiguos_ou_sem_fonte(self):
+        exemplo = next(revisao.ler('pareceres.tsv'))
+        with self.assertRaisesRegex(ValueError, 'duplicado'):
+            revisao.indexar([exemplo, exemplo])
+        with self.assertRaisesRegex(ValueError, 'inválida'):
+            revisao.indexar([dict(exemplo, fontes='README.md:999999')])
+        with self.assertRaisesRegex(ValueError, 'sem evidência'):
+            revisao.indexar([dict(exemplo, fundamento=' ')])
 
     def test_fonte_alterada_depois_da_revisao(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(v,'ROOT',Path(temp)):

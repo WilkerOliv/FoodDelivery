@@ -1,7 +1,7 @@
 ---
 status: atual
-verificado_em: '2026-12-13'
-commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+verificado_em: '2026-12-14'
+commit: b61ac77ff4bca28f418053954d824e8b6863e70a
 fontes: ["Backend/src/main/java/br/com/fooddelivery/admin", "Backend/src/main/java/br/com/fooddelivery/settings", "Frontend/src"]
 ---
 
@@ -39,7 +39,7 @@ As cidades têm identificador UUID próprio e restrição única por cidade/UF n
 
 ## Credenciais das integrações
 
-A lista permitida em `IntegrationSettings.KEYS` pode ser atualizada pela administração. A API exige papel ADMIN e confirmação da senha, valida os valores e registra a ação sem segredos. As substituições são cifradas com AES-GCM em `private_settings`; a chave `PRIVATE_CONFIG_ENCRYPTION_KEY` (32 bytes em Base64) permanece no ambiente privado do servidor. O painel envia somente os valores novos e recebe indicadores de presença, nunca os segredos existentes. Remover uma substituição faz voltar ao valor do ambiente, quando houver.
+[LIDO IntegrationSettings.java:11] A administração pode substituir ou remover **valores** das chaves previstas no [conjunto fixo](../Backend/src/main/java/br/com/fooddelivery/settings/IntegrationSettings.java#L11). Incluir uma nova chave exige alterar o código. A API exige papel ADMIN e confirmação da senha, valida os valores e registra a ação sem segredos. As substituições são cifradas com AES-GCM em `private_settings`; a chave `PRIVATE_CONFIG_ENCRYPTION_KEY` (32 bytes em Base64) permanece no ambiente privado do servidor. O painel envia somente os valores novos e recebe indicadores de presença, nunca os segredos existentes. Remover uma substituição faz voltar ao valor do ambiente, quando houver.
 
 JWT, chaves de criptografia, URLs de implantação e armazenamento não pertencem a esse formulário: devem ser configurados no servidor. Mudanças de variáveis de ambiente exigem reinício. Não perder nem trocar a chave privada sem um procedimento de migração: ela também protege outros dados do sistema.
 
