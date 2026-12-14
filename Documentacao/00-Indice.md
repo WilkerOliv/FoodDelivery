@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: b61ac77ff4bca28f418053954d824e8b6863e70a
+commit: 59df058f15f60c753453fd2218fba1d5b4428619
 fontes: ["README.md", "Documentacao/Jornadas.md"]
 ---
 
