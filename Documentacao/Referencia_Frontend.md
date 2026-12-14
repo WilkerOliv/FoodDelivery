@@ -1,7 +1,7 @@
 ---
 status: atual
-verificado_em: '2026-12-13'
-commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+verificado_em: '2026-12-14'
+commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
 fontes: ["Frontend/src", "scripts/generate_reference.py"]
 ---
 
@@ -1287,4 +1287,3 @@ fontes: ["Frontend/src", "scripts/generate_reference.py"]
 - [callback 15.84](../Frontend/src/views/shellView.js#L15)
 - [callback 19.174](../Frontend/src/views/shellView.js#L19)
 - [callback 24.256](../Frontend/src/views/shellView.js#L24)
-

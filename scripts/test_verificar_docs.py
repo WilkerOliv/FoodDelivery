@@ -88,6 +88,23 @@ class Verificacao(unittest.TestCase):
             with self.assertRaises(ValueError):
                 v.iguais('rotas',expected,actual)
 
+    def test_leitura_sem_gabarito(self):
+        from docs import leitura
+        self.assertNotIn('Documentacao/Perguntas_de_leitura.md', leitura.GUIAS)
+        saida = leitura.preparar()
+        gabarito = (v.DOC/'Perguntas_de_leitura.md').read_text()
+        for linha in gabarito.splitlines():
+            if linha.startswith('## '):
+                self.assertIn(linha[3:], saida.splitlines())
+            elif linha.startswith('[LIDO '):
+                self.assertNotIn(linha.split('[Guia, linha')[0], saida)
+        self.assertNotIn('[Implementação, linha', saida)
+        fontes = {nome:(v.ROOT/nome).read_text().splitlines() for nome in leitura.GUIAS}
+        with self.assertRaisesRegex(ValueError,'citação consistente'):
+            leitura.perguntas(gabarito.replace('[Guia, linha ', '[Guia, linha 999',1), fontes)
+        with self.assertRaisesRegex(ValueError,'referência de implementação'):
+            leitura.perguntas(gabarito.replace('[Implementação, linha ', '[Implementação, linha 999',1), fontes)
+
 
 if __name__=='__main__':
     unittest.main()

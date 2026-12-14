@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: 07a0801181cdf12739382990bdaacbf27edfa21b
+commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
 fontes: ["scripts/auditar_docs.py", "scripts/generate_reference.py", "scripts/verificar_docs.py"]
 ---
 

@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: 07a0801181cdf12739382990bdaacbf27edfa21b
+commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
 fontes: ["scripts/generate_reference.py", "scripts", "Frontend/scripts", "Backend/scripts", ".github/workflows", "Backend/src/main/resources/db", "Frontend/src", "Backend/src/main/java/br/com/fooddelivery/", "deploy", "render.yaml"]
 ---
 
@@ -399,6 +399,7 @@ fontes: ["scripts/generate_reference.py", "scripts", "Frontend/scripts", "Backen
 | `scripts/docs/diagramas.py` | [LIDO diagramas.py:1](../scripts/docs/diagramas.py#L1) |
 | `scripts/docs/formato.py` | [LIDO formato.py:1](../scripts/docs/formato.py#L1) |
 | `scripts/docs/grafos.py` | [LIDO grafos.py:1](../scripts/docs/grafos.py#L1) |
+| `scripts/docs/leitura.py` | [LIDO leitura.py:1](../scripts/docs/leitura.py#L1) |
 | `scripts/docs/modelo.py` | [LIDO modelo.py:1](../scripts/docs/modelo.py#L1) |
 | `scripts/docs/openapi.sh` | [LIDO openapi.sh:1](../scripts/docs/openapi.sh#L1) |
 | `scripts/docs/referencia_detalhada.py` | [LIDO referencia_detalhada.py:1](../scripts/docs/referencia_detalhada.py#L1) |
@@ -648,4 +649,3 @@ fontes: ["scripts/generate_reference.py", "scripts", "Frontend/scripts", "Backen
 | `data-update-store` | [LIDO main.js:553](../Frontend/src/main.js#L553) |
 | `data-user-ticket` | [LIDO supportActions.js:12](../Frontend/src/features/supportActions.js#L12) |
 | `data-whole-day` | [LIDO storeHours.js:20](../Frontend/src/storeHours.js#L20) |
-

@@ -81,4 +81,3 @@ def generate(language,files,filename):
 
 generate('java',sorted((ROOT/'Backend/src/main/java').rglob('*.java')),'Detalhes_Backend.md')
 generate('javascript',sorted((ROOT/'Frontend/src').rglob('*.js')),'Detalhes_Frontend.md')
-
