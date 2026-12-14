@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-13'
-commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+commit: 5ffde8c6a0f5ff59464c9f2547c54cb087294e28
 fontes: ["scripts/generate_reference.py", "scripts", "Frontend/scripts", "Backend/scripts", ".github/workflows", "Backend/src/main/resources/db", "Frontend/src", "Backend/src/main/java/br/com/fooddelivery/", "deploy", "render.yaml"]
 ---
 

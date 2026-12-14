@@ -127,15 +127,65 @@ def rotas_citadas(token):
                 yield 'operação HTTP inexistente: '+verb+' '+match[2]
 
 
+def validar_exemplo(line, directory):
+    """Valida as entradas declaradas, sem executar exemplos operacionais."""
+    if not line.strip() or line.lstrip().startswith('#'):
+        return directory,None
+    try:
+        argv=shlex.split(line,comments=True)
+    except ValueError:
+        return directory,None  # Trecho de várias linhas, validado quando marcado smoke.
+    while argv and re.fullmatch('[A-Z_][A-Z0-9_]*=.*',argv[0]):
+        argv.pop(0)
+    if not argv:
+        return directory,None
+    if argv[:1]==['cd'] and len(argv)==2 and not argv[1].startswith(('$','~','/')):
+        target=(directory/argv[1]).resolve()
+        if target.is_relative_to(ROOT) and target.is_dir():
+            return target,None
+        return directory,'diretório do exemplo inexistente: '+argv[1]
+    cmd=argv[0]
+    if cmd in ('bash','sh','python','python3') and len(argv)>1 and argv[1].endswith(('.py','.sh')):
+        if not (directory/argv[1]).is_file():
+            return directory,'arquivo do comando inexistente: '+argv[1]
+    if cmd=='mvn':
+        if '-f' in argv:
+            idx=argv.index('-f')+1
+            pom=directory/argv[idx] if idx<len(argv) else directory
+        else:
+            pom=directory/'pom.xml'
+        if not pom.is_file():
+            return directory,'pom.xml do exemplo inexistente'
+    if cmd=='npm':
+        args=argv[1:]
+        package=directory/'package.json'
+        if len(args)>2 and args[0]=='--prefix':
+            package=directory/args[1]/'package.json'
+            args=args[2:]
+        script=(args[1] if len(args)>1 and args[0]=='run' else
+                (args[0] if args and args[0] in {'test','start'} else None))
+        if script and (not package.is_file() or script not in json.loads(package.read_text()).get('scripts',{})):
+            return directory,'script npm do exemplo inexistente: '+script
+    return directory,None
+
+
 def marcacoes(path, corpo):
     cercado = False
+    shell = False
+    directory = ROOT
     for n, line in enumerate(corpo.splitlines(),1):
         if LOCAL.search(line):
             yield n, 'caminho pessoal absoluto'
         if line.lstrip().startswith('```'):
             cercado = not cercado
+            shell = cercado and line.strip()[3:].split(' ')[0] in {'sh','shell','bash','console'}
+            directory = ROOT
             continue
         if cercado:
+            if shell and 'arquivo' not in path.parts:
+                directory,error=validar_exemplo(line,directory)
+                if error:
+                    yield n,error
             continue
         for m in LINK.finditer(line):
             error = destino(path, (m[1] or m[2]).strip())

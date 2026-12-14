@@ -127,3 +127,52 @@ Testes de área: [WhatsAppSignatureTest](../Backend/src/test/java/br/com/fooddel
 | Telas | As views recebem os dados e montam a interface específica de cada papel. | Renderizar a ação não autoriza o usuário no servidor. | [LIDO merchantViews.js:1](../Frontend/src/views/merchantViews.js#L1) |
 | Ações | Os controladores de eventos enviam mutações e atualizam o estado visível. | Cancelamento pago aguarda a decisão do servidor. | [LIDO orderActions.js:1](../Frontend/src/features/orderActions.js#L1) |
 | Acessibilidade | O módulo liga rótulos e organiza foco nos diálogos. | A revisão no aparelho continua necessária. | [LIDO accessibility.js:1](../Frontend/src/accessibility.js#L1) |
+## Onde alterar uma interação específica
+
+[LIDO main.js:1] A tabela acompanha os módulos que a página combina. O teste na última coluna importa diretamente aquele arquivo. Quando essa importação não existe, a checagem de sintaxe e a leitura das jornadas continuam disponíveis. A coluna evita atribuir a um módulo uma cobertura funcional que o teste não demonstra. [Composição](../Frontend/src/main.js#L1) · [Decisão de documentação](adr/0003-documentacao.md).
+
+| Módulo | Papel no fluxo | Teste com importação direta |
+|---|---|---|
+| [LIDO accessibility.js:1](../Frontend/src/accessibility.js#L1) | Associa campos e rótulos e organiza foco em diálogos. | Sem importação direta na suíte JS. |
+| [LIDO actionGuard.js:1](../Frontend/src/actionGuard.js#L1) | Agrupa cliques repetidos enquanto uma operação está em andamento. | [adminAndSupport.test](../Frontend/tests/adminAndSupport.test.js) |
+| [LIDO adminPagination.js:1](../Frontend/src/adminPagination.js#L1) | Solicita e apresenta páginas das listas administrativas. | [adminPagination.test](../Frontend/tests/adminPagination.test.js) |
+| [LIDO adminProfile.js:1](../Frontend/src/adminProfile.js#L1) | Monta a alteração de perfil administrativo e aplica a resposta na conta exibida. | [adminAndSupport.test](../Frontend/tests/adminAndSupport.test.js) |
+| [LIDO adminSections.js:1](../Frontend/src/adminSections.js#L1) | Relaciona cada área administrativa às rotas e vistas de atendimento. | [adminAndSupport.test](../Frontend/tests/adminAndSupport.test.js) |
+| [LIDO adminSecurity.js:1](../Frontend/src/adminSecurity.js#L1) | Monta os formulários de integrações privadas e segundo fator. | Sem importação direta na suíte JS. |
+| [LIDO adminStoreEditor.js:1](../Frontend/src/adminStoreEditor.js#L1) | Abre o diálogo administrativo de dados de uma loja. | Sem importação direta na suíte JS. |
+| [LIDO api.js:1](../Frontend/src/api.js#L1) | Envia a requisição HTTP com o contexto da sessão e trata respostas e formatos. | [apiSession.test](../Frontend/tests/apiSession.test.js) |
+| [LIDO bookingAvailability.js:1](../Frontend/src/bookingAvailability.js#L1) | Consulta a grade de horários e monta as opções por profissional e política da loja. | Sem importação direta na suíte JS. |
+| [LIDO catalogBindings.js:1](../Frontend/src/catalogBindings.js#L1) | Conecta os controles de catálogo às ações de alterar e remover. | [adminAndSupport.test](../Frontend/tests/adminAndSupport.test.js) |
+| [LIDO catalogPolicy.js:1](../Frontend/src/catalogPolicy.js#L1) | Compara cidade, categoria e tipo do item para montar o catálogo. | [adminAndSupport.test](../Frontend/tests/adminAndSupport.test.js) |
+| [LIDO chatSession.js:1](../Frontend/src/chatSession.js#L1) | Coordena o ciclo de atualização da conversa aberta. | [chatSession.test](../Frontend/tests/chatSession.test.js) |
+| [LIDO courierFinance.js:1](../Frontend/src/courierFinance.js#L1) | Monta os controles de saldo, verificação e solicitação de repasse. | Sem importação direta na suíte JS. |
+| [LIDO deliveryBindings.js:1](../Frontend/src/deliveryBindings.js#L1) | Associa os controles de oferta ao aceite pelo entregador. | [adminAndSupport.test](../Frontend/tests/adminAndSupport.test.js) |
+| [LIDO demoInbox.js:1](../Frontend/src/demoInbox.js#L1) | Exibe a caixa de mensagens da demonstração local. | Sem importação direta na suíte JS. |
+| [LIDO features/accountActions.js:1](../Frontend/src/features/accountActions.js#L1) | Liga formulários de conta a alterações de perfil e acesso. | Sem importação direta na suíte JS. |
+| [LIDO features/adminActions.js:1](../Frontend/src/features/adminActions.js#L1) | Despacha decisões e atualizações iniciadas no painel administrativo. | Sem importação direta na suíte JS. |
+| [LIDO features/orderActions.js:1](../Frontend/src/features/orderActions.js#L1) | Liga controles de pedidos e entregas às mudanças de estado. | Sem importação direta na suíte JS. |
+| [LIDO features/shoppingViews.js:1](../Frontend/src/features/shoppingViews.js#L1) | Monta sacola, compra e escolha de horário na jornada de consumo. | Sem importação direta na suíte JS. |
+| [LIDO features/supportActions.js:1](../Frontend/src/features/supportActions.js#L1) | Coordena a abertura e atualização do atendimento. | Sem importação direta na suíte JS. |
+| [LIDO inputMasks.js:1](../Frontend/src/inputMasks.js#L1) | Formata CPF, CNPJ e valores digitados. | [adminAndSupport.test](../Frontend/tests/adminAndSupport.test.js) |
+| [LIDO main.js:1](../Frontend/src/main.js#L1) | Coordena o estado da aplicação, a navegação e a montagem dos recursos. | Sem importação direta na suíte JS. |
+| [LIDO mobileNavigation.js:1](../Frontend/src/mobileNavigation.js#L1) | Seleciona os destinos visíveis na navegação compacta. | [adminAndSupport.test](../Frontend/tests/adminAndSupport.test.js) |
+| [LIDO pageData.js:1](../Frontend/src/pageData.js#L1) | Busca os dados da página selecionada e as listas por loja e papel. | [adminPagination.test](../Frontend/tests/adminPagination.test.js) · [pageLoading.test](../Frontend/tests/pageLoading.test.js) |
+| [LIDO pageLoading.js:1](../Frontend/src/pageLoading.js#L1) | Controla a apresentação de carregamento, recuperação e falha. | [pageLoading.test](../Frontend/tests/pageLoading.test.js) |
+| [LIDO postalCode.js:1](../Frontend/src/postalCode.js#L1) | Interpreta a resposta de uma consulta de CEP. | [adminAndSupport.test](../Frontend/tests/adminAndSupport.test.js) |
+| [LIDO reservationList.js:1](../Frontend/src/reservationList.js#L1) | Agrupa os compromissos exibidos ao cliente. | [adminAndSupport.test](../Frontend/tests/adminAndSupport.test.js) |
+| [LIDO sessionState.js:1](../Frontend/src/sessionState.js#L1) | Limpa dados ligados à conta ao trocar de sessão. | [sessionState.test](../Frontend/tests/sessionState.test.js) |
+| [LIDO storeCovers.js:1](../Frontend/src/storeCovers.js#L1) | Posiciona a imagem na proporção da capa e monta envio e moderação. | [storeCovers.test](../Frontend/tests/storeCovers.test.js) |
+| [LIDO storeHours.js:1](../Frontend/src/storeHours.js#L1) | Mostra o expediente ao comprador e monta o editor de rotina e exceções. | Sem importação direta na suíte JS. |
+| [LIDO storeLocation.js:1](../Frontend/src/storeLocation.js#L1) | Interpreta o par de coordenadas e monta o link de mapa. | [adminAndSupport.test](../Frontend/tests/adminAndSupport.test.js) |
+| [LIDO storeMaps.js:1](../Frontend/src/storeMaps.js#L1) | Carrega Leaflet, monta seleção de ponto e mapa de lojas e libera instâncias. | Sem importação direta na suíte JS. |
+| [LIDO storeOptions.js:1](../Frontend/src/storeOptions.js#L1) | Traduz as modalidades de atendimento em campos, dados enviados e cartões. | [storeOptions.test](../Frontend/tests/storeOptions.test.js) |
+| [LIDO storeTime.js:1](../Frontend/src/storeTime.js#L1) | Converte data e hora locais e calcula a apresentação de intervalos e exceções. | [adminAndSupport.test](../Frontend/tests/adminAndSupport.test.js) · [storeHours.test](../Frontend/tests/storeHours.test.js) |
+| [LIDO supportComposer.js:1](../Frontend/src/supportComposer.js#L1) | Monta os campos usados para responder a um chamado de atendimento. | [adminAndSupport.test](../Frontend/tests/adminAndSupport.test.js) |
+| [LIDO views/accountViews.js:1](../Frontend/src/views/accountViews.js#L1) | Apresenta perfil, dados da conta e definições correspondentes ao papel. | Sem importação direta na suíte JS. |
+| [LIDO views/adminViews.js:1](../Frontend/src/views/adminViews.js#L1) | Apresenta filas, decisões e listas da administração. | Sem importação direta na suíte JS. |
+| [LIDO views/authViews.js:1](../Frontend/src/views/authViews.js#L1) | Monta os formulários de entrada, cadastro e recuperação. | Sem importação direta na suíte JS. |
+| [LIDO views/courierViews.js:1](../Frontend/src/views/courierViews.js#L1) | Apresenta ofertas e tarefas do entregador. | Sem importação direta na suíte JS. |
+| [LIDO views/customerViews.js:1](../Frontend/src/views/customerViews.js#L1) | Apresenta as operações da conta compradora. | Sem importação direta na suíte JS. |
+| [LIDO views/discoveryViews.js:1](../Frontend/src/views/discoveryViews.js#L1) | Apresenta categorias e estabelecimentos da cidade escolhida. | Sem importação direta na suíte JS. |
+| [LIDO views/merchantViews.js:1](../Frontend/src/views/merchantViews.js#L1) | Apresenta dados da loja, catálogo e operações do vendedor. | Sem importação direta na suíte JS. |
+| [LIDO views/shellView.js:1](../Frontend/src/views/shellView.js#L1) | Monta o cabeçalho e as navegações de acordo com o papel e o tamanho da tela. | [shellView.test](../Frontend/tests/shellView.test.js) |

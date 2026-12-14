@@ -1,5 +1,5 @@
 ---
-status: atual
+status: rascunho
 verificado_em: '2026-12-13'
 commit: 78a06473198433cc50446c770d11b0cd505ee6f4
 fontes: ["deploy", "render.yaml"]

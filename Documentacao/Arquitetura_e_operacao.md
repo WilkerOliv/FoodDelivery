@@ -46,14 +46,14 @@ O link não publica nem verifica uma empresa no Google Maps. A criação/ediçã
 - V23 mantém eventos de ações administrativas sensíveis e uma consulta autenticada de administrador em `GET /api/v1/admin/audit-events`. Resumos não devem conter credenciais, CPF ou tokens. A trilha cobre mutações administrativas instrumentadas no controlador atual; ainda não é completa para todo o sistema, nem imutável contra acesso direto ao banco. Restringir permissões SQL, definir retenção/exportação e acrescentar eventos de autenticação, pagamentos, suporte e mudanças feitas fora desse controlador antes de tratá-la como trilha de conformidade.
 - Os testes H2 verificam migrações, autorização anônima/autenticada, limitação por origem e formato dos eventos. Isso não equivale a teste de invasão, auditoria independente ou validação de PostgreSQL em produção.
 
-## Migrações recentes
+## Migrações que introduziram capacidade, cancelamento, mapa e auditoria
 
 - `V20__reservation_capacity_and_service_duration.sql`: duração do serviço, início/fim do compromisso, chave de recurso não nula e índices de sobreposição.
 - `V21__customer_cancellation_requests.sql`: estado, momento e observação das solicitações de cancelamento de pedido e reserva.
 - `V22__store_map_coordinates.sql`: latitude e longitude opcionais de cada loja.
 - `V23__admin_audit_events.sql`: registro de eventos administrativos sensíveis, com referência opcional ao administrador e resumo seguro.
 
-Não editar uma migração já aplicada em um ambiente compartilhado. Corrigir esquema com uma nova migração versionada. Antes de publicar V20+, faça backup do PostgreSQL; Flyway é executado na inicialização e o H2 em modo PostgreSQL dos testes não substitui uma execução contra a versão real do PostgreSQL.
+[LIDO application.yml:96] A [lista gerada de migrações](Inventario_Interfaces_e_Dados.md#migrações-por-variante) inclui as versões posteriores. Preserve as migrações já aplicadas em ambiente compartilhado. Corrigir esquema com uma nova migração versionada. Antes de publicar V20+, faça backup do PostgreSQL; Flyway é executado na inicialização e o H2 em modo PostgreSQL dos testes não substitui uma execução contra a versão real do PostgreSQL.
 
 ## Verificações locais e automáticas
 
