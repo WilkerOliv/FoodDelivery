@@ -1,3 +1,5 @@
+> Retrato de 16/11/2026. Não descreve o estado atual. Estado atual: [prontidão](../Prontidao_Producao.md).
+
 # Ativação da persistência — 16/11/2026
 
 > Registro histórico. A publicação persistente foi confirmada em 17/11; consulte [resultado e limites atuais](Publicacao_persistente_2026-11-17.md).

@@ -1,16 +1,18 @@
+> Retrato de 06/11/2026. Não descreve o estado atual. Estado atual: [prontidão](../Prontidao_Producao.md).
+
 # Validação manual complementar — 06/11/2026
 
 ## Escopo e método
 
 Interações realizadas no navegador integrado em `https://fooddelivery-homologacao.onrender.com/`, com contas `@example.test` e sem cartão, dinheiro ou destinatários reais. Nenhum estado foi alterado diretamente no banco para obter resultado visual. A primeira parte registra a publicação anterior à correção; a seção de repetição após deploy identifica os resultados da versão corrigida.
 
-Esta é uma amostra detalhada das jornadas indicadas; não é uma certificação de cada função, aparelho ou condição de falha. Testes automatizados e manuais são evidências distintas. Para comparação com produção, consulte [Fidelidade da homologação](Fidelidade_da_homologacao.md).
+Esta é uma amostra detalhada das jornadas indicadas; não é uma certificação de cada função, aparelho ou condição de falha. Testes automatizados e manuais são evidências distintas. Para comparação com produção, consulte [Fidelidade da homologação](../Fidelidade_da_homologacao.md).
 
 ## Catálogo, estoque, cancelamento e estorno
 
 Na etapa anterior desta mesma revisão, o vendedor criou `Produto QA manual 06-11`. Preço zero foi recusado com instrução de corrigir o valor; preço R$ 16,90 e estoque 3 foram aceitos. O editor salvou R$ 18,90; remoção recuperável exibiu Pausado e Reativar, e a reativação funcionou.
 
-O cliente adicionou o produto e tentou superar três unidades: o carrinho permaneceu limitado a três e informou falta de unidades adicionais. O pedido de retirada `EA571BFE`, total fictício R$ 56,70, foi confirmado no simulador. O cliente solicitou cancelamento; o vendedor aceitou e estornou. O catálogo passou de estoque zero para três, inclusive no editor. A captura [estoque reposto](Evidencias_homologacao_publicada_2026-11-05/estoque-reposto-manual-publicado.jpg) registra esse resultado. O cliente viu Cancelado e “Estorno simulado confirmado. Nenhum dinheiro foi movimentado.” A notificação Cancelamento aceito abriu seus pedidos.
+O cliente adicionou o produto e tentou superar três unidades: o carrinho permaneceu limitado a três e informou falta de unidades adicionais. O pedido de retirada `EA571BFE`, total fictício R$ 56,70, foi confirmado no simulador. O cliente solicitou cancelamento; o vendedor aceitou e estornou. O catálogo passou de estoque zero para três, inclusive no editor. A captura [estoque reposto](../Evidencias_homologacao_publicada_2026-11-05/estoque-reposto-manual-publicado.jpg) registra esse resultado. O cliente viu Cancelado e “Estorno simulado confirmado. Nenhum dinheiro foi movimentado.” A notificação Cancelamento aceito abriu seus pedidos.
 
 A recusa de pagamento foi acionada e permitiu nova tentativa; não foi registrada uma observação suficientemente completa do aviso da recusa para afirmar homologação de todo esse ramo. Não houve contato com Mercado Pago.
 
@@ -37,7 +39,7 @@ O cliente criou `QA manual entrega 06-11`, categoria Pedido, contendo `<b>litera
 - Gateway: 21 testes aprovados.
 - Detecção de capacidade de segurança: três testes aprovados.
 
-O cliente voltou ao atendimento, viu o chamado Encerrado, abriu a conversa, leu a resposta administrativa e encontrou o aviso de encerramento sem formulário de nova resposta. Evidência: [resposta recebida pelo cliente](Evidencias_homologacao_publicada_2026-11-05/resposta-suporte-cliente-publicado.jpg).
+O cliente voltou ao atendimento, viu o chamado Encerrado, abriu a conversa, leu a resposta administrativa e encontrou o aviso de encerramento sem formulário de nova resposta. Evidência: [resposta recebida pelo cliente](../Evidencias_homologacao_publicada_2026-11-05/resposta-suporte-cliente-publicado.jpg).
 
 ## Correções documentadas
 
@@ -85,6 +87,6 @@ O cliente abriu Notificações e clicou Resposta do atendimento: a conversa corr
 
 A correção do identificador do aceite foi validada no navegador publicado, usando os quatro perfis nos passos descritos. Nenhuma chamada direta à API, console de aplicação ou alteração no banco substituiu um botão para forçar o resultado. A remuneração e os estados foram derivados das ações normais da interface. A revisão visual das capturas de suporte e pedido confirmou texto legível, rótulo exposto, botões visíveis e ausência de transbordamento horizontal na largura efetivamente observada; não cobre todos os aparelhos nem uso por leitor de tela.
 
-Esta rodada encerra a pendência específica de entrega completa e dos rótulos após o deploy. Não ativa nem homologa Mercado Pago real, entrega de e-mail/WhatsApp, Pix, GPS real, persistência comercial ou recuperação de desastre. Não foi solicitado nem registrado um repasse bancário. Os limites gerais de [Fidelidade da homologação](Fidelidade_da_homologacao.md) permanecem válidos. O feedback transitório de lista vazia durante carregamento fica registrado como melhoria de UX, sem atribuir a ele perda de dados que não ocorreu no teste.
+Esta rodada encerra a pendência específica de entrega completa e dos rótulos após o deploy. Não ativa nem homologa Mercado Pago real, entrega de e-mail/WhatsApp, Pix, GPS real, persistência comercial ou recuperação de desastre. Não foi solicitado nem registrado um repasse bancário. Os limites gerais de [Fidelidade da homologação](../Fidelidade_da_homologacao.md) permanecem válidos. O feedback transitório de lista vazia durante carregamento fica registrado como melhoria de UX, sem atribuir a ele perda de dados que não ocorreu no teste.
 
 Ao terminar, a conta do aplicativo foi desconectada e a aba ficou no login. Os registros fictícios foram preservados para inspeção até o próximo reinício da instância. As alterações finais desta rodada são documentação e evidências, sem mudança de código de execução nem necessidade de novo deploy para esta validação.

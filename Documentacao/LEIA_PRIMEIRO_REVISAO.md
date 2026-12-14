@@ -7,9 +7,9 @@ Atualização: 11/11/2026. Os guias descrevem o código atual; relatórios de va
 | Documento | Conteúdo e público |
 |---|---|
 | [Definições administrativas](Definicoes_administrativas.md) | Cidades, categorias, perfil, configurações protegidas e limites de acesso. |
-| [Plano de conclusão](Plano_de_conclusao.md) | Situação atual, evidências e dependências para lançamento. |
+| [Plano de conclusão](arquivo/Plano_de_conclusao.md) | Situação atual, evidências e dependências para lançamento. |
 | [Carregamento e recuperação](Carregamento_e_recuperacao.md) | Regras de concorrência no navegador, recuperação de consulta e testes locais de 07/11. |
-| [Engenharia e avaliação](Engenharia_e_avaliacao.md) | Decisões, fluxos completos, segurança, concorrência, vantagens, limites e prioridades. |
+| [Engenharia e avaliação](arquivo/Engenharia_e_avaliacao.md) | Decisões, fluxos completos, segurança, concorrência, vantagens, limites e prioridades. |
 | [Referência de backend](Referencia_Backend.md) | Arquivos Java e seus métodos/construtores explícitos, assinatura, saídas, colaborações e rejeições locais. Contagens na referência gerada. |
 | [Referência de frontend](Referencia_Frontend.md) | Todos os módulos em `Frontend/src`: funções nomeadas e callbacks, contratos e efeitos. A quantidade é informada no próprio documento gerado. |
 | [Funcionamento e reservas](Funcionamento_e_reservas.md) | Turnos, pausas, exceções, prévia, cancelamento seguro, avisos e testes de 05/11. |
@@ -17,7 +17,7 @@ Atualização: 11/11/2026. Os guias descrevem o código atual; relatórios de va
 | [Capas das lojas](Capas_das_lojas.md) | Upload de foto/logo, formato 2:1, aprovação administrativa, permissões, armazenamento e testes. |
 | [Guia das atividades](Guia_de_atividades.md) | Como cada perfil usa as telas e quais regras precisa conhecer. |
 | [Inventário de interface e dados](Inventario_Interfaces_e_Dados.md) | Atributos de interação, contratos HTTP, migrações e arquivos operacionais. |
-| [Testes e evidências](Validacao_2026-11-04.md) | O que foi de fato executado, resultado, evidência visual e o que não está comprovado. |
+| [Testes e evidências](arquivo/Validacao_2026-11-04.md) | O que foi de fato executado, resultado, evidência visual e o que não está comprovado. |
 | [Modelo de dados](Modelo_de_Dados.md) | Entidades, relações, integridade e versões de migração. |
 | [Ambiente sem dados reais](Homologacao_sem_dados_reais.md) | Inicialização isolada, contas fictícias, mensagens e simulação de pagamento. |
 | [Banco e recuperação](Recuperacao_e_banco_de_producao.md) | Conta PostgreSQL restrita, backups portáteis, restauração transacional e ensaio de falha. |

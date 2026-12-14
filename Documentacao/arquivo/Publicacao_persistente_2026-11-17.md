@@ -1,3 +1,5 @@
+> Retrato de 17/11/2026. Não descreve o estado atual. Estado atual: [prontidão](../Prontidao_Producao.md).
+
 # Publicação persistente — 17/11/2026
 
 ## Resultado confirmado

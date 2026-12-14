@@ -98,4 +98,4 @@ A rotina semanal admite múltiplos turnos e exceções datadas. A alteração bl
 
 ## Módulos e armazenamento atualizados em 14/11/2026
 
-As telas/ações principais agora são compostas a partir de `Frontend/src/views` e `Frontend/src/features`. O estado de conta é limpo por `sessionState.js` ao sair, expirar ou revogar a sessão. Cidades, categorias e status de integrações possuem controladores administrativos próprios. As capas utilizam a interface `StoreImageStorage`, com disco local ou bucket Supabase privado. Consulte [decisões e testes](Modularizacao_e_validacao_2026-11-14.md) e [configuração gratuita](Persistencia_gratuita.md).
+As telas/ações principais agora são compostas a partir de `Frontend/src/views` e `Frontend/src/features`. O estado de conta é limpo por `sessionState.js` ao sair, expirar ou revogar a sessão. Cidades, categorias e status de integrações possuem controladores administrativos próprios. As capas utilizam a interface `StoreImageStorage`, com disco local ou bucket Supabase privado. Consulte [decisões e testes](arquivo/Modularizacao_e_validacao_2026-11-14.md) e [configuração gratuita](Persistencia_gratuita.md).

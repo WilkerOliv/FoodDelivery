@@ -1,3 +1,5 @@
+> Retrato de 05/11/2026. Não descreve o estado atual. Estado atual: [prontidão](../Prontidao_Producao.md).
+
 # Validação da homologação publicada — 05 e 06/11/2026
 
 ## Ambiente e limites
@@ -70,7 +72,7 @@ Evidências salvas em `Evidencias_homologacao_publicada_2026-11-05/`: `reservas-
 `scripts/test_published_preview.py` exige o segredo externo por entrada oculta no terminal, confirma o modo de homologação antes de executar jornadas e reutiliza as sessões dos perfis. Recusa outro domínio e não segue redirecionamentos com a credencial de acesso. O relatório registra métodos, rotas e status HTTP; não inclui corpos de requisição, senhas, códigos ou cookies.
 
 ```sh
-python3 scripts/test_published_preview.py --report /tmp/fooddelivery-published-api-report.json
+python3 scripts/test_published_preview.py --report relatorio-api.json
 ```
 
 As jornadas existentes abrangem catálogo/tipo/remoção, pedidos, pagamento simulado, reservas, suporte, categorias, cidades, permissões, entrega, remuneração, verificação de repasse, modalidades e alterações de expediente. Após a janela antiga de bloqueio terminar, foi possível executar as cinco jornadas na versão então publicada: todas passaram, em 197 requisições. As sessões foram reutilizadas para não repetir autenticações desnecessárias. Isso valida os contratos exercitados naquele deploy; a nova correção do contador de login foi comprovada localmente e ainda precisa ser implantada no Render. O resultado detalhado, sem credenciais, está em `Evidencias_homologacao_publicada_2026-11-05/resultado-api.json`.
@@ -111,7 +113,7 @@ Esta etapa encerra a pendência de compatibilidade da entrada externa; não equi
 
 ## Continuação da revisão — 06/11/2026
 
-A revisão complementar está em [Fidelidade da homologação](Fidelidade_da_homologacao.md) e no relatório de [jornadas manuais complementares](Validacao_manual_complementar_2026-11-06.md). A suíte Java foi repetida: 130 testes regulares aprovados, mais três testes com PostgreSQL real. O frontend passou em 57 testes, com sintaxe válida em 25 módulos. O gateway passou em 21 testes e a detecção de capacidade de segurança em três. As referências atuais incluem 25 módulos JavaScript e 897 funções explícitas; os números anteriores neste documento identificam a versão daquela etapa.
+A revisão complementar está em [Fidelidade da homologação](../Fidelidade_da_homologacao.md) e no relatório de [jornadas manuais complementares](Validacao_manual_complementar_2026-11-06.md). A suíte Java foi repetida: 130 testes regulares aprovados, mais três testes com PostgreSQL real. O frontend passou em 57 testes, com sintaxe válida em 25 módulos. O gateway passou em 21 testes e a detecção de capacidade de segurança em três. As referências atuais incluem 25 módulos JavaScript e 897 funções explícitas; os números anteriores neste documento identificam a versão daquela etapa.
 
 ### Confirmação manual após deploy de 4c55b8a
 

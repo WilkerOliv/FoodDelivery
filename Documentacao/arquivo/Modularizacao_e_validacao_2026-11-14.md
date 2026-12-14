@@ -1,3 +1,5 @@
+> Retrato de 14/11/2026. Não descreve o estado atual. Estado atual: [prontidão](../Prontidao_Producao.md).
+
 # Modularização, limpeza e persistência — 14/11/2026
 
 ## Organização atual
@@ -16,7 +18,7 @@ No backend, `AdminCoverageController` trata cidades, `AdminCategoryController` c
 
 Downloads têm limite de 5 MB aplicado durante o recebimento e prazo de 20 segundos para resposta completa. `LimitedImageSubscriber` cancela a recepção antes de acumular bytes excedentes. O frontend continua recebendo imagens pela API autorizada; não recebe chave de serviço. Falha ao gravar imagem não cria submissão válida, e rollback tenta remover o objeto enviado. Falha na compensação pode deixar objeto órfão: conciliação/limpeza externa e retenção não estão automatizadas nesta entrega.
 
-`DATABASE_SCHEMA` separa as tabelas do aplicativo de schemas gerenciados. Hikari e Flyway usam o mesmo schema; `DATABASE_POOL_SIZE` limita o pool (padrão 5). Não há migração automática entre schemas/buckets. Procedimento: [Persistência gratuita](Persistencia_gratuita.md).
+`DATABASE_SCHEMA` separa as tabelas do aplicativo de schemas gerenciados. Hikari e Flyway usam o mesmo schema; `DATABASE_POOL_SIZE` limita o pool (padrão 5). Não há migração automática entre schemas/buckets. Procedimento: [Persistência gratuita](../Persistencia_gratuita.md).
 
 ## Limpeza e publicação
 
@@ -54,6 +56,6 @@ Esses testes não certificam ausência de qualquer falha. Não houve validação
 | Navegador local | Quatro perfis, catálogo criado/editado/pausado, filtro de categorias, profissionais, financeiro; sem erros JavaScript registrados na aba ao finalizar |
 | Responsividade | Painel/financeiro com largura solicitada de 390 px e painel em 1440 px; conteúdo sem overflow horizontal nas medidas observadas (375/1425 px úteis) |
 
-Evidências visuais: [painel no celular](Evidencias_modularizacao_2026-11-14/admin-celular.jpg) e [painel desktop](Evidencias_modularizacao_2026-11-14/admin-desktop.jpg).
+Evidências visuais: [painel no celular](../Evidencias_modularizacao_2026-11-14/admin-celular.jpg) e [painel desktop](../Evidencias_modularizacao_2026-11-14/admin-desktop.jpg).
 
 A execução não inclui todas as combinações possíveis, leitores de tela nem aparelhos físicos. Testes de pagamentos e mensagens usam simulação identificada; não comprovam liquidação ou entrega externa.

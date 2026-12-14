@@ -1,3 +1,5 @@
+> Retrato de 13/11/2026. Não descreve o estado atual. Estado atual: [prontidão](../Prontidao_Producao.md).
+
 # Engenharia e avaliação do projeto
 
 Referência desta avaliação: 12/11/2026, código `7e968fb`. Inspeção de código, configuração, documentação e resultados existentes de CI. Não foram repetidos todos os testes manuais nesta avaliação. O proprietário confirmou que ainda não existe banco em produção. O último deploy conferido no Render, em 11/11, foi `3c456d7`; as mudanças posteriores tratam documentação e infraestrutura de recuperação.
@@ -76,7 +78,7 @@ O fechamento é exclusivo: uma compra exatamente às 20h não passa quando a loj
 
 Na reserva, o cliente escolhe profissional ou primeiro disponível. O intervalo usa duração congelada no momento da reserva; editar um serviço depois não muda compromissos existentes. A transação bloqueia a loja para consultar conflito e criar o slot. O recurso é o profissional ou uma chave fixa para a loja quando não existe profissional. Há proteção de duplicidade e validação de sobreposição.
 
-O expediente admite até seis turnos por dia, pausas, 24 horas e exceções datadas. Alterações com impacto exigem prévia e decisão: manter reservas e avisar ou cancelar, liberar slots e solicitar estorno quando aplicável. Atendimentos iniciados são preservados. Reservas futuras independem da abertura no instante da compra. Veja [Funcionamento e reservas](Funcionamento_e_reservas.md).
+O expediente admite até seis turnos por dia, pausas, 24 horas e exceções datadas. Alterações com impacto exigem prévia e decisão: manter reservas e avisar ou cancelar, liberar slots e solicitar estorno quando aplicável. Atendimentos iniciados são preservados. Reservas futuras independem da abertura no instante da compra. Veja [Funcionamento e reservas](../Funcionamento_e_reservas.md).
 
 A disponibilidade semanal e as exceções do profissional estão implementadas com consulta prévia de impacto. A grade lista horários livres combinando expediente da loja, disponibilidade do profissional, duração do serviço, antecedência e ocupação. O cliente escolhe uma pessoa ou o primeiro disponível. A consulta não segura o horário: a API revalida no momento da confirmação. Capacidade maior que um no mesmo recurso não é modelada; profissionais diferentes são recursos separados.
 
@@ -176,7 +178,7 @@ Não há base técnica para afirmar “sem margem de erro” ou segurança perfe
 
 ## Capa do comércio e aprovação
 
-A capa é enviada pelo vendedor, sem geração por IA ou chave externa. O navegador normaliza foto/logo para 1200 × 600 (2:1), preservando proporção. A API confere o PNG, tamanho e dimensões e o recodifica. Uma solicitação privada aguarda decisão ADMIN; somente aprovação altera a referência pública. Recusa requer motivo; novo envio substitui a pendência anterior. Locks na loja e na solicitação impedem aprovar silenciosamente uma versão já substituída. O limite de dez envios/loja/hora usa o banco e a mesma trava da operação. Detalhes, contratos, preservação de capas antigas e obrigações de armazenamento: [Capas das lojas](Capas_das_lojas.md).
+A capa é enviada pelo vendedor, sem geração por IA ou chave externa. O navegador normaliza foto/logo para 1200 × 600 (2:1), preservando proporção. A API confere o PNG, tamanho e dimensões e o recodifica. Uma solicitação privada aguarda decisão ADMIN; somente aprovação altera a referência pública. Recusa requer motivo; novo envio substitui a pendência anterior. Locks na loja e na solicitação impedem aprovar silenciosamente uma versão já substituída. O limite de dez envios/loja/hora usa o banco e a mesma trava da operação. Detalhes, contratos, preservação de capas antigas e obrigações de armazenamento: [Capas das lojas](../Capas_das_lojas.md).
 
 
 ## 14. Achados atuais e respectivas correções
@@ -189,7 +191,7 @@ O ciclo de vida do chat foi extraído para `chatSession.js`, com identidade por 
 
 Contas, operadores, lojas e chamados administrativos usam consultas paginadas no banco, ordenação estável e limite máximo de 50. A interface usa 25 registros por página e contagens globais separadas. Os filtros de situação das lojas e de papéis profissionais são aplicados antes da paginação.
 
-Funcionamento, contrato, compatibilidade dos endpoints antigos e evidências: [Chat e listas administrativas](Chat_e_listas_administrativas.md).
+Funcionamento, contrato, compatibilidade dos endpoints antigos e evidências: [Chat e listas administrativas](../Chat_e_listas_administrativas.md).
 
 ### Responsabilidades concentradas e escala — melhoria parcial
 

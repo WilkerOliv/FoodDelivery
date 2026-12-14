@@ -1,3 +1,5 @@
+> Retrato de 30/11/2026. Não descreve o estado atual. Estado atual: [prontidão](../Prontidao_Producao.md).
+
 # Integridade do banco — 30/11/2026
 
 [EXECUTADO] Contagem exata em uma consulta de leitura ao schema fooddelivery da homologação, com COUNT(*) por tabela. Há registros. Sua natureza real ou sintética não pode ser inferida das contagens. Nenhum dado pessoal foi consultado. Última versão aplicada segundo flyway_schema_history: V31.
