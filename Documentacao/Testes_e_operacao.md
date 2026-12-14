@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: [".github/workflows/quality.yml", "Backend/scripts", "scripts", ".github/workflows/health.yml"]
+---
+
 # Verificação e operação
 
 [EXECUTADO] Para confrontar a documentação com o código, rode o verificador na raiz com as dependências Python de referência instaladas. Use o catálogo de scripts para localizar também ensaios específicos de mapas, horários, capas, financeiro, concorrência e TLS. [Inventário](Inventario_Interfaces_e_Dados.md#scripts) · [Qualidade](../.github/workflows/quality.yml).
@@ -22,3 +29,15 @@
 [LIDO backup-offsite.sh:56] Para o ensaio, gere a cópia cifrada, restaure em banco vazio e bucket de teste, confira contagens e leitura de imagens. Registre a idade do último dado recuperado (RPO) e o tempo até retomar o serviço (RTO). Guarde a identidade age, JWT_SECRET, PRIVATE_CONFIG_ENCRYPTION_KEY e a chave dos tokens do marketplace fora do pacote. [Procedimento](Recuperacao_e_banco_de_producao.md) · [Restauração](../Backend/scripts/restore-offsite.sh).
 
 [LIDO health.yml:15] O agendamento depende de MONITOR_PILOT. O ensaio manual de falha confirma que o alerta chega ao responsável. O teste de prontidão verifica a resposta do serviço; a compra, a agenda e o repasse exigem testes de jornada. [Monitoramento](../.github/workflows/health.yml#L15).
+
+## Exemplo executado pela verificação dos guias
+
+```sh smoke
+npm --prefix Frontend run check
+```
+
+## Como reproduzir o job de documentação
+
+[LIDO quality.yml] Na raiz, instale as versões de Python e Node indicadas no [workflow](../.github/workflows/quality.yml). Com Java 21, Docker e Maven disponíveis, execute os comandos sob os passos **Extrair schema, API e grafos** e **Verificar documentação**. A exportação inicializa perfis descartáveis e verifica as transições do domínio. O passo seguinte introduz deliberadamente um link inválido e exige que a mensagem de erro identifique o destino.
+
+[LIDO quality.yml] No GitHub, abra **Actions → Project quality → Documentação e contratos executáveis**. O artefato `documentacao-contratos` contém as duas descrições OpenAPI, os grafos, o catálogo PostgreSQL, a auditoria TSV e as referências detalhadas de Java e JavaScript. Para usar os links relativos das referências baixadas, coloque os dois arquivos detalhados na pasta Documentacao de uma cópia da mesma revisão.

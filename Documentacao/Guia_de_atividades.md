@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/src/main/java/br/com/fooddelivery/", "Frontend/src"]
+---
+
 # Guia de atividades e comportamento esperado
 
 Atualizado em 10/11/2026. Consulte a referência técnica para assinaturas e a matriz para os cenários realmente testados.

@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["scripts/auditar_docs.py", "scripts/generate_reference.py", "scripts/verificar_docs.py"]
+---
+
 # ADR 0003 — Leitura atual e evidência histórica
 
 **Contexto.** [EXECUTADO] A [auditoria](../Auditoria_Documental.md) encontrou relatórios com observações únicas e referências dependentes da estação onde foram geradas.

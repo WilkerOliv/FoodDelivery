@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["README.md", "Documentacao/Jornadas.md"]
+---
+
 # Entenda o FoodDelivery
 
 ## Trilha de leitura
@@ -27,3 +34,5 @@
 | Quais termos e versões aparecem na leitura? | [Glossário e mudanças](Glossario.md) |
 
 [Guias por perfil](Guia_de_atividades.md) · [Administração](Definicoes_administrativas.md) · [Agenda](Funcionamento_e_reservas.md) · [Mapa e modalidades](Mapa_e_atendimento_das_lojas.md) · [Capas](Capas_das_lojas.md) · [Falhas de carregamento](Carregamento_e_recuperacao.md).
+
+[Conferir a leitura com vinte perguntas](Perguntas_de_leitura.md).

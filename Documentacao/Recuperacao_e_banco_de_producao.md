@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/scripts", ".github/workflows/backup-externo.yml", "deploy/postgres"]
+---
+
 # Banco de produção e recuperação
 
 Revisão de 11/11/2026. Estes procedimentos são para PostgreSQL; a demonstração H2 do Render continua descartável.

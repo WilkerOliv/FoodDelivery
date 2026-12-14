@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["deploy", "render.yaml", "Backend/src/main/resources"]
+---
+
 # Banco e capas persistentes com plano gratuito
 
 Atualizado em 16/11/2026. **Conta Supabase criada, conexão SQL com TLS confirmada, schema privado e Storage configurados. Publicação persistente em validação.** As credenciais ficam no ambiente privado do Render e em arquivo local protegido fora do repositório; não são versionadas.

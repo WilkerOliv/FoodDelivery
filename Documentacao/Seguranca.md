@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/src/main/java/br/com/fooddelivery/config", "Backend/src/main/java/br/com/fooddelivery/payments", "Backend/src/main/java/br/com/fooddelivery/identity", "Backend/src/main/java/br/com/fooddelivery/settings", "deploy"]
+---
+
 # O que protege cada fronteira
 
 | Situação | Controle no código | Risco que precisa de verificação operacional |

@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/src/main/resources/db", "Backend/src/main/java/br/com/fooddelivery/"]
+---
+
 # Modelo de dados
 
 [EXECUTADO] O [catálogo PostgreSQL](Catalogo_PostgreSQL.md) foi extraído com tbls de um banco descartável após a aplicação das migrações pelo Flyway. Ele contém nomes, tipos de coluna, nulabilidade, restrições e relações. A contagem vem da extração. Consulte também as [migrações por variante](Inventario_Interfaces_e_Dados.md#migrações-por-variante).
@@ -96,3 +103,13 @@ As migrações anteriores continuam necessárias para criar e atualizar bancos. 
 [LIDO V32__shared_rate_limits.sql:1] A variante PostgreSQL acrescenta a persistência das janelas de limite. [Migração](../Backend/src/main/resources/db/migration-postgres/V32__shared_rate_limits.sql#L1).
 
 [LIDO V33__order_totals_and_domains.sql:1] A V33 acrescenta verificações dos domínios e dos totais. O ensaio compara estados do banco às enumerações e tenta gravar valores inválidos. [PostgreSQL](../Backend/src/main/resources/db/migration-postgres/V33__order_totals_and_domains.sql#L1) · [Teste](../Backend/src/test/java/br/com/fooddelivery/DatabaseDomainsIT.java#L17).
+
+## Como ler as colunas que afetam dinheiro e agenda
+
+| Coluna | Por que é importante | Onde conferir |
+|---|---|---|
+| `customer_orders.delivery_fee_cents` | Taxa em centavos copiada na criação do pedido. Na retirada o valor é zero. | [LIDO OrderService.java:28](../Backend/src/main/java/br/com/fooddelivery/orders/OrderService.java#L28) |
+| `order_lines.unit_price_cents` | Conserva o preço unitário usado na compra, mesmo depois de uma mudança de catálogo. | [LIDO OrderService.java:29](../Backend/src/main/java/br/com/fooddelivery/orders/OrderService.java#L29) |
+| `payments.refund_idempotency_key` | Identifica a mesma solicitação de estorno nas retentativas ao provedor. | [LIDO MercadoPagoRefundService.java:65](../Backend/src/main/java/br/com/fooddelivery/payments/MercadoPagoRefundService.java#L65) |
+| `delivery_tasks.courier_fee_cents` | Remuneração fixada na tarefa. Uma tarefa legada sem valor válido não gera crédito retroativo. | [LIDO CourierFinanceService.java:33](../Backend/src/main/java/br/com/fooddelivery/finance/CourierFinanceService.java#L33) |
+| `reservation_slots.slot_key` | Identifica o recurso cujo intervalo o agendamento ocupa. A duração participa da busca por sobreposição. | [LIDO ReservationSlot.java:6](../Backend/src/main/java/br/com/fooddelivery/reservations/ReservationSlot.java#L6) |

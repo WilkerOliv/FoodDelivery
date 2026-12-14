@@ -1,3 +1,10 @@
+---
+status: rascunho
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/src/test/java", "Frontend/tests"]
+---
+
 # Especificação e delta de aceite
 
 [EXECUTADO] Fonte: [especificação v1.0, commit 69ce23d](https://github.com/WilkerOliv/FoodDelivery/blob/69ce23d/Documentacao/Visao_e_Especificacao_do_Produto.md). Os IDs e as regras abaixo reproduzem a numeração do original. A coluna de evidência indica o alcance do teste, sem atestar o funcionamento externo.

@@ -1,8 +1,17 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/src/main/resources/db", "scripts/docs/schema.sh", "scripts/docs/modelo.py"]
+---
+
 # Catálogo PostgreSQL
 
 [EXECUTADO] 34 tabelas, incluindo o histórico do Flyway. Extração por tbls após aplicar as migrações em banco descartável.
 
 ## public.account_notifications
+
+[LIDO] Avisos destinados a uma conta.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -22,6 +31,8 @@ Restrições do banco
 - `account_notifications_pkey` — PRIMARY KEY (id)
 
 ## public.accounts
+
+[LIDO] Identidade e perfis de acesso da pessoa.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -58,6 +69,8 @@ Restrições do banco
 
 ## public.admin_audit_events
 
+[LIDO] Histórico das ações administrativas instrumentadas.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `id` | `uuid` | não |
@@ -74,6 +87,8 @@ Restrições do banco
 - `admin_audit_events_pkey` — PRIMARY KEY (id)
 
 ## public.administrator_mfa
+
+[LIDO] Segundo fator e recuperação do acesso administrativo.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -93,6 +108,8 @@ Restrições do banco
 
 ## public.authentication_rate_windows
 
+[LIDO] Contadores compartilhados para limites por janela de tempo.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `bucket_key` | `character(64)` | não |
@@ -106,6 +123,8 @@ Restrições do banco
 - `authentication_rate_windows_pkey` — PRIMARY KEY (bucket_key)
 
 ## public.catalog_items
+
+[LIDO] Produtos e serviços oferecidos pela loja.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -132,6 +151,8 @@ Restrições do banco
 
 ## public.courier_compensation
 
+[LIDO] Valor configurado para remunerar uma entrega.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `id` | `integer` | não |
@@ -146,6 +167,8 @@ Restrições do banco
 - `courier_compensation_pkey` — PRIMARY KEY (id)
 
 ## public.courier_earnings
+
+[LIDO] Créditos gerados por entregas concluídas.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -164,6 +187,8 @@ Restrições do banco
 - `courier_earnings_pkey` — PRIMARY KEY (id)
 
 ## public.courier_payouts
+
+[LIDO] Solicitações, decisões e comprovantes de repasse.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -193,6 +218,8 @@ Restrições do banco
 
 ## public.customer_addresses
 
+[LIDO] Endereços salvos pelo cliente.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `id` | `uuid` | não |
@@ -212,6 +239,8 @@ Restrições do banco
 - `customer_addresses_pkey` — PRIMARY KEY (id)
 
 ## public.customer_orders
+
+[LIDO] Pedido com valores e modalidade fixados na compra.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -246,6 +275,8 @@ Restrições do banco
 
 ## public.delivery_tasks
 
+[LIDO] Oferta, responsável e andamento da entrega.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `id` | `uuid` | não |
@@ -270,6 +301,8 @@ Restrições do banco
 
 ## public.flyway_schema_history
 
+[LIDO] Controle das migrações aplicadas pelo Flyway.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `installed_rank` | `integer` | não |
@@ -288,6 +321,8 @@ Restrições do banco
 - `flyway_schema_history_pk` — PRIMARY KEY (installed_rank)
 
 ## public.marketplace_payment_accounts
+
+[LIDO] Vínculo da loja com a conta de recebimento.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -311,6 +346,8 @@ Restrições do banco
 
 ## public.operation_messages
 
+[LIDO] Conversa entre participantes de uma operação.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `id` | `uuid` | não |
@@ -333,6 +370,8 @@ Restrições do banco
 
 ## public.order_lines
 
+[LIDO] Itens e preços preservados no pedido.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `order_id` | `uuid` | não |
@@ -348,6 +387,8 @@ Restrições do banco
 - `order_lines_unit_price_cents_check` — CHECK ((unit_price_cents >= 0))
 
 ## public.payment_reconciliations
+
+[LIDO] Resultado da conferência financeira com o provedor.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -366,6 +407,8 @@ Restrições do banco
 - `payment_reconciliations_pkey` — PRIMARY KEY (id)
 
 ## public.payments
+
+[LIDO] Valor, estado e identificadores financeiros de pedido ou reserva.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -398,6 +441,8 @@ Restrições do banco
 
 ## public.platform_requests
 
+[LIDO] Solicitações sujeitas a decisão administrativa.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `id` | `uuid` | não |
@@ -423,6 +468,8 @@ Restrições do banco
 
 ## public.private_settings
 
+[LIDO] Configurações privadas da plataforma.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `setting_key` | `varchar(100)` | não |
@@ -434,6 +481,8 @@ Restrições do banco
 - `private_settings_pkey` — PRIMARY KEY (setting_key)
 
 ## public.recovery_codes
+
+[LIDO] Desafios de verificação com validade e limites de tentativas.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -455,6 +504,8 @@ Restrições do banco
 
 ## public.reservation_slots
 
+[LIDO] Ocupação dos recursos da agenda.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `id` | `uuid` | não |
@@ -475,6 +526,8 @@ Restrições do banco
 - `uk_reservation_resource_start` — UNIQUE (store_id, slot_key, starts_at)
 
 ## public.reservations
+
+[LIDO] Serviço, intervalo e andamento do atendimento reservado.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -511,6 +564,8 @@ Restrições do banco
 
 ## public.service_cities
 
+[LIDO] Municípios cadastrados para a cobertura do catálogo.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `id` | `uuid` | não |
@@ -527,6 +582,8 @@ Restrições do banco
 
 ## public.store_categories
 
+[LIDO] Categorias comerciais cadastradas pela administração.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `id` | `uuid` | não |
@@ -542,6 +599,8 @@ Restrições do banco
 - `store_categories_slug_key` — UNIQUE (slug)
 
 ## public.store_cover_submissions
+
+[LIDO] Imagens submetidas e decisão de moderação.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -564,6 +623,8 @@ Restrições do banco
 
 ## public.store_professionals
 
+[LIDO] Profissionais que podem receber agendamentos.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `id` | `uuid` | não |
@@ -581,6 +642,8 @@ Restrições do banco
 - `uk_store_professional_name` — UNIQUE (store_id, name)
 
 ## public.stores
+
+[LIDO] Estabelecimento, titular, publicação e regras de atendimento.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -622,6 +685,8 @@ Restrições do banco
 
 ## public.support_ticket_messages
 
+[LIDO] Mensagens que compõem um chamado.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `id` | `uuid` | não |
@@ -637,6 +702,8 @@ Restrições do banco
 - `support_ticket_messages_ticket_id_fkey` — FOREIGN KEY (ticket_id) REFERENCES support_tickets(id) ON DELETE CASCADE
 
 ## public.support_tickets
+
+[LIDO] Chamado, solicitante e estado do atendimento.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -656,6 +723,8 @@ Restrições do banco
 
 ## public.whatsapp_bindings
 
+[LIDO] Vínculo de uma identidade do WhatsApp a uma conta.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `phone_hash` | `varchar(64)` | não |
@@ -670,6 +739,8 @@ Restrições do banco
 - `whatsapp_bindings_pkey` — PRIMARY KEY (phone_hash)
 
 ## public.whatsapp_events
+
+[LIDO] Eventos recebidos para processamento e deduplicação.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -686,6 +757,8 @@ Restrições do banco
 - `whatsapp_events_pkey` — PRIMARY KEY (message_id)
 
 ## public.whatsapp_replies
+
+[LIDO] Fila de respostas ao canal.
 
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
@@ -711,6 +784,8 @@ Restrições do banco
 
 ## public.whatsapp_sessions
 
+[LIDO] Estado persistido da conversa comercial.
+
 | Coluna | Tipo | Aceita nulo |
 |---|---|---|
 | `phone_hash` | `varchar(64)` | não |
@@ -723,50 +798,52 @@ Restrições do banco
 
 ## Relações por chave estrangeira
 
-[EXECUTADO] Cada seta vai da tabela que guarda a chave à tabela referenciada.
+[EXECUTADO] O nome em cada ligação identifica a coluna da tabela filha. O círculo indica vínculo opcional, a barra indica um e a ponta ramificada indica vários. A cardinalidade vem da nulabilidade e da unicidade no catálogo.
 
 ```mermaid
-flowchart LR
-    public.account_notifications --> public.accounts
-    public.admin_audit_events --> public.accounts
-    public.administrator_mfa --> public.accounts
-    public.catalog_items --> public.stores
-    public.courier_earnings --> public.accounts
-    public.courier_earnings --> public.delivery_tasks
-    public.courier_payouts --> public.accounts
-    public.customer_addresses --> public.accounts
-    public.customer_orders --> public.accounts
-    public.customer_orders --> public.stores
-    public.delivery_tasks --> public.accounts
-    public.delivery_tasks --> public.customer_orders
-    public.marketplace_payment_accounts --> public.stores
-    public.operation_messages --> public.accounts
-    public.operation_messages --> public.customer_orders
-    public.operation_messages --> public.delivery_tasks
-    public.operation_messages --> public.reservations
-    public.order_lines --> public.customer_orders
-    public.payment_reconciliations --> public.accounts
-    public.payment_reconciliations --> public.payments
-    public.payments --> public.customer_orders
-    public.payments --> public.reservations
-    public.platform_requests --> public.accounts
-    public.platform_requests --> public.stores
-    public.recovery_codes --> public.accounts
-    public.reservation_slots --> public.reservations
-    public.reservation_slots --> public.store_professionals
-    public.reservation_slots --> public.stores
-    public.reservations --> public.accounts
-    public.reservations --> public.catalog_items
-    public.reservations --> public.store_professionals
-    public.reservations --> public.stores
-    public.store_cover_submissions --> public.stores
-    public.store_professionals --> public.stores
-    public.stores --> public.accounts
-    public.support_ticket_messages --> public.accounts
-    public.support_ticket_messages --> public.support_tickets
-    public.support_tickets --> public.accounts
-    public.whatsapp_bindings --> public.accounts
-    public.whatsapp_replies --> public.accounts
-    public.whatsapp_replies --> public.payments
-    public.whatsapp_replies --> public.whatsapp_events
+erDiagram
+    accounts |o--o{ admin_audit_events : "actor_id"
+    accounts |o--o{ courier_payouts : "decided_by"
+    accounts |o--o{ delivery_tasks : "courier_id"
+    accounts |o--o{ platform_requests : "reviewed_by"
+    accounts |o--o{ whatsapp_replies : "customer_id"
+    accounts ||--o{ account_notifications : "account_id"
+    accounts ||--o{ courier_earnings : "courier_id"
+    accounts ||--o{ courier_payouts : "courier_id"
+    accounts ||--o{ customer_addresses : "account_id"
+    accounts ||--o{ customer_orders : "customer_id"
+    accounts ||--o{ operation_messages : "sender_id"
+    accounts ||--o{ payment_reconciliations : "actor_id"
+    accounts ||--o{ platform_requests : "account_id"
+    accounts ||--o{ recovery_codes : "account_id"
+    accounts ||--o{ reservations : "customer_id"
+    accounts ||--o{ stores : "owner_id"
+    accounts ||--o{ support_ticket_messages : "sender_id"
+    accounts ||--o{ support_tickets : "account_id"
+    accounts ||--o| administrator_mfa : "account_id"
+    accounts ||--o| whatsapp_bindings : "account_id"
+    catalog_items ||--o{ reservations : "catalog_item_id"
+    customer_orders |o--o{ operation_messages : "order_id"
+    customer_orders |o--o| payments : "order_id"
+    customer_orders ||--o{ order_lines : "order_id"
+    customer_orders ||--o| delivery_tasks : "order_id"
+    delivery_tasks |o--o{ operation_messages : "delivery_task_id"
+    delivery_tasks ||--o| courier_earnings : "delivery_id"
+    payments |o--o{ whatsapp_replies : "payment_id"
+    payments ||--o{ payment_reconciliations : "payment_id"
+    reservations |o--o{ operation_messages : "reservation_id"
+    reservations |o--o| payments : "reservation_id"
+    reservations ||--o| reservation_slots : "reservation_id"
+    store_professionals |o--o{ reservation_slots : "professional_id"
+    store_professionals |o--o{ reservations : "professional_id"
+    stores |o--o{ platform_requests : "store_id"
+    stores ||--o{ catalog_items : "store_id"
+    stores ||--o{ customer_orders : "store_id"
+    stores ||--o{ reservation_slots : "store_id"
+    stores ||--o{ reservations : "store_id"
+    stores ||--o{ store_cover_submissions : "store_id"
+    stores ||--o{ store_professionals : "store_id"
+    stores ||--o| marketplace_payment_accounts : "store_id"
+    support_tickets ||--o{ support_ticket_messages : "ticket_id"
+    whatsapp_events ||--o| whatsapp_replies : "message_id"
 ```

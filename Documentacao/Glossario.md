@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["Backend/src/main/java/br/com/fooddelivery/orders", "Backend/src/main/java/br/com/fooddelivery/payments", "Backend/src/main/java/br/com/fooddelivery/reservations", "Backend/src/main/java/br/com/fooddelivery/finance", "Backend/pom.xml"]
+---
+
 # Glossário e mudanças
 
 | Termo | Significado no projeto | Fonte |

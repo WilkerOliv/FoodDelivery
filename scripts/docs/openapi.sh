@@ -16,6 +16,10 @@ p.write_text(p.read_text().replace('<dependencies>', '''<dependencies>
         <dependency><groupId>org.springdoc</groupId><artifactId>springdoc-openapi-starter-webmvc-api</artifactId><version>3.3.0</version><scope>test</scope></dependency>''', 1))
 PY
 cp "$root/scripts/docs/OpenApiDocTest.java" "$work/src/test/java/br/com/fooddelivery/"
+cp "$root/scripts/docs/EstadosDocTest.java" "$work/src/test/java/br/com/fooddelivery/"
+export DOCS_ESTADOS="$root/Documentacao/Estados.md"
 for profile in dev-h2 homologacao; do
-  DOCS_OUTPUT="$out/openapi-$profile.json" SPRING_PROFILES_ACTIVE="$profile" JWT_SECRET=$(openssl rand -base64 48) mvn -q -f "$work/pom.xml" -Dtest=OpenApiDocTest test
+  tests=OpenApiDocTest
+  if [[ "$profile" == dev-h2 ]]; then tests=OpenApiDocTest,EstadosDocTest; fi
+  DOCS_OUTPUT="$out/openapi-$profile.json" SPRING_PROFILES_ACTIVE="$profile" JWT_SECRET=$(openssl rand -base64 48) mvn -q -f "$work/pom.xml" -Dtest="$tests" test
 done

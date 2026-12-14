@@ -1,3 +1,10 @@
+---
+status: atual
+verificado_em: '2026-12-13'
+commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+fontes: ["render.yaml", "deploy"]
+---
+
 # Publicação gratuita de homologação
 
 Este guia descreve exclusivamente a **demonstração descartável**. O `render.yaml` atual corresponde ao [piloto persistente com Supabase](Persistencia_gratuita.md). Para aquele ambiente, siga o guia de persistência; os dados não devem ser tratados como descartáveis.

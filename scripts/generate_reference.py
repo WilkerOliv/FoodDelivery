@@ -1,4 +1,8 @@
 """Gera índices portáveis de funções e inventário bilateral da árvore da aplicação."""
+from docs.formato import gravar
+from fnmatch import fnmatchcase
+from functools import cache
+import subprocess
 import argparse
 import ast
 import re
@@ -41,8 +45,14 @@ def symbols(parser, path):
         yield (name.text.decode() if name else f'callback {line}.{node.start_point.column+1}', line)
 
 
+@cache
+def arquivos():
+    names = subprocess.check_output(['git','ls-files','-coz','--exclude-standard'],cwd=ROOT,text=True)
+    return [Path(name) for name in names.split('\0') if name and (ROOT/name).is_file()]
+
+
 def paths(folder, glob):
-    return sorted(p.relative_to(ROOT) for p in (ROOT/folder).rglob(glob) if p.is_file())
+    return sorted(path for path in arquivos() if path.is_relative_to(folder) and fnmatchcase(path.name,glob))
 
 
 def reference(folder, glob, language):
@@ -124,4 +134,4 @@ if __name__ == '__main__':
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     for filename,body in generated().items():
-        (args.output/filename).write_text(body+'\n')
+        gravar(args.output/filename, body+'\n')
