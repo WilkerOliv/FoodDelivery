@@ -1,7 +1,7 @@
 ---
 status: rascunho
 verificado_em: '2026-12-14'
-commit: 59df058f15f60c753453fd2218fba1d5b4428619
+commit: 473ff37ca8539f8e0178726d0b56fbc56d4ef816
 fontes: ["Documentacao/Jornadas.md", "Documentacao/Testes_e_operacao.md", "Backend/src/main/java/br/com/fooddelivery/", "Backend/src/main/resources/application.yml", "Backend/src/test/java/br/com/fooddelivery/V9MigrationEquivalenceIT.java", "Backend/scripts", ".github/workflows/quality.yml", "package.json"]
 ---
 

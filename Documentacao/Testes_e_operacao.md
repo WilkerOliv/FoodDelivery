@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: 59df058f15f60c753453fd2218fba1d5b4428619
+commit: 473ff37ca8539f8e0178726d0b56fbc56d4ef816
 fontes: [".github/workflows/quality.yml", "Backend/scripts", "scripts", ".github/workflows/health.yml", "Backend/src/main/resources/application.yml", "Backend/src/main/resources/db", "Backend/src/test/java/br/com/fooddelivery/V9MigrationEquivalenceIT.java", "package.json"]
 ---
 
@@ -52,7 +52,7 @@ npm --prefix Frontend run check
 
 ## Preparar a leitura independente
 
-[LIDO leitura.py:39](../scripts/docs/leitura.py#L39) No artefato de documentação, separe apenas `Leitura_independente.txt`. O arquivo reúne as perguntas e os guias numerados. As linhas mantêm a numeração do Git. A checagem exige que as referências do gabarito apontem para linhas disponíveis e que a numeração dos links corresponda ao texto da citação. Para cada pergunta, a linha citada do guia precisa apontar para o mesmo trecho da implementação que o gabarito. O ensaio recusa uma referência deslocada mesmo se ela apontar para uma linha existente.
+[LIDO leitura.py:43](../scripts/docs/leitura.py#L43) No artefato de documentação, separe apenas `Leitura_independente.txt`. O arquivo reúne as perguntas e os guias numerados. As linhas mantêm a numeração do Git. A checagem exige que as referências do gabarito apontem para linhas disponíveis e que a numeração dos links corresponda ao texto da citação. [LIDO leitura.py:36](../scripts/docs/leitura.py#L36) Para cada pergunta, a linha citada do guia precisa apontar para o mesmo trecho da implementação que o gabarito. O ensaio recusa uma referência deslocada mesmo se ela apontar para uma linha existente.
 
 [INFERIDO] Entregue somente esse arquivo a um leitor sem contato anterior com o projeto. Peça uma resposta por pergunta com guia e linha. Depois, compare cada resposta ao código na revisão indicada no arquivo. Marque um acerto apenas quando a explicação e a citação estiverem corretas. Registre as lacunas e repita o ensaio após corrigi-las.
 
