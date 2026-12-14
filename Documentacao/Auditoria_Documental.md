@@ -50,3 +50,7 @@
 | `fulfillmentFields` | [LIDO storeOptions.js:2](../Frontend/src/storeOptions.js#L2) | Colaborações, Decisões condicionais examinadas |
 | `createAdminActions` | [LIDO adminActions.js:2](../Frontend/src/features/adminActions.js#L2) | Colaborações, Decisões condicionais examinadas |
 | `formatCpfMask` | [LIDO inputMasks.js:3](../Frontend/src/inputMasks.js#L3) | Limite de dígitos e inserção de separadores |
+
+[EXECUTADO] O novo índice incorpora a navegação por tema do índice antigo. O endereço anterior continua válido como atalho. O texto integral e as notas de interpretação originais permanecem recuperáveis em `381a14b:Documentacao/LEIA_PRIMEIRO_REVISAO.md`. O conteúdo histórico dos READMEs também permanece na mesma revisão.
+
+[EXECUTADO] Em banco descartável, o modelo gerado mostrou uma chave estrangeira de reservas para itens de catálogo. Foi corrigida a afirmação que atribuía ausência dessa chave às reservas. A mesma consulta mostra que o armazenamento de capas inclui submissões além da URL pública.

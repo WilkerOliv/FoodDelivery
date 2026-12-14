@@ -6,7 +6,7 @@ Frontend responsivo em JavaScript modular, HTML e CSS, sem biblioteca de build o
 
 Na raiz do projeto, execute `npm start`. O comando inicia PostgreSQL, API e interface juntos. Abra `http://127.0.0.1:5173`.
 
-O backend libera CORS apenas para `localhost:5173` e `127.0.0.1:5173`. Para outro endereço, altere a lista de origens em `Backend/src/main/java/br/com/fooddelivery/config/SecurityConfig.java`.
+[LIDO application.yml:30] A lista de origens do navegador é configurável por FOODDELIVERY_ALLOWED_ORIGINS. [Configuração](../Backend/src/main/resources/application.yml#L30).
 
 ## Telas
 
@@ -21,7 +21,7 @@ O backend libera CORS apenas para `localhost:5173` e `127.0.0.1:5173`. Para outr
 - Painel administrativo para operadores e aprovação de lojas.
 - Administração de contas, suspensão por perfil, redefinição de senha com troca obrigatória e solicitações vinculadas à conta existente.
 - Cadastro de vendedores e entregadores sujeito à aprovação administrativa; ferramentas de suspensão e reativação.
-- Personalização de capa da loja com prévia de imagem gerada por IA, quando o backend estiver configurado.
+- [LIDO storeCovers.js:6] O vendedor envia a foto ou logo e confere o enquadramento. A administração revisa a submissão antes da publicação. [Capa da loja](../Documentacao/Capas_das_lojas.md).
 - Central de avisos da interface, mensagens de confirmação, erros e estados vazios.
 
 Notificações importantes de pedidos, reservas, pagamentos e aprovações ficam no histórico da conta. Mensagens de confirmação e falha da interface são temporárias. O checkout usa o Mercado Pago; para iniciar cobranças, a conta da loja e as credenciais do marketplace precisam estar configuradas.

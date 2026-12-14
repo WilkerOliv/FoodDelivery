@@ -1,8 +1,8 @@
 # Food Delivery API
 
-Referência atual de funções, decisões de engenharia e evidências: [índice da revisão](../Documentacao/LEIA_PRIMEIRO_REVISAO.md).
+Referência atual de funções, decisões de engenharia e evidências: [índice da revisão](../Documentacao/00-Indice.md).
 
-API backend em Java 21 e Spring Boot 3.5, organizada como monólito modular. O perfil padrão usa PostgreSQL local persistente; `dev-h2` é uma alternativa local baseada em arquivo. O backend suporta checkout Mercado Pago em split de marketplace, OAuth por loja, webhooks assinados, contas com perfis vinculados, notificações por conta, pedidos, reservas, entregas e atendimento com chamados privados por conta.
+API backend em Java 21 e Spring Boot 4.2, organizada como monólito modular. O perfil padrão usa PostgreSQL local persistente; `dev-h2` é uma alternativa local baseada em arquivo. O backend suporta checkout Mercado Pago em split de marketplace, OAuth por loja, webhooks assinados, contas com perfis vinculados, notificações por conta, pedidos, reservas, entregas e atendimento com chamados privados por conta.
 
 ## Executar
 
