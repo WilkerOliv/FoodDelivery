@@ -1,7 +1,7 @@
 ---
 status: atual
-verificado_em: '2026-12-13'
-commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+verificado_em: '2026-12-14'
+commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
 fontes: ["README.md", "Documentacao/Jornadas.md"]
 ---
 
@@ -28,6 +28,7 @@ fontes: ["README.md", "Documentacao/Jornadas.md"]
 | Qual função executa uma ação? | [Backend](Referencia_Backend.md) e [frontend](Referencia_Frontend.md) |
 | Qual rota, configuração ou script pertence a uma função? | [Inventário](Inventario_Interfaces_e_Dados.md) |
 | O que significa cada estado? | [Estados](Estados.md) |
+| Como distinguir o piloto da demonstração? | [Publicação e verificações](Publicacao_e_verificacoes_de_seguranca.md) |
 | Como planejar um incidente ou restaurar uma cópia? | [Recuperação](Recuperacao_e_banco_de_producao.md) e [segurança](Seguranca.md) |
 | Qual decisão veio do projeto e qual é uma interpretação? | [ADRs](adr/) e [auditoria](Auditoria_Documental.md) |
 | O que já foi observado em outra versão? | [Arquivo histórico](arquivo/) |
@@ -35,4 +36,4 @@ fontes: ["README.md", "Documentacao/Jornadas.md"]
 
 [Guias por perfil](Guia_de_atividades.md) · [Administração](Definicoes_administrativas.md) · [Agenda](Funcionamento_e_reservas.md) · [Mapa e modalidades](Mapa_e_atendimento_das_lojas.md) · [Capas](Capas_das_lojas.md) · [Falhas de carregamento](Carregamento_e_recuperacao.md).
 
-[Conferir a leitura com vinte perguntas](Perguntas_de_leitura.md).
+[Preparar as perguntas sem respostas](Testes_e_operacao.md#preparar-a-leitura-independente) · [Consultar o gabarito da autoria](Perguntas_de_leitura.md).

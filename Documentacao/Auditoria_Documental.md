@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: 07a0801181cdf12739382990bdaacbf27edfa21b
+commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
 fontes: ["scripts/auditar_docs.py", "scripts/docs/auditoria_estrutural.py", "scripts/docs/referencia_detalhada.py", "scripts/verificar_docs.py", "scripts/test_verificar_docs.py"]
 ---
 
@@ -71,6 +71,8 @@ python3 scripts/auditar_docs.py --resumo auditoria.tsv
 | **Total** | 22767 | 5268 | 6355 | |
 
 ## Reconciliação
+
+[EXECUTADO] O guia de publicação misturava a entrada da demonstração descartável com o piloto que usa Caddy. Os resultados de inicialização e as verificações de 05/11 foram [arquivados](arquivo/Inicializacao_e_verificacoes_2026-11-05.md) com os limites da época. Os originais são recuperáveis em `cc14dc81ae1202ccaa277dee0385fd815fc88ade`, nos arquivos `Documentacao/Publicacao_e_verificacoes_de_seguranca.md` e `Documentacao/Publicacao_gratuita_de_homologacao.md`. Os dois guias continuam nos mesmos endereços.
 
 [EXECUTADO] `git diff --stat 381a14b...16dca88` encontrou 68 arquivos alterados, 4.228 adições e 6.286 remoções. A revisão alternativa permanece separada. Cada original abaixo é recuperável com `git show 381a14b:Documentacao/NOME.md`.
 

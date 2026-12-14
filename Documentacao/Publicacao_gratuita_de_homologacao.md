@@ -1,7 +1,7 @@
 ---
 status: atual
-verificado_em: '2026-12-13'
-commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+verificado_em: '2026-12-14'
+commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
 fontes: ["render.yaml", "deploy"]
 ---
 
@@ -83,24 +83,11 @@ O serviço usa um limite de memória Java compatível com uma demonstração peq
 
 A porta pública abre antes de a API terminar de iniciar. Durante esse período, a verificação de saúde responde `503` e o acesso continua protegido. O inicializador aguarda até 600 segundos, exige confirmação de que a carga de dados fictícios terminou e encerra o pacote se a API falhar. O Render decide quando encaminhar tráfego a partir de `/healthz`; não altere essa rota para retornar sucesso durante a inicialização. Em instâncias com pouca CPU, a primeira inicialização pode levar alguns minutos.
 
-## Estado da entrega e limites
+## O que este ensaio permite concluir
 
-Os arquivos e testes locais do gateway estão no repositório. A publicação externa depende de criar a conta, enviar o código revisado ao GitHub e concluir o Blueprint. Nenhuma URL pública foi criada por estes arquivos, e nenhum resultado na infraestrutura do Render é presumido antes da publicação.
+[LIDO homologacao_publica.py:270] O indicador de prontidão confirma o perfil de demonstração e a carga dos dados fictícios. Para testar inicialização, use o [roteiro do pacote descartável](Publicacao_e_verificacoes_de_seguranca.md#testar-a-demonstração). As [medições de novembro](arquivo/Inicializacao_e_verificacoes_2026-11-05.md) pertencem ao pacote daquela data.
 
-Validação local realizada em 05/11/2026:
-
-- `python3 scripts/test_public_preview.py`: 21 testes aprovados, cobrindo autenticação, arquivos privados, diretórios, flag de demonstração, bloqueio de configuração real, rejeição de senha fraca, saúde durante a inicialização, espera acima de 180 segundos, falha do processo e limite de espera e proxy restrito a loopback.
-- `docker build -f deploy/Dockerfile.homologacao -t fooddelivery-preview:qa .`: pacote compilado com sucesso.
-- `python3 scripts/test_preview_container.py`: pacote iniciado com 512 MiB e uma CPU; página, API, login dos quatro perfis, cookie Secure/HttpOnly e bloqueio de origem não autorizada conferidos por HTTP. O contêiner de teste e seus dados foram removidos ao terminar.
-
-Esses testes não substituem a conferência visual nem a validação após publicar no Render, e não comprovam todos os fluxos de negócio. O uso de memória observado nesta inicialização não garante capacidade sob carga.
-
-Esta modalidade não tem backups duráveis: os dados são descartáveis por definição. Para lançamento comercial, será necessária outra configuração para PostgreSQL persistente, armazenamento de imagens, backups e disponibilidade. Domínio próprio é opcional e pode ser associado posteriormente.
-
-Referências verificadas em 05/11/2026:
-
-- https://render.com/docs/free — limites, suspensão, filesystem temporário e bloqueio de SMTP no plano gratuito.
-- https://render.com/docs/blueprint-spec — estrutura e variáveis geradas do Blueprint.
+[LIDO render.yaml:8] O [piloto persistente](Persistencia_gratuita.md) usa outra imagem. Para ele, confira a prontidão pelo Caddy, faça login no site e valide a permanência dos dados. O resultado da demonstração descartável não comprova essas etapas.
 
 ## Entrada compatível com o navegador integrado
 

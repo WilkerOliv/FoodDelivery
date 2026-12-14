@@ -134,4 +134,4 @@ if __name__ == '__main__':
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     for filename,body in generated().items():
-        gravar(args.output/filename, body+'\n')
+        gravar(args.output/filename, body.rstrip()+'\n')

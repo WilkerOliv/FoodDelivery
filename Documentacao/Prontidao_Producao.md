@@ -1,7 +1,7 @@
 ---
 status: rascunho
-verificado_em: '2026-12-13'
-commit: 78a06473198433cc50446c770d11b0cd505ee6f4
+verificado_em: '2026-12-14'
+commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
 fontes: [".github/workflows", "deploy", "Backend/src/main/java/br/com/fooddelivery/payments"]
 ---
 

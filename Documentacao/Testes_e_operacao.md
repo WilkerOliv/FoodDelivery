@@ -1,7 +1,7 @@
 ---
 status: atual
 verificado_em: '2026-12-14'
-commit: 07a0801181cdf12739382990bdaacbf27edfa21b
+commit: cc14dc81ae1202ccaa277dee0385fd815fc88ade
 fontes: [".github/workflows/quality.yml", "Backend/scripts", "scripts", ".github/workflows/health.yml"]
 ---
 
@@ -45,3 +45,11 @@ npm --prefix Frontend run check
 [LIDO test_verificar_docs.py:16] O teste do catálogo troca a condição de um índice e o valor padrão de uma coluna separadamente. Os dois casos precisam alterar o documento gerado. Um nome de coluna sem explicação interrompe a geração. Ao incluir uma coluna, revise o dicionário de [campos](../scripts/docs/modelo.py#L47) e gere o catálogo antes de atualizar a cópia para leitura externa.
 
 [LIDO test_verificar_docs.py:33] O ensaio da auditoria exige que um trecho presente apenas em outra função seja recusado. A revisão da [matriz histórica](Auditoria_Documental.md#matriz-por-seção-e-linha) usa o histórico Git completo para confrontar o resumo com os registros de origem e verifica os arquivos preservados.
+
+## Preparar a leitura independente
+
+[LIDO leitura.py:39](../scripts/docs/leitura.py#L39) No artefato de documentação, separe apenas `Leitura_independente.txt`. O arquivo reúne as perguntas e os guias numerados. As linhas mantêm a numeração do Git. A checagem exige que as referências do gabarito apontem para linhas disponíveis e que a numeração dos links corresponda ao texto da citação.
+
+[INFERIDO] Entregue somente esse arquivo a um leitor sem contato anterior com o projeto. Peça uma resposta por pergunta com guia e linha. Depois, compare cada resposta ao código na revisão indicada no arquivo. Marque um acerto apenas quando a explicação e a citação estiverem corretas. Registre as lacunas e repita o ensaio após corrigi-las.
+
+[NÃO VERIFICADO] A meta é acertar pelo menos 18 das 20 perguntas. A preparação do arquivo e os testes das citações não atribuem nota de compreensão.
