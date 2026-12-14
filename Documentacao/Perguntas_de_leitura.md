@@ -1,7 +1,7 @@
 ---
 status: rascunho
-verificado_em: '2026-12-13'
-commit: 5ffde8c6a0f5ff59464c9f2547c54cb087294e28
+verificado_em: '2026-12-14'
+commit: 736c68e01e516f6ae459adca16ba87648e74256c
 fontes: ["Documentacao/Jornadas.md", "Documentacao/Testes_e_operacao.md", "Backend/src/main/java/br/com/fooddelivery/"]
 ---
 
