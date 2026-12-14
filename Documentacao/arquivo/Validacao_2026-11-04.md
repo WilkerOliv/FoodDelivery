@@ -1,8 +1,10 @@
+> Retrato de 04/11/2026. Não descreve o estado atual. Estado atual: [prontidão](../Prontidao_Producao.md).
+
 # Validação prática, visual e de engenharia
 
 Data: 04/11/2026. Ambiente: homologação isolada local, API 8181, frontend 5180, H2 com migrações, Mailpit local. Contas e endereços fictícios. Nenhuma cobrança ou mensagem externa real foi realizada.
 
-Resumo verificável: [resultados.json](Evidencias_2026-11-04/resultados.json). As referências dos 106 arquivos Java e 14 módulos JavaScript foram conferidas por SHA-256 contra a fonte final, sem divergências.
+Resumo verificável: [resultados.json](../Evidencias_2026-11-04/resultados.json). As referências dos 106 arquivos Java e 14 módulos JavaScript foram conferidas por SHA-256 contra a fonte final, sem divergências.
 
 ## Resultado e interpretação
 
@@ -118,13 +120,13 @@ As capturas apresentam estado fictício. Captura de uma tela não comprova todas
 
 | Arquivo | Evidência |
 |---|---|
-| [01-admin-loja-360.png](Evidencias_2026-11-04/01-admin-loja-360.png) | Editor administrativo móvel, sem corte superior pelo aviso de demonstração. |
-| [02-cliente-reserva-360.png](Evidencias_2026-11-04/02-cliente-reserva-360.png) | Profissional selecionado e campos de reserva. |
-| [03-vendedor-edicao-360.png](Evidencias_2026-11-04/03-vendedor-edicao-360.png) | Tipo serviço, duração e cobrança no editor. |
-| [04-vendedor-dados-1440.png](Evidencias_2026-11-04/04-vendedor-dados-1440.png) | Dados do estabelecimento em tela ampla. |
-| [05-vendedor-remocao-1440.png](Evidencias_2026-11-04/05-vendedor-remocao-1440.png) | Item pausado e ação de reativar. |
-| [06-entregador-320.png](Evidencias_2026-11-04/06-entregador-320.png) | Organização móvel da área de entregas. |
-| [07-cliente-compra-360.png](Evidencias_2026-11-04/07-cliente-compra-360.png) | Pedido criado e pago ficticiamente. |
+| [01-admin-loja-360.png](../Evidencias_2026-11-04/01-admin-loja-360.png) | Editor administrativo móvel, sem corte superior pelo aviso de demonstração. |
+| [02-cliente-reserva-360.png](../Evidencias_2026-11-04/02-cliente-reserva-360.png) | Profissional selecionado e campos de reserva. |
+| [03-vendedor-edicao-360.png](../Evidencias_2026-11-04/03-vendedor-edicao-360.png) | Tipo serviço, duração e cobrança no editor. |
+| [04-vendedor-dados-1440.png](../Evidencias_2026-11-04/04-vendedor-dados-1440.png) | Dados do estabelecimento em tela ampla. |
+| [05-vendedor-remocao-1440.png](../Evidencias_2026-11-04/05-vendedor-remocao-1440.png) | Item pausado e ação de reativar. |
+| [06-entregador-320.png](../Evidencias_2026-11-04/06-entregador-320.png) | Organização móvel da área de entregas. |
+| [07-cliente-compra-360.png](../Evidencias_2026-11-04/07-cliente-compra-360.png) | Pedido criado e pago ficticiamente. |
 
 A navegação entre páginas/seções redefine a rolagem para o início. Na verificação final de pedido em 360 pixels: `scrollY=0`, título abaixo do cabeçalho e largura do documento menor que a viewport.
 
@@ -147,4 +149,4 @@ O projeto não está certificado como pronto para operação financeira pública
 
 ## Upload e moderação de capas
 
-Implementação substitui geração de imagens por envio de foto/logo pelo vendedor, com aprovação ADMIN. Suíte atual: 77 testes Java, 37 JavaScript e sintaxe válida em 15 módulos. O roteiro `test_store_covers.py` aprovou permissões, prévia privada, substituição, motivo de recusa, aprovação única e preservação da capa anterior. Teste manual com vendedor, administrador e cliente confirmou a publicação e a proporção 2:1, em 360 e 1440 pixels de largura. Procedimento, contratos, evidências e limites estão em [Capas das lojas](Capas_das_lojas.md).
+Implementação substitui geração de imagens por envio de foto/logo pelo vendedor, com aprovação ADMIN. Suíte atual: 77 testes Java, 37 JavaScript e sintaxe válida em 15 módulos. O roteiro `test_store_covers.py` aprovou permissões, prévia privada, substituição, motivo de recusa, aprovação única e preservação da capa anterior. Teste manual com vendedor, administrador e cliente confirmou a publicação e a proporção 2:1, em 360 e 1440 pixels de largura. Procedimento, contratos, evidências e limites estão em [Capas das lojas](../Capas_das_lojas.md).

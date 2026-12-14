@@ -1,3 +1,5 @@
+> Retrato de 17/11/2026. Não descreve o estado atual. Estado atual: [prontidão](../Prontidao_Producao.md).
+
 # Plano de conclusão e limites para lançamento
 
 Atualizado em 17/11/2026. Este quadro distingue implementação, execução demonstrada e operação externa. “Implementado” não significa homologado para cobrar clientes reais.
@@ -18,7 +20,7 @@ Atualizado em 17/11/2026. Este quadro distingue implementação, execução demo
 
 1. **Aceite da versão publicada:** `40209c3` (inclui `8c1769f` e `4931268`) confirmado Live no painel do Render em 17/11, com login normal e modo de demonstração desligado. Login administrativo, cookies seguros e proteção das rotas foram conferidos pela API. O aceite visual autenticado da versão persistente e a próxima publicação continuam em verificação. Veja [evidências atuais](Publicacao_persistente_2026-11-17.md).
 2. **Integrações de teste:** Mercado Pago sandbox com OAuth, webhook público assinado, recusa/atraso/duplicidade e estorno confirmado. SMTP e WhatsApp exigem conta/configuração e teste de entrega; simulador não atesta o fornecedor. Nenhuma cobrança real é necessária para o sandbox.
-3. **Persistência e recuperação completas:** Render conectado ao Supabase com TLS verificado, conta SQL limitada, schema privado e 31 migrações validadas. A conta administrativa foi preservada entre a validação anterior e a aplicação publicada. Bucket privado configurado e envio/leitura diretos testados no fornecedor. Faltam jornada publicada de capa, confirmação da sessão após nova publicação, cópia externa criptografada com retenção e ensaio conjunto de banco/imagens/chaves com RPO/RTO medidos. Consulte [configuração](Persistencia_gratuita.md) e [evidências atuais](Publicacao_persistente_2026-11-17.md).
+3. **Persistência e recuperação completas:** Render conectado ao Supabase com TLS verificado, conta SQL limitada, schema privado e 31 migrações validadas. A conta administrativa foi preservada entre a validação anterior e a aplicação publicada. Bucket privado configurado e envio/leitura diretos testados no fornecedor. Faltam jornada publicada de capa, confirmação da sessão após nova publicação, cópia externa criptografada com retenção e ensaio conjunto de banco/imagens/chaves com RPO/RTO medidos. Consulte [configuração](../Persistencia_gratuita.md) e [evidências atuais](Publicacao_persistente_2026-11-17.md).
 4. **Operação segura:** ativar MFA, confirmar cookies Secure/origens/proxy finais, monitoramento com alertas acionáveis, rotação e procedimento de incidente. Contadores de abuso são locais; múltiplas réplicas exigem mecanismo compartilhado.
 5. **Manutenção e desempenho:** telas e ações principais extraídas de `main.js`, listas administrativas paginadas e imports recursivos verificados. Permanecem funções extensas de renderização e estado compartilhado; medir carga/consultas antes de novas otimizações. Veja [modularização e validação](Modularizacao_e_validacao_2026-11-14.md).
 6. **Aceite com usuários:** aparelhos físicos, teclado, zoom/leitor de tela e tarefas acompanhadas com pessoas de pouca familiaridade digital. Verificação de largura no navegador não substitui esses testes.
@@ -41,6 +43,6 @@ Atualizado em 17/11/2026. Este quadro distingue implementação, execução demo
 
 Relatórios datados preservam o escopo histórico dos testes. A referência gerada inventaria funções; não executa todas as combinações de uso.
 
-Procedimentos e limites atuais: [Banco e recuperação](Recuperacao_e_banco_de_producao.md).
+Procedimentos e limites atuais: [Banco e recuperação](../Recuperacao_e_banco_de_producao.md).
 
-Avaliação atual e correções recomendadas: [Engenharia — achados e matriz](Engenharia_e_avaliacao.md#14-achados-atuais-e-respectivas-correções). O achado de concorrência ao abrir chats foi corrigido e testado localmente em 13/11/2026, junto à paginação de contas, operadores, lojas e chamados. Veja [implementação e evidências](Chat_e_listas_administrativas.md). A publicação precisa ser validada separadamente.
+Avaliação atual e correções recomendadas: [Engenharia — achados e matriz](Engenharia_e_avaliacao.md#14-achados-atuais-e-respectivas-correções). O achado de concorrência ao abrir chats foi corrigido e testado localmente em 13/11/2026, junto à paginação de contas, operadores, lojas e chamados. Veja [implementação e evidências](../Chat_e_listas_administrativas.md). A publicação precisa ser validada separadamente.
