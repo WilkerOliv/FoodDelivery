@@ -62,7 +62,7 @@ Destino externo, retenção, cifragem, agendamento e ensaio conjunto de banco/ar
 
 ## Cópia externa cifrada (implementada em 17/11/2026; ainda sem execução real)
 
-`Backend/scripts/backup-offsite.sh` gera um pacote único com o dump do schema privado (`fooddelivery`), as capas do bucket privado e um manifesto, cifrado com [age](https://age-encryption.org). A cópia usa só a chave **pública** (`BACKUP_AGE_RECIPIENT`); a identidade privada fica fora do GitHub e do Render. `Backend/scripts/restore-offsite.sh` verifica o SHA-256, decifra, recusa caminhos inseguros, restaura o banco com `restore-db.sh` (que exige a confirmação do banco de destino) e copia as capas para uma pasta. Ao final imprime o tempo gasto, que serve de RTO do ensaio.
+`Backend/scripts/backup-offsite.sh` gera um pacote único com o dump do schema privado (`fooddelivery`), as capas do bucket privado e um manifesto, cifrado com [age](https://age-encryption.org). A cópia usa só a chave **pública** (`BACKUP_AGE_RECIPIENT`); a identidade privada fica fora do GitHub e do Render. `Backend/scripts/restore-offsite.sh` verifica o SHA-256, decifra, recusa caminhos inseguros, restaura o banco com `restore-db.sh` (que exige a confirmação do banco de destino) e copia as capas para uma pasta. O tempo impresso mede a execução do script. Para o RTO da operação, inclua a recuperação das chaves, a reposição das capas e o tempo até o aceite funcional.
 
 O fluxo `.github/workflows/backup-externo.yml` roda todos os dias às 06:17 UTC e sob demanda, e guarda o pacote cifrado como artefato por 30 dias. Esse é o **RPO máximo teórico de 24 horas**; ele só vale depois do primeiro ensaio. Configure estes segredos do repositório:
 
@@ -78,7 +78,7 @@ Gere o par de chaves em uma máquina sua: `age-keygen -o chave-backup.txt`. Guar
 
 Limites que continuam valendo:
 - Os artefatos do GitHub são um destino externo ao Render e ao Supabase, mas não são um cofre independente: expiram em 30 dias e dependem da conta do GitHub. Para retenção longa, copie periodicamente para um terceiro destino sob seu controle.
-- `JWT_SECRET`, `PRIVATE_CONFIG_ENCRYPTION_KEY` e as demais chaves **não** entram na cópia. Sem elas, os tokens do Mercado Pago salvos no banco não podem ser lidos. Guarde-as em cofre separado.
+- `JWT_SECRET`, `PRIVATE_CONFIG_ENCRYPTION_KEY` e as demais chaves **não** entram na cópia. Guarde-as em cofre separado. A chave `MP_TOKEN_ENCRYPTION_KEY` abre os tokens do marketplace. A `PRIVATE_CONFIG_ENCRYPTION_KEY` abre as configurações privadas. A `JWT_SECRET` permite validar sessões assinadas. [Tokens](../Backend/src/main/java/br/com/fooddelivery/payments/MarketplaceTokenCipher.java#L29) · [Configurações](../Backend/src/main/java/br/com/fooddelivery/settings/PrivateCipher.java#L17) · [Sessões](../Backend/src/main/java/br/com/fooddelivery/config/SecurityConfig.java#L73).
 - As capas são copiadas para uma pasta; o envio de volta ao bucket do ambiente restaurado é manual.
 - O dump cobre só o schema `fooddelivery`. Usuários do Supabase Auth e outros schemas não são usados pela aplicação e não entram.
 
@@ -92,7 +92,7 @@ RESTORE_FILES_DIR=./capas-restauradas \
 bash Backend/scripts/restore-offsite.sh fooddelivery-AAAAMMDDTHHMMSSZ-XXXX.tar.age
 ```
 
-Evidência desta etapa: `scripts/test_offsite_backup.py` (7 testes, com `age` real e PostgreSQL/Storage simulados) cobre cifragem, ausência de segredos nos registros, schema limitado, ida e volta, adulteração, chave errada, confirmação de banco errada, entradas inválidas e caminhos maliciosos. **Nenhuma cópia real foi gerada nem restaurada**; o RPO/RTO reais continuam sem medição.
+Evidência desta etapa: `scripts/test_offsite_backup.py` (com `age` real e PostgreSQL/Storage simulados) cobre cifragem, ausência de segredos nos registros, schema limitado, ida e volta, adulteração, chave errada, confirmação de banco errada, entradas inválidas e caminhos maliciosos. **Nenhuma cópia real foi gerada nem restaurada**; o RPO/RTO reais continuam sem medição.
 
 ## Evidência de 11/11
 

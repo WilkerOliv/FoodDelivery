@@ -150,3 +150,5 @@ fontes: ["scripts/auditar_docs.py", "scripts/verificar_docs.py"]
 - [admin-celular.jpg](Evidencias_modularizacao_2026-11-14/admin-celular.jpg)
 - [admin-desktop.jpg](Evidencias_modularizacao_2026-11-14/admin-desktop.jpg)
 - [resultados.txt](Evidencias_modularizacao_2026-11-14/resultados.txt)
+
+[LIDO backup-db.sh:13] A comparação adicional encontrou quatro instruções operacionais desatualizadas. O contador compartilhado já existe no PostgreSQL. O dump aceita seleção de schema. A duração do script de restauração cobre uma parte do RTO até o aceite. As chaves de sessão, configuração e tokens têm finalidades distintas. Os guias de [arquitetura](Arquitetura_e_operacao.md), [persistência](Persistencia_gratuita.md) e [recuperação](Recuperacao_e_banco_de_producao.md) identificam as fontes de cada correção.
